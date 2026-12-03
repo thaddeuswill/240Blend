@@ -341,25 +341,73 @@
       "confidence": "derived",
       "derivation": "602.5 px x scale 2.4867 mm/px = 1498.2 mm; scale = rear plate-bracket strip spacing, assumed = standard 7 in plate bolt spacing 177.8 mm (spec id (none: SAE plate hole spacing 7 in)) / 71.5 px; error est. +/-153 mm incl. 10% perspective allowance",
       "notes": "Derived from a user-supplied straight-on dealer photo of a 1989 Volvo 240 DL (not committed). Scale = licence-plate bracket strip spacing ASSUMED equal to the standard 7 in (177.8 mm) plate bolt spacing: this assumption is unverified. Feature is on the same plane as the bracket; 10% allowance for lens/plane error. Treat as +/-10%. Wider tolerance: rear panel ends sit at different depth from the bracket."
+    },
+    {
+      "id": "front_overhang",
+      "component": "Front overhang (front wheel centre to front bumper face)",
+      "value_mm": 935,
+      "tolerance_mm": 70,
+      "sources": [
+        {
+          "url": "user-supplied photos: dealer listing of a 1989 Volvo 240 DL sedan (not committed)",
+          "quote": "side photo 11: nose x=20 px, front hub x=157 px, rear hub x=576.5 px, tail x=761 px",
+          "figure": "137 px front, 184.5 px rear"
+        }
+      ],
+      "confidence": "derived",
+      "derivation": "Photo ratio front/(front+rear) = 137/(137+184.5) = 0.426. Published total overhang = overall_length 4844 - wheelbase 2649 = 2195 mm (both Wikipedia 1989). Front = 0.426 x 2195 = 935 mm. Raw scaled photo gave 862 mm front / 1161 mm rear (sum 2023, 8% short of the published sum: bumper ends foreshorten), so only the ratio is used.",
+      "notes": "PROVISIONAL (user approved provisional values for the reference cage). "
+    },
+    {
+      "id": "rear_overhang",
+      "component": "Rear overhang (rear wheel centre to rear bumper face)",
+      "value_mm": 1260,
+      "tolerance_mm": 70,
+      "sources": [
+        {
+          "url": "user-supplied photos: dealer listing of a 1989 Volvo 240 DL sedan (not committed)",
+          "quote": "same measurement as front_overhang",
+          "figure": "184.5 px"
+        }
+      ],
+      "confidence": "derived",
+      "derivation": "2195 - 935 = 1260 mm (= 0.574 x 2195). Same photo ratio; see front_overhang.",
+      "notes": "PROVISIONAL (user approved provisional values for the reference cage). "
+    },
+    {
+      "id": "track_front",
+      "component": "Front track (provisional, 1975-82 value)",
+      "value_mm": 1420,
+      "tolerance_mm": 15,
+      "sources": [
+        {
+          "url": "user-supplied document: Volvo Section 8 Body (240/260) TP 11410/1 (1979 print)",
+          "quote": "Track front 142 cm / 55.9 in",
+          "figure": "142 cm"
+        }
+      ],
+      "confidence": "estimated",
+      "derivation": "Not found for 1989. Carried over from the 1979 Volvo manual (1975-82 cars); cars-data lists 1430 for a later 240. Spread 10 mm, tolerance set to 15.",
+      "notes": "PROVISIONAL (user approved provisional values for the reference cage). Replace when a 1989 source or a wheel-level photo is available."
+    },
+    {
+      "id": "track_rear",
+      "component": "Rear track (provisional, 1975-82 value)",
+      "value_mm": 1350,
+      "tolerance_mm": 15,
+      "sources": [
+        {
+          "url": "user-supplied document: Volvo Section 8 Body (240/260) TP 11410/1 (1979 print)",
+          "quote": "Track rear 135 cm / 53.1 in",
+          "figure": "135 cm"
+        }
+      ],
+      "confidence": "estimated",
+      "derivation": "Not found for 1989. Carried over from the 1979 Volvo manual; cars-data lists 1360 for a later 240. Tolerance 15.",
+      "notes": "PROVISIONAL (user approved provisional values for the reference cage). Replace when a 1989 source or a wheel-level photo is available."
     }
   ],
   "gaps": [
-    {
-      "component": "front_overhang",
-      "what_is_missing": "Axle-to-bumper split not published. Total known for 1989 US: overall_length 4844 - wheelbase 2649 = 2195 mm (both front and rear overhang). Split needs a drawing or photo measurement. Do not guess.",
-      "tried": [
-        "web searches on 240 dimensions",
-        "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
-      ]
-    },
-    {
-      "component": "rear_overhang",
-      "what_is_missing": "Axle-to-bumper split not published. Total known for 1989 US: overall_length 4844 - wheelbase 2649 = 2195 mm (both front and rear overhang). Split needs a drawing or photo measurement. Do not guess.",
-      "tried": [
-        "web searches on 240 dimensions",
-        "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
-      ]
-    },
     {
       "component": "windshield_rake_deg",
       "what_is_missing": "Not published in any source reached.",
@@ -470,26 +518,6 @@
       "tried": [
         "WebSearch bumper changes",
         "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
-      ]
-    },
-    {
-      "component": "track_front",
-      "what_is_missing": "No 1989 US track figure found. Earlier 1420/1350 mm (1982 TP 11410 user doc + cars-data 1982) removed as 1975-82 data.",
-      "tried": [
-        "https://www.iseecars.com/car/1989-volvo-240-dimensions (track fields blank)",
-        "https://www.carsguide.com.au/volvo/240/car-dimensions/1989 (no track field)",
-        "https://en.wikipedia.org/wiki/Volvo_200_Series (no track)",
-        "WebSearch 1989 track width (none)"
-      ]
-    },
-    {
-      "component": "track_rear",
-      "what_is_missing": "No 1989 US track figure found. Earlier 1420/1350 mm (1982 TP 11410 user doc + cars-data 1982) removed as 1975-82 data.",
-      "tried": [
-        "https://www.iseecars.com/car/1989-volvo-240-dimensions (track fields blank)",
-        "https://www.carsguide.com.au/volvo/240/car-dimensions/1989 (no track field)",
-        "https://en.wikipedia.org/wiki/Volvo_200_Series (no track)",
-        "WebSearch 1989 track width (none)"
       ]
     },
     {

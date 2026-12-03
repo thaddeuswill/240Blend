@@ -4,8 +4,8 @@ READY = all needed ids sourced; PARTIAL = some estimated; BLOCKED = some missing
 
 | Stage | Status | Missing | Estimated |
 |---|---|---|---|
-| 0 Reference cage (envelope, axles, wheel centres) | **BLOCKED** | track_front, track_rear, front_overhang | - |
-| 1 Body shell blockout | **BLOCKED** | front_overhang, rear_overhang, windshield_rake_deg, bumper_front_dims, bumper_rear_dims | - |
+| 0 Reference cage (envelope, axles, wheel centres) | **PARTIAL** | - | track_front, track_rear |
+| 1 Body shell blockout | **BLOCKED** | windshield_rake_deg, bumper_front_dims, bumper_rear_dims | - |
 | 2 Wheel wells + wheels/tires | **BLOCKED** | wheel_arch_front_dims, wheel_arch_rear_dims, wheel_offset_stock | - |
 | 3 Glass + door apertures | **BLOCKED** | windshield_dims, backlight_dims, side_glass_front_dims, side_glass_rear_dims, door_aperture_front, door_aperture_rear, trunk_aperture_dims | - |
 | 4 Interior volume | **BLOCKED** | floor_height, headliner_height, seat_front_dims, dash_depth, console_dims, pedal_box_dims, door_card_dims_front | - |
@@ -18,6 +18,7 @@ READY = all needed ids sourced; PARTIAL = some estimated; BLOCKED = some missing
 - bolt_pattern: 108 (+/-0) [published]
 - center_bore: 65.1 (+/-0.1) [published]
 - curb_weight: 1288 (+/-50) [published]
+- front_overhang: 935 (+/-70) [derived]
 - ground_clearance: 120 (+/-15) [published]
 - headroom_front: 939.8 (+/-25) [published]
 - headroom_rear: 914.4 (+/-25) [published]
@@ -29,6 +30,7 @@ READY = all needed ids sourced; PARTIAL = some estimated; BLOCKED = some missing
 - overall_height_unladen: 1440 (+/-10) [published]
 - overall_length: 4844 (+/-12) [published]
 - overall_width_excl_mirrors: 1710 (+/-8) [published]
+- rear_overhang: 1260 (+/-70) [derived]
 - rear_panel_width: 1498.2 (+/-153) [derived]
 - roof_height_at_peak: 1440 (+/-15) [derived]
 - shoulder_room_front: 1397.0 (+/-25) [published]
