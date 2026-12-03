@@ -72,14 +72,15 @@ for k, nm in (("front", "side_glass_front_dims"), ("rear", "side_glass_rear_dims
     new.append(ent(nm, f"{k.capitalize()} door side glass at its lower edge: width and height",
                    dims={"width_bottom": dx(g["x0"], g["x1"]), "height": dz(g["top_y"], g["bottom_y"])},
                    tol=t(dx(g["x0"], g["x1"])), deriv=f"x {g['x0']}->{g['x1']}, y {g['top_y']}->{g['bottom_y']} (glass is a trapezoid; bottom width given)."))
-a = job["arch_front_px"]
-new.append(ent("wheel_arch_front_dims", "Front wheel arch opening: width and height above hub centre",
-               dims={"width": dx(a["x0"], a["x1"]), "height_above_hub": abs(job["front_hub"][1] - a["top_y"]) * kz},
-               tol=60, deriv=f"x {a['x0']}->{a['x1']}, arch top y={a['top_y']}, hub y={job['front_hub'][1]}."))
+for side, hub in (("front", "front_hub"), ("rear", "rear_hub")):
+    a = job[f"arch_{side}_px"]
+    new.append(ent(f"wheel_arch_{side}_dims", f"{side.capitalize()} wheel arch opening: width and height above hub centre",
+                   dims={"width": dx(a["x0"], a["x1"]), "height_above_hub": abs(job[hub][1] - a["top_y"]) * kz},
+                   tol=60, deriv=f"x {a['x0']}->{a['x1']}, arch top y={a['top_y']}, hub y={job[hub][1]}."))
 ids = {e["id"] for e in new}
 body["entries"] = [e for e in body["entries"] if e["id"] not in ids] + new
 fill = {"windshield_rake_deg", "a_pillar_rake_deg", "door_aperture_front", "door_aperture_rear", "side_glass_front_dims",
-        "side_glass_rear_dims", "wheel_arch_front_dims", "bumper_front_dims", "bumper_rear_dims"}
+        "side_glass_rear_dims", "wheel_arch_front_dims", "wheel_arch_rear_dims", "bumper_front_dims", "bumper_rear_dims"}
 def keep(g):
     parts = {x.strip() for x in g.get("component", "").replace("/", ",").split(",")}
     left = parts - fill

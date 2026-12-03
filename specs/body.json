@@ -158,9 +158,11 @@
       "dims": {
         "section": 185,
         "aspect": 70,
-        "rim_in": 14
+        "rim_in": 14,
+        "sidewall": 129.5,
+        "overall_diameter": 614.6
       },
-      "tolerance_mm": 0,
+      "tolerance_mm": 2,
       "sources": [
         {
           "url": "https://tiresize.com/tires/Volvo/240/1989/",
@@ -174,7 +176,13 @@
         }
       ],
       "confidence": "published",
-      "notes": "1989 US DL 185/70R14 per user brief and two listings. Confirmed only at search-snippet level: tiresize/Goodyear pages did not fetch this session (proxy 000). Goodyear entry is 1990, BigO 1990 DL also 185/70 14 in. CONFLICT: a volvoforums thread titled '185/60 R14 on 1989 240 DL' exists (not read). Earlier 175/70R14 (1982 assumption) superseded. Verify on the car's door-jamb label or owner's manual."
+      "notes": "1989 US DL 185/70R14 per user brief and two listings. Confirmed only at search-snippet level: tiresize/Goodyear pages did not fetch this session (proxy 000). Goodyear entry is 1990, BigO 1990 DL also 185/70 14 in. CONFLICT: a volvoforums thread titled '185/60 R14 on 1989 240 DL' exists (not read). Earlier 175/70R14 (1982 assumption) superseded. Verify on the car's door-jamb label or owner's manual. Stage 2: tolerance_mm changed 0 -> 2 (applies to the derived overall_diameter check; the size designation itself is unchanged).",
+      "derivation": "Overall diameter = rim_in*25.4 + 2*section*aspect/100 = 355.6 + 2*185*0.70 = 355.6 + 259.0 = 614.6 mm; sidewall = 129.5 mm. Added in stage 2 for the WHEEL_* bbox check.",
+      "check": {
+        "object": "WHEEL_FL",
+        "measure": "bbox_z",
+        "key": "overall_diameter"
+      }
     },
     {
       "id": "wheel_diameter_stock",
@@ -417,6 +425,28 @@
         "object": "CAR_ORIGIN",
         "measure": "dist:WC_RL:WC_RR"
       }
+    },
+    {
+      "id": "blockout_params",
+      "component": "Stage-1 blockout shape parameters (NOT measured dimensions)",
+      "params": {
+        "taper_front_ratio": 0.92,
+        "taper_rear_ratio": 0.9,
+        "roof_width_ratio": 0.74,
+        "bumper_width_ratio": 0.97,
+        "bumper_depth_mm": 250
+      },
+      "tolerance_mm": 0,
+      "sources": [
+        {
+          "url": "user-supplied photos: dealer listing of a 1989 Volvo 240 DL sedan (not committed)",
+          "quote": "front/rear straight-on and 3/4 photos, judged by eye",
+          "figure": "n/a"
+        }
+      ],
+      "confidence": "estimated",
+      "derivation": "No source. Plan-view taper of half-width at the fascia vs the widest point (front 0.92, rear 0.90), roof half-width as a fraction of body half-width (0.74), bumper width as a fraction of overall width (0.97), bumper depth 250 mm: chosen to resemble the user photos. They shape the blockout only: verify_dimensions does not check them. Replace with measured data in the glass/detail stages.",
+      "notes": "Provisional, user approved starting the blockout with derived values; these four ratios are the least-sourced part."
     },
     {
       "id": "side_profile_upper",
@@ -687,26 +717,59 @@
       }
     },
     {
-      "id": "blockout_params",
-      "component": "Stage-1 blockout shape parameters (NOT measured dimensions)",
-      "params": {
-        "taper_front_ratio": 0.92,
-        "taper_rear_ratio": 0.9,
-        "roof_width_ratio": 0.74,
-        "bumper_width_ratio": 0.97,
-        "bumper_depth_mm": 250
-      },
-      "tolerance_mm": 0,
+      "id": "wheel_arch_rear_dims",
+      "component": "Rear wheel arch opening: width and height above hub centre",
+      "tolerance_mm": 60,
       "sources": [
         {
           "url": "user-supplied photos: dealer listing of a 1989 Volvo 240 DL sedan (not committed)",
-          "quote": "front/rear straight-on and 3/4 photos, judged by eye",
-          "figure": "n/a"
+          "quote": "user photo 11 (left side, 1989 Volvo 240 DL sedan; car faces LEFT in the image)",
+          "figure": "pixel readings in specs/photo_jobs/side_profile.json"
+        }
+      ],
+      "confidence": "derived",
+      "derivation": "Y: ks=6.315 mm/px between hubs (wheelbase 2649/419.5 px), kf=6.825, kr=6.829 mm/px beyond hubs (pinned to published overhangs); Z: kz=6.429 mm/px (roof peak pinned to published height 1440). x 531->630, arch top y=316, hub y=370.",
+      "notes": "Measured on a 1989 Volvo 240 DL (user-supplied snapshot), not committed. Shell above the sills assumed unchanged vs other years. Pixel reading +/-2 px plus ~5% snapshot allowance.",
+      "dims": {
+        "width": 625.2,
+        "height_above_hub": 347.1
+      }
+    },
+    {
+      "id": "tire_section_width",
+      "component": "Stock tire section width (tread/sidewall bulge, along axle)",
+      "value_mm": 185,
+      "tolerance_mm": 3,
+      "sources": [
+        {
+          "url": "https://tiresize.com/tires/Volvo/240/1989/",
+          "quote": "185/70R14",
+          "figure": "section width 185 mm"
+        }
+      ],
+      "confidence": "derived",
+      "derivation": "First number of tire_stock 185/70R14 (nominal section width on the measuring rim). Used as bbox_x check of WHEEL_FL.",
+      "notes": "Nominal; a real tire's width varies with rim width.",
+      "check": {
+        "object": "WHEEL_FL",
+        "measure": "bbox_x"
+      }
+    },
+    {
+      "id": "wheel_offset_stock",
+      "component": "Stock wheel offset (ET)",
+      "value_mm": 22,
+      "tolerance_mm": 5,
+      "sources": [
+        {
+          "url": "https://www.tirewheelguide.com/",
+          "quote": "1974 Volvo 240 listing ET25; 1990/91 listings ET20 (found in an earlier session; exact page URLs not recorded, pages did not fetch in a later session)",
+          "figure": "ET25 and ET20"
         }
       ],
       "confidence": "estimated",
-      "derivation": "No source. Plan-view taper of half-width at the fascia vs the widest point (front 0.92, rear 0.90), roof half-width as a fraction of body half-width (0.74), bumper width as a fraction of overall width (0.97), bumper depth 250 mm: chosen to resemble the user photos. They shape the blockout only: verify_dimensions does not check them. Replace with measured data in the glass/detail stages.",
-      "notes": "Provisional, user approved starting the blockout with derived values; these four ratios are the least-sourced part."
+      "derivation": "Midpoint of ET20 (1990/91 listings) and ET25 (1974 listing): (20+25)/2 = 22.5, rounded to ET22. No 1989-specific figure found.",
+      "notes": "PROVISIONAL (user approved). Replace with a 1989 source or a wheel-level measurement. Stage 2 geometry does not depend on it (rim disc is centred on the tire plane)."
     }
   ],
   "gaps": [
@@ -740,23 +803,6 @@
       "tried": [
         "WebSearch trunk opening",
         "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
-      ]
-    },
-    {
-      "component": "wheel_arch_rear_dims",
-      "what_is_missing": "No published arch sizes; could be measured from blueprints/photos.",
-      "tried": [
-        "none productive",
-        "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
-      ]
-    },
-    {
-      "component": "wheel_offset_stock",
-      "what_is_missing": "No 1989 DL offset found. Earlier ET22 was an estimate from 1974/1990 aftermarket DBs; removed, not invented.",
-      "tried": [
-        "WebSearch 1989 Volvo 240 offset (none for DL 14in)",
-        "tirewheelguide 1974/1990 (1974/1990 only, fetch 000 this session)",
-        "iseecars 1989 wheel-rim-size (no offset field)"
       ]
     },
     {

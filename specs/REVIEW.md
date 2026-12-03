@@ -6,7 +6,7 @@ READY = all needed ids sourced; PARTIAL = some estimated; BLOCKED = some missing
 |---|---|---|---|
 | 0 Reference cage (envelope, axles, wheel centres) | **PARTIAL** | - | track_front, track_rear |
 | 1 Body shell blockout | **READY** | - | - |
-| 2 Wheel wells + wheels/tires | **BLOCKED** | wheel_arch_rear_dims, wheel_offset_stock | - |
+| 2 Wheel wells + wheels/tires | **PARTIAL** | - | wheel_offset_stock |
 | 3 Glass + door apertures | **BLOCKED** | windshield_dims, backlight_dims, trunk_aperture_dims | - |
 | 4 Interior volume | **BLOCKED** | floor_height, headliner_height, seat_front_dims, dash_depth, console_dims, pedal_box_dims, door_card_dims_front | - |
 | 5 Lights, grille, trim detail | **READY** | - | - |
@@ -39,6 +39,7 @@ READY = all needed ids sourced; PARTIAL = some estimated; BLOCKED = some missing
 - shoulder_room_front: 1397.0 (+/-25) [published]
 - shoulder_room_rear: 1346.2 (+/-25) [published]
 - steering_wheel_diameter: 381 (+/-10) [published]
+- tire_section_width: 185 (+/-3) [derived]
 - wheel_diameter_stock: 355.6 (+/-1) [published]
 - wheelbase: 2649 (+/-5) [published]
 - windshield_rake_deg: 38.5 (+/-4) [derived]
