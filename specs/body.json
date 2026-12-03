@@ -449,6 +449,42 @@
       "notes": "Provisional, user approved starting the blockout with derived values; these four ratios are the least-sourced part."
     },
     {
+      "id": "tire_section_width",
+      "component": "Stock tire section width (tread/sidewall bulge, along axle)",
+      "value_mm": 185,
+      "tolerance_mm": 3,
+      "sources": [
+        {
+          "url": "https://tiresize.com/tires/Volvo/240/1989/",
+          "quote": "185/70R14",
+          "figure": "section width 185 mm"
+        }
+      ],
+      "confidence": "derived",
+      "derivation": "First number of tire_stock 185/70R14 (nominal section width on the measuring rim). Used as bbox_x check of WHEEL_FL.",
+      "notes": "Nominal; a real tire's width varies with rim width.",
+      "check": {
+        "object": "WHEEL_FL",
+        "measure": "bbox_x"
+      }
+    },
+    {
+      "id": "wheel_offset_stock",
+      "component": "Stock wheel offset (ET)",
+      "value_mm": 22,
+      "tolerance_mm": 5,
+      "sources": [
+        {
+          "url": "https://www.tirewheelguide.com/",
+          "quote": "1974 Volvo 240 listing ET25; 1990/91 listings ET20 (found in an earlier session; exact page URLs not recorded, pages did not fetch in a later session)",
+          "figure": "ET25 and ET20"
+        }
+      ],
+      "confidence": "estimated",
+      "derivation": "Midpoint of ET20 (1990/91 listings) and ET25 (1974 listing): (20+25)/2 = 22.5, rounded to ET22. No 1989-specific figure found.",
+      "notes": "PROVISIONAL (user approved). Replace with a 1989 source or a wheel-level measurement. Stage 2 geometry does not depend on it (rim disc is centred on the tire plane)."
+    },
+    {
       "id": "side_profile_upper",
       "component": "Side silhouette points (Y,Z mm) from front fascia over hood, roof, deck to rear fascia",
       "tolerance_mm": 60,
@@ -633,11 +669,38 @@
         }
       ],
       "confidence": "derived",
-      "derivation": "Y: ks=6.315 mm/px between hubs (wheelbase 2649/419.5 px), kf=6.825, kr=6.829 mm/px beyond hubs (pinned to published overhangs); Z: kz=6.429 mm/px (roof peak pinned to published height 1440). x 263.5->413.5, y 357->196.",
+      "derivation": "Y: ks=6.315 mm/px between hubs (wheelbase 2649/419.5 px), kf=6.825, kr=6.829 mm/px beyond hubs (pinned to published overhangs); Z: kz=6.429 mm/px (roof peak pinned to published height 1440). x 263.5->413.5, y 357->196. outline_yz_mm = polygon of the opening (front door front edge follows the A-pillar line; top kept 4 px below the roof drip edge), same mapping.",
       "notes": "Measured on a 1989 Volvo 240 DL (user-supplied snapshot), not committed. Shell above the sills assumed unchanged vs other years. Pixel reading +/-2 px plus ~5% snapshot allowance.",
       "dims": {
         "width": 947.2,
         "height": 1035.0
+      },
+      "outline_yz_mm": [
+        [
+          652.0,
+          398.6
+        ],
+        [
+          652.0,
+          970.7
+        ],
+        [
+          259.2,
+          1395.0
+        ],
+        [
+          -295.2,
+          1407.9
+        ],
+        [
+          -295.2,
+          398.6
+        ]
+      ],
+      "check": {
+        "object": "SHUTLINE_DOOR_FL",
+        "measure": "bbox_y",
+        "key": "width"
       }
     },
     {
@@ -652,11 +715,34 @@
         }
       ],
       "confidence": "derived",
-      "derivation": "Y: ks=6.315 mm/px between hubs (wheelbase 2649/419.5 px), kf=6.825, kr=6.829 mm/px beyond hubs (pinned to published overhangs); Z: kz=6.429 mm/px (roof peak pinned to published height 1440). x 413.5->546, y 357->196.",
+      "derivation": "Y: ks=6.315 mm/px between hubs (wheelbase 2649/419.5 px), kf=6.825, kr=6.829 mm/px beyond hubs (pinned to published overhangs); Z: kz=6.429 mm/px (roof peak pinned to published height 1440). x 413.5->546, y 357->196. outline_yz_mm = polygon of the opening (front door front edge follows the A-pillar line; top kept 4 px below the roof drip edge), same mapping.",
       "notes": "Measured on a 1989 Volvo 240 DL (user-supplied snapshot), not committed. Shell above the sills assumed unchanged vs other years. Pixel reading +/-2 px plus ~5% snapshot allowance.",
       "dims": {
         "width": 836.7,
         "height": 1035.0
+      },
+      "outline_yz_mm": [
+        [
+          -295.2,
+          398.6
+        ],
+        [
+          -295.2,
+          1407.9
+        ],
+        [
+          -1131.9,
+          1407.9
+        ],
+        [
+          -1131.9,
+          398.6
+        ]
+      ],
+      "check": {
+        "object": "SHUTLINE_DOOR_RL",
+        "measure": "bbox_y",
+        "key": "width"
       }
     },
     {
@@ -671,11 +757,35 @@
         }
       ],
       "confidence": "derived",
-      "derivation": "Y: ks=6.315 mm/px between hubs (wheelbase 2649/419.5 px), kf=6.825, kr=6.829 mm/px beyond hubs (pinned to published overhangs); Z: kz=6.429 mm/px (roof peak pinned to published height 1440). x 301->391, y 203->265 (glass is a trapezoid; bottom width given).",
+      "derivation": "Y: ks=6.315 mm/px between hubs (wheelbase 2649/419.5 px), kf=6.825, kr=6.829 mm/px beyond hubs (pinned to published overhangs); Z: kz=6.429 mm/px (roof peak pinned to published height 1440). x 301->391, y 203->265 (glass is a trapezoid; width_top from x0_top->x1_top at the top edge, read at stage 3).",
       "notes": "Measured on a 1989 Volvo 240 DL (user-supplied snapshot), not committed. Shell above the sills assumed unchanged vs other years. Pixel reading +/-2 px plus ~5% snapshot allowance.",
       "dims": {
         "width_bottom": 568.3,
-        "height": 398.6
+        "height": 398.6,
+        "width_top": 385.2
+      },
+      "outline_yz_mm": [
+        [
+          415.2,
+          990.0
+        ],
+        [
+          -153.1,
+          990.0
+        ],
+        [
+          -153.1,
+          1388.6
+        ],
+        [
+          232.1,
+          1388.6
+        ]
+      ],
+      "check": {
+        "object": "GLASS_DOOR_FL",
+        "measure": "bbox_y",
+        "key": "width_bottom"
       }
     },
     {
@@ -690,11 +800,35 @@
         }
       ],
       "confidence": "derived",
-      "derivation": "Y: ks=6.315 mm/px between hubs (wheelbase 2649/419.5 px), kf=6.825, kr=6.829 mm/px beyond hubs (pinned to published overhangs); Z: kz=6.429 mm/px (roof peak pinned to published height 1440). x 422->487, y 203->265 (glass is a trapezoid; bottom width given).",
+      "derivation": "Y: ks=6.315 mm/px between hubs (wheelbase 2649/419.5 px), kf=6.825, kr=6.829 mm/px beyond hubs (pinned to published overhangs); Z: kz=6.429 mm/px (roof peak pinned to published height 1440). x 422->487, y 203->265 (glass is a trapezoid; width_top from x0_top->x1_top at the top edge, read at stage 3).",
       "notes": "Measured on a 1989 Volvo 240 DL (user-supplied snapshot), not committed. Shell above the sills assumed unchanged vs other years. Pixel reading +/-2 px plus ~5% snapshot allowance.",
       "dims": {
         "width_bottom": 410.5,
-        "height": 398.6
+        "height": 398.6,
+        "width_top": 391.5
+      },
+      "outline_yz_mm": [
+        [
+          -348.9,
+          990.0
+        ],
+        [
+          -759.3,
+          990.0
+        ],
+        [
+          -740.4,
+          1388.6
+        ],
+        [
+          -348.9,
+          1388.6
+        ]
+      ],
+      "check": {
+        "object": "GLASS_DOOR_RL",
+        "measure": "bbox_y",
+        "key": "width_bottom"
       }
     },
     {
@@ -736,67 +870,103 @@
       }
     },
     {
-      "id": "tire_section_width",
-      "component": "Stock tire section width (tread/sidewall bulge, along axle)",
-      "value_mm": 185,
-      "tolerance_mm": 3,
+      "placement": {
+        "profile_segment": [
+          4,
+          5
+        ],
+        "note": "indices into side_profile_upper points_mm: cowl corner -> roof edge; glass lies on the shell slope between them"
+      },
+      "id": "windshield_dims",
+      "component": "Windshield glass: width at bottom/top and height along the slope (PROVISIONAL)",
+      "dims": {
+        "width_bottom": 1420.2,
+        "width_top": 1135.2,
+        "height": 575.1,
+        "plan_length_y": 358.0,
+        "rise_z": 450.0
+      },
+      "tolerance_mm": 150,
       "sources": [
         {
-          "url": "https://tiresize.com/tires/Volvo/240/1989/",
-          "quote": "185/70R14",
-          "figure": "section width 185 mm"
-        }
-      ],
-      "confidence": "derived",
-      "derivation": "First number of tire_stock 185/70R14 (nominal section width on the measuring rim). Used as bbox_x check of WHEEL_FL.",
-      "notes": "Nominal; a real tire's width varies with rim width.",
-      "check": {
-        "object": "WHEEL_FL",
-        "measure": "bbox_x"
-      }
-    },
-    {
-      "id": "wheel_offset_stock",
-      "component": "Stock wheel offset (ET)",
-      "value_mm": 22,
-      "tolerance_mm": 5,
-      "sources": [
-        {
-          "url": "https://www.tirewheelguide.com/",
-          "quote": "1974 Volvo 240 listing ET25; 1990/91 listings ET20 (found in an earlier session; exact page URLs not recorded, pages did not fetch in a later session)",
-          "figure": "ET25 and ET20"
+          "url": "user-supplied photos: dealer listing of a 1989 Volvo 240 DL sedan (not committed)",
+          "quote": "user photo 9 (front straight-on, 1989 Volvo 240 DL); user photo 8 (rear straight-on, 1989 Volvo 240 DL); user photo 11 (side) for heights",
+          "figure": "pixel readings in specs/photo_jobs/glass_ratio.json and side_profile.json"
         }
       ],
       "confidence": "estimated",
-      "derivation": "Midpoint of ET20 (1990/91 listings) and ET25 (1974 listing): (20+25)/2 = 22.5, rounded to ET22. No 1989-specific figure found.",
-      "notes": "PROVISIONAL (user approved). Replace with a 1989 source or a wheel-level measurement. Stage 2 geometry does not depend on it (rim disc is centred on the tire plane)."
+      "derivation": "RATIO METHOD (no scale at this plane in photo 9). Body width at the cowl = published width 1710 x taper 1.000 x roof/narrowing factor 0.962 at profile point Y=705.7, Z=1035.0 = 1645.4 mm (blockout shape params are estimated). Photo 9: glass base 325 px outer moulding - 2x8 px frame = 309 px; body edge to edge at the cowl 358 px; ratio 0.863. width_bottom = 0.863 x 1645.4 = 1420.2 mm. width_top = width_bottom x (top 263-16 = 247 px)/309 px = 1135.2 mm (raw pixel ratio: perspective makes it a lower bound; blockout roof is 1265 mm wide at the roof edge). height: side-photo windshield line [[326.7, 198], [270, 268]] -> dy 358.0, dz 450.0 (ks/kz mapping of photo_profile.py), hypot = 575.1 mm.",
+      "notes": "PROVISIONAL (user-approved). Width is a ratio estimate against an estimated blockout width; tolerance 150 mm (~10%). Height agrees with the shell cowl-to-roof slope length within ~5%.",
+      "check": {
+        "object": "GLASS_WINDSHIELD",
+        "measure": "bbox_x",
+        "key": "width_bottom"
+      }
+    },
+    {
+      "placement": {
+        "profile_segment": [
+          8,
+          9
+        ],
+        "note": "indices into side_profile_upper points_mm: roof edge -> deck; glass lies on the shell slope between them"
+      },
+      "id": "backlight_dims",
+      "component": "Backlight (rear window) glass: width at bottom/top and height along the slope (PROVISIONAL)",
+      "dims": {
+        "width_bottom": 1463.5,
+        "width_top": 1182.7,
+        "height": 523.5,
+        "plan_length_y": 321.2,
+        "rise_z": 413.4
+      },
+      "tolerance_mm": 200,
+      "sources": [
+        {
+          "url": "user-supplied photos: dealer listing of a 1989 Volvo 240 DL sedan (not committed)",
+          "quote": "user photo 9 (front straight-on, 1989 Volvo 240 DL); user photo 8 (rear straight-on, 1989 Volvo 240 DL); user photo 11 (side) for heights",
+          "figure": "pixel readings in specs/photo_jobs/glass_ratio.json and side_profile.json"
+        }
+      ],
+      "confidence": "estimated",
+      "derivation": "RATIO METHOD (no scale at this plane in photo 8). Body width at the backlight base (Y=-1530.7) = 1710 x taper 0.983 x factor 0.987 = 1659.2 mm (blockout, estimated). Photo 8: glass base 360 px - 2x8 = 344 px; body edge to edge at that plane 390 px (the body edge is hard to see here: reading +/-10 px); ratio 0.882. width_bottom = 1463.5 mm. width_top = x (294-16 = 278 px)/344 px = 1182.7 mm. height: side-photo backlight line [[558.3, 200.7], [606.7, 265]] -> dy 321.2, dz 413.4, hypot = 523.5 mm.",
+      "notes": "PROVISIONAL (user-approved). Least certain of the three: the body edge at the window plane is barely visible in photo 8. Tolerance 200 mm (~14%).",
+      "check": {
+        "object": "GLASS_BACKLIGHT",
+        "measure": "bbox_x",
+        "key": "width_bottom"
+      }
+    },
+    {
+      "placement": {
+        "front_y_mm": -1530.7,
+        "rear_y_mm": -2495.7
+      },
+      "id": "trunk_aperture_dims",
+      "component": "Trunk lid opening line on the deck: width at the rear edge and length front-to-rear (PROVISIONAL)",
+      "dims": {
+        "width_rear": 1335.4,
+        "length_y": 965.0
+      },
+      "tolerance_mm": 150,
+      "sources": [
+        {
+          "url": "user-supplied photos: dealer listing of a 1989 Volvo 240 DL sedan (not committed)",
+          "quote": "user photo 9 (front straight-on, 1989 Volvo 240 DL); user photo 8 (rear straight-on, 1989 Volvo 240 DL); user photo 11 (side) for heights",
+          "figure": "pixel readings in specs/photo_jobs/glass_ratio.json and side_profile.json"
+        }
+      ],
+      "confidence": "estimated",
+      "derivation": "width_rear: lid rear-edge pixels [125, 662] = 537 px x 2.4867 mm/px (rear_panel_width derivation: plate-bracket strip 7 in assumed / 71.5 px (specs/body.json rear_panel_width)) = 1335.4 mm; scale is valid at the tail plane where the lid's rear edge lies, +/-10% plane/lens allowance (same method as rear_panel_width). length_y: lid front = backlight base (side-photo px [606.7, 265], Y=-1530.7) to the rear deck point (px [748, 276], Y=-2495.7) = 965.0 mm; the true lid front edge/hinge line is not visible in any photo, so lid front is assumed at the glass base. Opening below the deck (trunk floor, sill height) is NOT covered: trunk_floor_height stays a gap.",
+      "notes": "PROVISIONAL (user-approved). Lid outline only, not an opening depth. Tolerance 150 mm.",
+      "check": {
+        "object": "SHUTLINE_TRUNK",
+        "measure": "bbox_y",
+        "key": "length_y"
+      }
     }
   ],
   "gaps": [
-    {
-      "component": "windshield_dims",
-      "what_is_missing": "Glass sizes only in parts catalogs/blueprints.",
-      "tried": [
-        "WebSearch",
-        "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
-      ]
-    },
-    {
-      "component": "backlight_dims",
-      "what_is_missing": "Glass sizes only in parts catalogs/blueprints.",
-      "tried": [
-        "WebSearch",
-        "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
-      ]
-    },
-    {
-      "component": "trunk_aperture_dims",
-      "what_is_missing": "Trunk volume exists in specs but no opening dims or floor height found.",
-      "tried": [
-        "WebSearch trunk opening",
-        "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
-      ]
-    },
     {
       "component": "trunk_floor_height",
       "what_is_missing": "Trunk volume exists in specs but no opening dims or floor height found.",

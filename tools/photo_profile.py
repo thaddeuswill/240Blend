@@ -67,11 +67,22 @@ for k, nm in (("front", "door_aperture_front"), ("rear", "door_aperture_rear")):
     new.append(ent(nm, f"{k.capitalize()} door opening, side view: width along body and height sill to roof drip",
                    dims={"width": dx(d["x0"], d["x1"]), "height": dz(d["sill_y"], d["top_y"])},
                    tol=t(dx(d["x0"], d["x1"])), deriv=f"x {d['x0']}->{d['x1']}, y {d['sill_y']}->{d['top_y']}."))
+    ytop = d["top_y"] + 4  # stay just below the roof drip edge so the outline lies on the side face
+    if k == "front":  # front edge follows the A-pillar line up from the cowl
+        (tx, ty), (bx, by) = job["windshield_line_px"]  # top end first, cowl end second
+        poly = [(d["x0"], d["sill_y"]), (d["x0"], by), (tx - 1, ty + 4), (d["x1"], ytop), (d["x1"], d["sill_y"])]
+    else:
+        poly = [(d["x0"], d["sill_y"]), (d["x0"], ytop), (d["x1"], ytop), (d["x1"], d["sill_y"])]
+    new[-1]["outline_yz_mm"] = [[round(Y(px), 1), round(Z(py), 1)] for px, py in poly]
+    new[-1]["derivation"] += " outline_yz_mm = polygon of the opening (front door front edge follows the A-pillar line; top kept 4 px below the roof drip edge), same mapping."
 for k, nm in (("front", "side_glass_front_dims"), ("rear", "side_glass_rear_dims")):
     g = job[f"glass_{k}_px"]
     new.append(ent(nm, f"{k.capitalize()} door side glass at its lower edge: width and height",
-                   dims={"width_bottom": dx(g["x0"], g["x1"]), "height": dz(g["top_y"], g["bottom_y"])},
-                   tol=t(dx(g["x0"], g["x1"])), deriv=f"x {g['x0']}->{g['x1']}, y {g['top_y']}->{g['bottom_y']} (glass is a trapezoid; bottom width given)."))
+                   dims={"width_bottom": dx(g["x0"], g["x1"]), "height": dz(g["top_y"], g["bottom_y"]),
+                          **({"width_top": dx(g["x0_top"], g["x1_top"])} if "x0_top" in g else {})},
+                   tol=t(dx(g["x0"], g["x1"])), deriv=f"x {g['x0']}->{g['x1']}, y {g['top_y']}->{g['bottom_y']} (glass is a trapezoid; width_top from x0_top->x1_top at the top edge, read at stage 3)."))
+    gp = [(g["x0"], g["bottom_y"]), (g["x1"], g["bottom_y"]), (g.get("x1_top", g["x1"]), g["top_y"]), (g.get("x0_top", g["x0"]), g["top_y"])]
+    new[-1]["outline_yz_mm"] = [[round(Y(px), 1), round(Z(py), 1)] for px, py in gp]
 for side, hub in (("front", "front_hub"), ("rear", "rear_hub")):
     a = job[f"arch_{side}_px"]
     new.append(ent(f"wheel_arch_{side}_dims", f"{side.capitalize()} wheel arch opening: width and height above hub centre",

@@ -1,0 +1,24 @@
+{
+ "photo_front": "user photo 9 (front straight-on, 1989 Volvo 240 DL)",
+ "photo_rear": "user photo 8 (rear straight-on, 1989 Volvo 240 DL)",
+ "source_note": "user-supplied photos: dealer listing of a 1989 Volvo 240 DL sedan (not committed)",
+ "pixel_readings_note": "Pixel coords read off 2x gridded crops of the 800x600 photos, +/-3 px. Straight-on photos have NO scale at the windshield/backlight plane, so widths are taken as a RATIO to a body width read in the same photo at the same plane.",
+ "frame_px": 8,
+ "frame_note": "Chrome moulding + seal assumed ~8 px (about 20 mm) on each side of the glass; subtracted from the outer-moulding readings.",
+ "windshield": {
+  "outer_base_x": [222, 547], "outer_top_x": [252, 515],
+  "body_at_cowl_x": [205, 563],
+  "station_profile_index": 4
+ },
+ "backlight": {
+  "outer_base_x": [210, 570], "outer_top_x": [241, 535],
+  "body_at_base_x": [195, 585],
+  "station_y_mm": -1530.7
+ },
+ "trunk": {
+  "lid_rear_edge_x": [125, 662],
+  "bracket_scale_mm_per_px": 2.4867,
+  "scale_source": "rear_panel_width derivation: plate-bracket strip 7 in assumed / 71.5 px (specs/body.json rear_panel_width)",
+  "front_line_px": [606.7, 265], "rear_deck_px": [748, 276]
+ }
+}

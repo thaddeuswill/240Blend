@@ -12,8 +12,8 @@
  "backlight_line_px": [[558.3,200.7],[606.7,265]],
  "door_front_px": {"x0": 263.5, "x1": 413.5, "sill_y": 357, "top_y": 196},
  "door_rear_px": {"x0": 413.5, "x1": 546, "sill_y": 357, "top_y": 196},
- "glass_front_px": {"x0": 301, "x1": 391, "top_y": 203, "bottom_y": 265},
- "glass_rear_px": {"x0": 422, "x1": 487, "top_y": 203, "bottom_y": 265},
+ "glass_front_px": {"x0": 301, "x1": 391, "top_y": 203, "bottom_y": 265, "x0_top": 330, "x1_top": 391},
+ "glass_rear_px": {"x0": 422, "x1": 487, "top_y": 203, "bottom_y": 265, "x0_top": 422, "x1_top": 484},
  "arch_front_px": {"x0": 93, "x1": 210, "top_y": 312},
  "arch_rear_px": {"x0": 531, "x1": 630, "top_y": 316}
 }
