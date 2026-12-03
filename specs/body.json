@@ -101,7 +101,11 @@
         }
       ],
       "confidence": "published",
-      "notes": "1989 US: 2649 mm (104.3 in), changed from 2640 mm (1982 value, 103.9-104.0 in in 1982 sources). Wheelbase is 104.3 in in all 1975-93 specs. Feeds overhang sum: overall_length 4844 - 2649 = 2195 mm total overhang (front/rear split still a gap)."
+      "notes": "1989 US: 2649 mm (104.3 in), changed from 2640 mm (1982 value, 103.9-104.0 in in 1982 sources). Wheelbase is 104.3 in in all 1975-93 specs. Feeds overhang sum: overall_length 4844 - 2649 = 2195 mm total overhang (front/rear split still a gap).",
+      "check": {
+        "object": "CAR_ORIGIN",
+        "measure": "dist:AXLE_FRONT:AXLE_REAR"
+      }
     },
     {
       "id": "ground_clearance",
@@ -388,7 +392,11 @@
       ],
       "confidence": "estimated",
       "derivation": "Not found for 1989. Carried over from the 1979 Volvo manual (1975-82 cars); cars-data lists 1430 for a later 240. Spread 10 mm, tolerance set to 15.",
-      "notes": "PROVISIONAL (user approved provisional values for the reference cage). Replace when a 1989 source or a wheel-level photo is available."
+      "notes": "PROVISIONAL (user approved provisional values for the reference cage). Replace when a 1989 source or a wheel-level photo is available.",
+      "check": {
+        "object": "CAR_ORIGIN",
+        "measure": "dist:WC_FL:WC_FR"
+      }
     },
     {
       "id": "track_rear",
@@ -404,42 +412,304 @@
       ],
       "confidence": "estimated",
       "derivation": "Not found for 1989. Carried over from the 1979 Volvo manual; cars-data lists 1360 for a later 240. Tolerance 15.",
-      "notes": "PROVISIONAL (user approved provisional values for the reference cage). Replace when a 1989 source or a wheel-level photo is available."
+      "notes": "PROVISIONAL (user approved provisional values for the reference cage). Replace when a 1989 source or a wheel-level photo is available.",
+      "check": {
+        "object": "CAR_ORIGIN",
+        "measure": "dist:WC_RL:WC_RR"
+      }
+    },
+    {
+      "id": "side_profile_upper",
+      "component": "Side silhouette points (Y,Z mm) from front fascia over hood, roof, deck to rear fascia",
+      "tolerance_mm": 60,
+      "sources": [
+        {
+          "url": "user-supplied photos: dealer listing of a 1989 Volvo 240 DL sedan (not committed)",
+          "quote": "user photo 11 (left side, 1989 Volvo 240 DL sedan; car faces LEFT in the image)",
+          "figure": "pixel readings in specs/photo_jobs/side_profile.json"
+        }
+      ],
+      "confidence": "derived",
+      "derivation": "Y: ks=6.315 mm/px between hubs (wheelbase 2649/419.5 px), kf=6.825, kr=6.829 mm/px beyond hubs (pinned to published overhangs); Z: kz=6.429 mm/px (roof peak pinned to published height 1440). Each point = (Y(x_px), Z(y_px)) of outline_upper_px.",
+      "notes": "Measured on a 1989 Volvo 240 DL (user-supplied snapshot), not committed. Shell above the sills assumed unchanged vs other years. Pixel reading +/-2 px plus ~5% snapshot allowance.",
+      "points_mm": [
+        [
+          2150.3,
+          559.3
+        ],
+        [
+          2123.0,
+          816.4
+        ],
+        [
+          1713.5,
+          938.6
+        ],
+        [
+          1305.6,
+          1002.9
+        ],
+        [
+          705.7,
+          1035.0
+        ],
+        [
+          251.0,
+          1433.6
+        ],
+        [
+          -462.5,
+          1440.0
+        ],
+        [
+          -1030.9,
+          1427.1
+        ],
+        [
+          -1207.7,
+          1401.4
+        ],
+        [
+          -1532.8,
+          990.0
+        ],
+        [
+          -2031.3,
+          957.9
+        ],
+        [
+          -2495.7,
+          919.3
+        ],
+        [
+          -2550.4,
+          585.0
+        ]
+      ]
+    },
+    {
+      "id": "body_bottom_height",
+      "component": "Underside of body shell (rocker bottom) above ground",
+      "tolerance_mm": 40,
+      "sources": [
+        {
+          "url": "user-supplied photos: dealer listing of a 1989 Volvo 240 DL sedan (not committed)",
+          "quote": "user photo 11 (left side, 1989 Volvo 240 DL sedan; car faces LEFT in the image)",
+          "figure": "pixel readings in specs/photo_jobs/side_profile.json"
+        }
+      ],
+      "confidence": "derived",
+      "derivation": "Y: ks=6.315 mm/px between hubs (wheelbase 2649/419.5 px), kf=6.825, kr=6.829 mm/px beyond hubs (pinned to published overhangs); Z: kz=6.429 mm/px (roof peak pinned to published height 1440). Z(y=372).",
+      "notes": "Measured on a 1989 Volvo 240 DL (user-supplied snapshot), not committed. Shell above the sills assumed unchanged vs other years. Pixel reading +/-2 px plus ~5% snapshot allowance.",
+      "value_mm": 302.1
+    },
+    {
+      "id": "bumper_front_dims",
+      "component": "Front bumper, heights above ground (width not measurable from side view)",
+      "tolerance_mm": 42,
+      "sources": [
+        {
+          "url": "user-supplied photos: dealer listing of a 1989 Volvo 240 DL sedan (not committed)",
+          "quote": "user photo 11 (left side, 1989 Volvo 240 DL sedan; car faces LEFT in the image)",
+          "figure": "pixel readings in specs/photo_jobs/side_profile.json"
+        }
+      ],
+      "confidence": "derived",
+      "derivation": "Y: ks=6.315 mm/px between hubs (wheelbase 2649/419.5 px), kf=6.825, kr=6.829 mm/px beyond hubs (pinned to published overhangs); Z: kz=6.429 mm/px (roof peak pinned to published height 1440). Z() of the black bumper's top and bottom edges.",
+      "notes": "Measured on a 1989 Volvo 240 DL (user-supplied snapshot), not committed. Shell above the sills assumed unchanged vs other years. Pixel reading +/-2 px plus ~5% snapshot allowance.",
+      "dims": {
+        "top_height": 552.9,
+        "bottom_height": 282.9,
+        "height": 270.0
+      }
+    },
+    {
+      "id": "bumper_rear_dims",
+      "component": "Rear bumper, heights above ground (width not measurable from side view)",
+      "tolerance_mm": 40,
+      "sources": [
+        {
+          "url": "user-supplied photos: dealer listing of a 1989 Volvo 240 DL sedan (not committed)",
+          "quote": "user photo 11 (left side, 1989 Volvo 240 DL sedan; car faces LEFT in the image)",
+          "figure": "pixel readings in specs/photo_jobs/side_profile.json"
+        }
+      ],
+      "confidence": "derived",
+      "derivation": "Y: ks=6.315 mm/px between hubs (wheelbase 2649/419.5 px), kf=6.825, kr=6.829 mm/px beyond hubs (pinned to published overhangs); Z: kz=6.429 mm/px (roof peak pinned to published height 1440). Z() of the black bumper's top and bottom edges.",
+      "notes": "Measured on a 1989 Volvo 240 DL (user-supplied snapshot), not committed. Shell above the sills assumed unchanged vs other years. Pixel reading +/-2 px plus ~5% snapshot allowance.",
+      "dims": {
+        "top_height": 585.0,
+        "bottom_height": 340.7,
+        "height": 244.3
+      }
+    },
+    {
+      "id": "windshield_rake_deg",
+      "component": "Windshield/A-pillar angle from vertical (side view)",
+      "tolerance_mm": 4,
+      "sources": [
+        {
+          "url": "user-supplied photos: dealer listing of a 1989 Volvo 240 DL sedan (not committed)",
+          "quote": "user photo 11 (left side, 1989 Volvo 240 DL sedan; car faces LEFT in the image)",
+          "figure": "pixel readings in specs/photo_jobs/side_profile.json"
+        }
+      ],
+      "confidence": "derived",
+      "derivation": "Y: ks=6.315 mm/px between hubs (wheelbase 2649/419.5 px), kf=6.825, kr=6.829 mm/px beyond hubs (pinned to published overhangs); Z: kz=6.429 mm/px (roof peak pinned to published height 1440). atan(dx*ks / dz*kz) of line [[326.7, 198], [270, 268]]; angle from VERTICAL, 90-this = from horizontal.",
+      "notes": "Measured on a 1989 Volvo 240 DL (user-supplied snapshot), not committed. Shell above the sills assumed unchanged vs other years. Pixel reading +/-2 px plus ~5% snapshot allowance.",
+      "value_mm": 38.5
+    },
+    {
+      "id": "a_pillar_rake_deg",
+      "component": "A-pillar angle from vertical (same line as windshield edge in side view)",
+      "tolerance_mm": 4,
+      "sources": [
+        {
+          "url": "user-supplied photos: dealer listing of a 1989 Volvo 240 DL sedan (not committed)",
+          "quote": "user photo 11 (left side, 1989 Volvo 240 DL sedan; car faces LEFT in the image)",
+          "figure": "pixel readings in specs/photo_jobs/side_profile.json"
+        }
+      ],
+      "confidence": "derived",
+      "derivation": "Y: ks=6.315 mm/px between hubs (wheelbase 2649/419.5 px), kf=6.825, kr=6.829 mm/px beyond hubs (pinned to published overhangs); Z: kz=6.429 mm/px (roof peak pinned to published height 1440). Same measured line as windshield_rake_deg.",
+      "notes": "Measured on a 1989 Volvo 240 DL (user-supplied snapshot), not committed. Shell above the sills assumed unchanged vs other years. Pixel reading +/-2 px plus ~5% snapshot allowance.",
+      "value_mm": 38.5
+    },
+    {
+      "id": "backlight_rake_deg",
+      "component": "Rear window angle from vertical (side view)",
+      "tolerance_mm": 4,
+      "sources": [
+        {
+          "url": "user-supplied photos: dealer listing of a 1989 Volvo 240 DL sedan (not committed)",
+          "quote": "user photo 11 (left side, 1989 Volvo 240 DL sedan; car faces LEFT in the image)",
+          "figure": "pixel readings in specs/photo_jobs/side_profile.json"
+        }
+      ],
+      "confidence": "derived",
+      "derivation": "Y: ks=6.315 mm/px between hubs (wheelbase 2649/419.5 px), kf=6.825, kr=6.829 mm/px beyond hubs (pinned to published overhangs); Z: kz=6.429 mm/px (roof peak pinned to published height 1440). Same method on line [[558.3, 200.7], [606.7, 265]].",
+      "notes": "Measured on a 1989 Volvo 240 DL (user-supplied snapshot), not committed. Shell above the sills assumed unchanged vs other years. Pixel reading +/-2 px plus ~5% snapshot allowance.",
+      "value_mm": 36.5
+    },
+    {
+      "id": "door_aperture_front",
+      "component": "Front door opening, side view: width along body and height sill to roof drip",
+      "tolerance_mm": 76,
+      "sources": [
+        {
+          "url": "user-supplied photos: dealer listing of a 1989 Volvo 240 DL sedan (not committed)",
+          "quote": "user photo 11 (left side, 1989 Volvo 240 DL sedan; car faces LEFT in the image)",
+          "figure": "pixel readings in specs/photo_jobs/side_profile.json"
+        }
+      ],
+      "confidence": "derived",
+      "derivation": "Y: ks=6.315 mm/px between hubs (wheelbase 2649/419.5 px), kf=6.825, kr=6.829 mm/px beyond hubs (pinned to published overhangs); Z: kz=6.429 mm/px (roof peak pinned to published height 1440). x 263.5->413.5, y 357->196.",
+      "notes": "Measured on a 1989 Volvo 240 DL (user-supplied snapshot), not committed. Shell above the sills assumed unchanged vs other years. Pixel reading +/-2 px plus ~5% snapshot allowance.",
+      "dims": {
+        "width": 947.2,
+        "height": 1035.0
+      }
+    },
+    {
+      "id": "door_aperture_rear",
+      "component": "Rear door opening, side view: width along body and height sill to roof drip",
+      "tolerance_mm": 67,
+      "sources": [
+        {
+          "url": "user-supplied photos: dealer listing of a 1989 Volvo 240 DL sedan (not committed)",
+          "quote": "user photo 11 (left side, 1989 Volvo 240 DL sedan; car faces LEFT in the image)",
+          "figure": "pixel readings in specs/photo_jobs/side_profile.json"
+        }
+      ],
+      "confidence": "derived",
+      "derivation": "Y: ks=6.315 mm/px between hubs (wheelbase 2649/419.5 px), kf=6.825, kr=6.829 mm/px beyond hubs (pinned to published overhangs); Z: kz=6.429 mm/px (roof peak pinned to published height 1440). x 413.5->546, y 357->196.",
+      "notes": "Measured on a 1989 Volvo 240 DL (user-supplied snapshot), not committed. Shell above the sills assumed unchanged vs other years. Pixel reading +/-2 px plus ~5% snapshot allowance.",
+      "dims": {
+        "width": 836.7,
+        "height": 1035.0
+      }
+    },
+    {
+      "id": "side_glass_front_dims",
+      "component": "Front door side glass at its lower edge: width and height",
+      "tolerance_mm": 45,
+      "sources": [
+        {
+          "url": "user-supplied photos: dealer listing of a 1989 Volvo 240 DL sedan (not committed)",
+          "quote": "user photo 11 (left side, 1989 Volvo 240 DL sedan; car faces LEFT in the image)",
+          "figure": "pixel readings in specs/photo_jobs/side_profile.json"
+        }
+      ],
+      "confidence": "derived",
+      "derivation": "Y: ks=6.315 mm/px between hubs (wheelbase 2649/419.5 px), kf=6.825, kr=6.829 mm/px beyond hubs (pinned to published overhangs); Z: kz=6.429 mm/px (roof peak pinned to published height 1440). x 301->391, y 203->265 (glass is a trapezoid; bottom width given).",
+      "notes": "Measured on a 1989 Volvo 240 DL (user-supplied snapshot), not committed. Shell above the sills assumed unchanged vs other years. Pixel reading +/-2 px plus ~5% snapshot allowance.",
+      "dims": {
+        "width_bottom": 568.3,
+        "height": 398.6
+      }
+    },
+    {
+      "id": "side_glass_rear_dims",
+      "component": "Rear door side glass at its lower edge: width and height",
+      "tolerance_mm": 33,
+      "sources": [
+        {
+          "url": "user-supplied photos: dealer listing of a 1989 Volvo 240 DL sedan (not committed)",
+          "quote": "user photo 11 (left side, 1989 Volvo 240 DL sedan; car faces LEFT in the image)",
+          "figure": "pixel readings in specs/photo_jobs/side_profile.json"
+        }
+      ],
+      "confidence": "derived",
+      "derivation": "Y: ks=6.315 mm/px between hubs (wheelbase 2649/419.5 px), kf=6.825, kr=6.829 mm/px beyond hubs (pinned to published overhangs); Z: kz=6.429 mm/px (roof peak pinned to published height 1440). x 422->487, y 203->265 (glass is a trapezoid; bottom width given).",
+      "notes": "Measured on a 1989 Volvo 240 DL (user-supplied snapshot), not committed. Shell above the sills assumed unchanged vs other years. Pixel reading +/-2 px plus ~5% snapshot allowance.",
+      "dims": {
+        "width_bottom": 410.5,
+        "height": 398.6
+      }
+    },
+    {
+      "id": "wheel_arch_front_dims",
+      "component": "Front wheel arch opening: width and height above hub centre",
+      "tolerance_mm": 60,
+      "sources": [
+        {
+          "url": "user-supplied photos: dealer listing of a 1989 Volvo 240 DL sedan (not committed)",
+          "quote": "user photo 11 (left side, 1989 Volvo 240 DL sedan; car faces LEFT in the image)",
+          "figure": "pixel readings in specs/photo_jobs/side_profile.json"
+        }
+      ],
+      "confidence": "derived",
+      "derivation": "Y: ks=6.315 mm/px between hubs (wheelbase 2649/419.5 px), kf=6.825, kr=6.829 mm/px beyond hubs (pinned to published overhangs); Z: kz=6.429 mm/px (roof peak pinned to published height 1440). x 93->210, arch top y=312, hub y=373.",
+      "notes": "Measured on a 1989 Volvo 240 DL (user-supplied snapshot), not committed. Shell above the sills assumed unchanged vs other years. Pixel reading +/-2 px plus ~5% snapshot allowance.",
+      "dims": {
+        "width": 738.8,
+        "height_above_hub": 392.1
+      }
+    },
+    {
+      "id": "blockout_params",
+      "component": "Stage-1 blockout shape parameters (NOT measured dimensions)",
+      "params": {
+        "taper_front_ratio": 0.92,
+        "taper_rear_ratio": 0.9,
+        "roof_width_ratio": 0.74,
+        "bumper_width_ratio": 0.97,
+        "bumper_depth_mm": 250
+      },
+      "tolerance_mm": 0,
+      "sources": [
+        {
+          "url": "user-supplied photos: dealer listing of a 1989 Volvo 240 DL sedan (not committed)",
+          "quote": "front/rear straight-on and 3/4 photos, judged by eye",
+          "figure": "n/a"
+        }
+      ],
+      "confidence": "estimated",
+      "derivation": "No source. Plan-view taper of half-width at the fascia vs the widest point (front 0.92, rear 0.90), roof half-width as a fraction of body half-width (0.74), bumper width as a fraction of overall width (0.97), bumper depth 250 mm: chosen to resemble the user photos. They shape the blockout only: verify_dimensions does not check them. Replace with measured data in the glass/detail stages.",
+      "notes": "Provisional, user approved starting the blockout with derived values; these four ratios are the least-sourced part."
     }
   ],
   "gaps": [
-    {
-      "component": "windshield_rake_deg",
-      "what_is_missing": "Not published in any source reached.",
-      "tried": [
-        "WebSearch windshield rake",
-        "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
-      ]
-    },
-    {
-      "component": "a_pillar_rake_deg",
-      "what_is_missing": "Not published in any source reached.",
-      "tried": [
-        "WebSearch windshield rake",
-        "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
-      ]
-    },
-    {
-      "component": "door_aperture_front",
-      "what_is_missing": "No published door opening sizes.",
-      "tried": [
-        "WebSearch",
-        "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
-      ]
-    },
-    {
-      "component": "door_aperture_rear",
-      "what_is_missing": "No published door opening sizes.",
-      "tried": [
-        "WebSearch",
-        "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
-      ]
-    },
     {
       "component": "windshield_dims",
       "what_is_missing": "Glass sizes only in parts catalogs/blueprints.",
@@ -450,22 +720,6 @@
     },
     {
       "component": "backlight_dims",
-      "what_is_missing": "Glass sizes only in parts catalogs/blueprints.",
-      "tried": [
-        "WebSearch",
-        "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
-      ]
-    },
-    {
-      "component": "side_glass_front_dims",
-      "what_is_missing": "Glass sizes only in parts catalogs/blueprints.",
-      "tried": [
-        "WebSearch",
-        "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
-      ]
-    },
-    {
-      "component": "side_glass_rear_dims",
       "what_is_missing": "Glass sizes only in parts catalogs/blueprints.",
       "tried": [
         "WebSearch",
@@ -489,34 +743,10 @@
       ]
     },
     {
-      "component": "wheel_arch_front_dims",
-      "what_is_missing": "No published arch sizes; could be measured from blueprints/photos.",
-      "tried": [
-        "none productive",
-        "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
-      ]
-    },
-    {
       "component": "wheel_arch_rear_dims",
       "what_is_missing": "No published arch sizes; could be measured from blueprints/photos.",
       "tried": [
         "none productive",
-        "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
-      ]
-    },
-    {
-      "component": "bumper_front_dims",
-      "what_is_missing": "No dimensions. Conflicting model-year notes: one source says 1983 introduced new bumpers on all US 240s; US cars carried 5-mph bumpers earlier in a different style. Confirm the 1982 style against photos or a parts catalog.",
-      "tried": [
-        "WebSearch bumper changes",
-        "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
-      ]
-    },
-    {
-      "component": "bumper_rear_dims",
-      "what_is_missing": "No dimensions. Conflicting model-year notes: one source says 1983 introduced new bumpers on all US 240s; US cars carried 5-mph bumpers earlier in a different style. Confirm the 1982 style against photos or a parts catalog.",
-      "tried": [
-        "WebSearch bumper changes",
         "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
       ]
     },
@@ -534,22 +764,6 @@
       "what_is_missing": "1986-93 US uses replaceable-bulb halogen composite headlamps; no dimensions published. The 165x100 mm rectangular sealed beams are 1981-85 only (Wikipedia North American headlamp table), not 1989.",
       "tried": [
         "https://en.wikipedia.org/wiki/Volvo_200_Series (headlamp table)"
-      ]
-    },
-    {
-      "component": "bumper_front_dims",
-      "what_is_missing": "No dimensioned bumper data for 1986-93 US 5-mph bumpers. Wikipedia lists 5 mph commando bumper standard but no size.",
-      "tried": [
-        "https://en.wikipedia.org/wiki/Volvo_200_Series (equipment list)",
-        "WebSearch 1989 bumper dimensions (none)"
-      ]
-    },
-    {
-      "component": "bumper_rear_dims",
-      "what_is_missing": "No dimensioned bumper data for 1986-93 US 5-mph bumpers. Wikipedia lists 5 mph commando bumper standard but no size.",
-      "tried": [
-        "https://en.wikipedia.org/wiki/Volvo_200_Series (equipment list)",
-        "WebSearch 1989 bumper dimensions (none)"
       ]
     }
   ],

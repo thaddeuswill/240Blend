@@ -1,0 +1,18 @@
+{
+ "photo": "user photo 11 (left side, 1989 Volvo 240 DL sedan; car faces LEFT in the image)",
+ "source_note": "user-supplied photos: dealer listing of a 1989 Volvo 240 DL sedan (not committed)",
+ "pixel_readings_note": "Pixel coords read off 2x-3x gridded crops of the 800x600 photo, +/-2 px.",
+ "ground_y": 419, "front_hub": [157, 373], "rear_hub": [576.5, 370], "nose_x": 20, "tail_x": 761,
+ "roof_y": 195,
+ "outline_upper_px": [[36,332],[40,292],[100,273],[160,263],[255,258],[327,196],[440,195],[530,197],[558,201],[607,265],[680,270],[748,276],[756,328]],
+ "body_bottom_y": 372,
+ "bumper_front_px": {"x_face": 16, "top_y": 333, "bottom_y": 375},
+ "bumper_rear_px": {"x_face": 761, "top_y": 328, "bottom_y": 366},
+ "windshield_line_px": [[326.7,198],[270,268]],
+ "backlight_line_px": [[558.3,200.7],[606.7,265]],
+ "door_front_px": {"x0": 263.5, "x1": 413.5, "sill_y": 357, "top_y": 196},
+ "door_rear_px": {"x0": 413.5, "x1": 546, "sill_y": 357, "top_y": 196},
+ "glass_front_px": {"x0": 301, "x1": 391, "top_y": 203, "bottom_y": 265},
+ "glass_rear_px": {"x0": 422, "x1": 487, "top_y": 203, "bottom_y": 265},
+ "arch_front_px": {"x0": 93, "x1": 210, "top_y": 312}
+}

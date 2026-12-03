@@ -127,7 +127,11 @@ def overall(depsgraph, opts):
         n += bool(pts)
     if n == 0:
         return None
-    return pts_hi - pts_lo, n
+    # Height is measured from the ground plane (Z=0), not from the lowest geometry: the lowest part
+    # is not the ground until the wheels exist. Width and length stay extents.
+    ext = pts_hi - pts_lo
+    ext[2] = pts_hi[2]
+    return ext, n
 
 
 def _row(spec, actual, dev, tol, status, label):
@@ -186,7 +190,7 @@ def main():
         res = overall(dg, opts)
         for eid, axis, nm in (("overall_width_excl_mirrors", 0, "X width"),
                               ("overall_length", 1, "Y length"),
-                              ("overall_height_unladen", 2, "Z height")):
+                              ("overall_height_unladen", 2, "Z top above ground")):
             label = "%s (bbox %s)" % (eid, nm)
             if eid not in specs:
                 fails += 1

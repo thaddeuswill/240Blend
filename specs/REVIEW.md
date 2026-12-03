@@ -5,16 +5,19 @@ READY = all needed ids sourced; PARTIAL = some estimated; BLOCKED = some missing
 | Stage | Status | Missing | Estimated |
 |---|---|---|---|
 | 0 Reference cage (envelope, axles, wheel centres) | **PARTIAL** | - | track_front, track_rear |
-| 1 Body shell blockout | **BLOCKED** | windshield_rake_deg, bumper_front_dims, bumper_rear_dims | - |
-| 2 Wheel wells + wheels/tires | **BLOCKED** | wheel_arch_front_dims, wheel_arch_rear_dims, wheel_offset_stock | - |
-| 3 Glass + door apertures | **BLOCKED** | windshield_dims, backlight_dims, side_glass_front_dims, side_glass_rear_dims, door_aperture_front, door_aperture_rear, trunk_aperture_dims | - |
+| 1 Body shell blockout | **READY** | - | - |
+| 2 Wheel wells + wheels/tires | **BLOCKED** | wheel_arch_rear_dims, wheel_offset_stock | - |
+| 3 Glass + door apertures | **BLOCKED** | windshield_dims, backlight_dims, trunk_aperture_dims | - |
 | 4 Interior volume | **BLOCKED** | floor_height, headliner_height, seat_front_dims, dash_depth, console_dims, pedal_box_dims, door_card_dims_front | - |
-| 5 Lights, grille, trim detail | **BLOCKED** | bumper_front_dims | - |
+| 5 Lights, grille, trim detail | **READY** | - | - |
 | 6 Paint + materials | **PARTIAL** | - | paint_vernon_dark_green_142_paintscratch, paint_vernon_dark_green_142_user |
 
 ## Locked figures (published/measured/derived, mm)
 
+- a_pillar_rake_deg: 38.5 (+/-4) [derived]
+- backlight_rake_deg: 36.5 (+/-4) [derived]
 - beltline_height: 966.1 (+/-49) [derived]
+- body_bottom_height: 302.1 (+/-40) [derived]
 - bolt_pattern: 108 (+/-0) [published]
 - center_bore: 65.1 (+/-0.1) [published]
 - curb_weight: 1288 (+/-50) [published]
@@ -38,3 +41,4 @@ READY = all needed ids sourced; PARTIAL = some estimated; BLOCKED = some missing
 - steering_wheel_diameter: 381 (+/-10) [published]
 - wheel_diameter_stock: 355.6 (+/-1) [published]
 - wheelbase: 2649 (+/-5) [published]
+- windshield_rake_deg: 38.5 (+/-4) [derived]
