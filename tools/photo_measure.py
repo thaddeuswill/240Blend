@@ -27,7 +27,7 @@ Output entries have confidence "derived" with the math shown. Never use for 'pub
 """
 import json, math, sys
 
-PERSPECTIVE_ALLOWANCE = 0.03  # 3 % for a careful straight-on shot with a long lens; raise if not
+PERSPECTIVE_ALLOWANCE = 0.03  # default; override per job with "perspective_allowance" (e.g. 0.05 for a dealer snapshot)
 
 
 def dist(p, q, axis):
@@ -36,6 +36,7 @@ def dist(p, q, axis):
 
 
 def run(job):
+    pa = job.get("perspective_allowance", PERSPECTIVE_ALLOWANCE)
     ref = job["reference"]
     ref_axis = ref.get("axis", "horizontal")
     ref_px = dist(ref["p1"], ref["p2"], ref_axis)
@@ -47,7 +48,7 @@ def run(job):
     for m in job["measurements"]:
         px = dist(m["p1"], m["p2"], m.get("axis", "free"))
         mm = px * scale
-        rel = math.sqrt(ref_rel ** 2 + (math.sqrt(2) / max(px, 1)) ** 2 + PERSPECTIVE_ALLOWANCE ** 2)
+        rel = math.sqrt(ref_rel ** 2 + (math.sqrt(2) / max(px, 1)) ** 2 + pa ** 2)
         tol = max(round(mm * rel), 3)
         out.append({
             "id": m["id"],
@@ -60,7 +61,7 @@ def run(job):
             "confidence": "derived",
             "derivation": (f"{px:.1f} px x scale {scale:.4f} mm/px = {mm:.1f} mm; scale = {ref['name']} "
                            f"{ref['mm']} mm (spec id {ref.get('spec_id', '?')}) / {ref_px:.1f} px; "
-                           f"error est. +/-{tol} mm incl. {PERSPECTIVE_ALLOWANCE*100:.0f}% perspective allowance"),
+                           f"error est. +/-{tol} mm incl. {pa*100:.0f}% perspective allowance"),
         })
     return scale, out
 
