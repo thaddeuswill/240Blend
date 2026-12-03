@@ -1,8 +1,7 @@
+# Heavy binaries and outputs only. Reference photos (png/jpg) stay readable: the spec phase needs them.
 *.blend
 *.blend1
-/renders/
 *.hdr
 *.exr
-*.png
-*.jpg
+/renders/
 /logs/

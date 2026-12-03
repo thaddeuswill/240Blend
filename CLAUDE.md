@@ -10,6 +10,3 @@
 - Agents write results to files and return only paths, counts/status and blockers. No restating findings.
 - Run `scripts/verify_dimensions.py` after each modeling stage; fix any deviation over tolerance before moving on.
 - Run `python3 tools/validate_specs.py` after editing any spec file.
-- Commit and push with `python3 tools/sync.py "message"`.
-- Fetch web pages with `python3 tools/fetch.py OUTDIR URL...` and grep the saved text; do not paste pages into context.
-- Do not commit user-supplied PDFs or photos to the repo; cite them as "user-supplied document".
