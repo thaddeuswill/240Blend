@@ -434,7 +434,8 @@
         "taper_rear_ratio": 0.9,
         "roof_width_ratio": 0.74,
         "bumper_width_ratio": 0.97,
-        "bumper_depth_mm": 250
+        "bumper_depth_mm": 250,
+        "underbody_chamfer_mm": 60
       },
       "tolerance_mm": 0,
       "sources": [
@@ -445,7 +446,7 @@
         }
       ],
       "confidence": "estimated",
-      "derivation": "No source. Plan-view taper of half-width at the fascia vs the widest point (front 0.92, rear 0.90), roof half-width as a fraction of body half-width (0.74), bumper width as a fraction of overall width (0.97), bumper depth 250 mm: chosen to resemble the user photos. They shape the blockout only: verify_dimensions does not check them. Replace with measured data in the glass/detail stages.",
+      "derivation": "No source. Plan-view taper of half-width at the fascia vs the widest point (front 0.92, rear 0.90), roof half-width as a fraction of body half-width (0.74), bumper width as a fraction of overall width (0.97), bumper depth 250 mm: chosen to resemble the user photos. They shape the blockout only: verify_dimensions does not check them. Replace with measured data in the glass/detail stages. underbody_chamfer_mm 60: horizontal inset of the belly from the rocker line to the underside (tuck-under), estimated, added with the floor/seat fix.",
       "notes": "Provisional, user approved starting the blockout with derived values; these four ratios are the least-sourced part."
     },
     {
@@ -555,7 +556,24 @@
     },
     {
       "id": "body_bottom_height",
-      "component": "Underside of body shell (rocker bottom) above ground",
+      "component": "Underside of body shell / floor pan underside above ground (belly between the axles)",
+      "tolerance_mm": 40,
+      "sources": [
+        {
+          "url": "specs/body.json ground_clearance",
+          "quote": "ground clearance 120 mm (1989, unladen)",
+          "figure": "120 mm"
+        }
+      ],
+      "confidence": "estimated",
+      "derivation": "ground_clearance 120 (published, lowest component: sump/exhaust/axle) + 30 floor-pan allowance (the pan and rocker boxes sit above the lowest hardware; estimated, no source) = 150. Cross-check: floor_height 205 = 150 + 20 pan slab + 35 insulation and carpet.",
+      "notes": "PROVISIONAL. Previous value 302.1 (derived from side-photo pixel y=372). Changed because that pixel row is the visible lower edge of the painted rocker panel, not the underside of the hull: it was used as the shell underside and the floor/seats were stacked on top of it, so the cabin floor sat ~125 mm too high (seat cushion only 126 mm above the floor). The 302.1 reading now lives in rocker_line_height. The belly is hidden from a side photo, so the 30 mm allowance is an estimate.",
+      "value_mm": 150.0
+    },
+    {
+      "id": "rocker_line_height",
+      "component": "Visible lower edge of the painted rocker panel / sill (side-photo line)",
+      "value_mm": 302.1,
       "tolerance_mm": 40,
       "sources": [
         {
@@ -565,9 +583,8 @@
         }
       ],
       "confidence": "derived",
-      "derivation": "Y: ks=6.315 mm/px between hubs (wheelbase 2649/419.5 px), kf=6.825, kr=6.829 mm/px beyond hubs (pinned to published overhangs); Z: kz=6.429 mm/px (roof peak pinned to published height 1440). Z(y=372).",
-      "notes": "Measured on a 1989 Volvo 240 DL (user-supplied snapshot), not committed. Shell above the sills assumed unchanged vs other years. Pixel reading +/-2 px plus ~5% snapshot allowance.",
-      "value_mm": 302.1
+      "derivation": "Y: ks=6.315 mm/px between hubs (wheelbase 2649/419.5 px), kf=6.825, kr=6.829 mm/px beyond hubs (pinned to published overhangs); Z: kz=6.429 mm/px (roof peak pinned to published height 1440). Z(y=372), the line where the paint ends in the side photo. This is the former body_bottom_height value (302.1), kept as the exterior sill line.",
+      "notes": "Split out of body_bottom_height (see that entry). Used as the lower edge of the shell's vertical side face; the underbody tucks inward and down from here to body_bottom_height. Measured on a 1989 Volvo 240 DL (user-supplied snapshot), not committed. Shell above the sills assumed unchanged vs other years. Pixel reading +/-2 px plus ~5% snapshot allowance."
     },
     {
       "id": "bumper_front_dims",

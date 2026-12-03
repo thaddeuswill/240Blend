@@ -293,7 +293,7 @@
     {
       "id": "floor_height",
       "component": "Cabin floor (carpet top) height above ground",
-      "value_mm": 330.0,
+      "value_mm": 205.0,
       "tolerance_mm": 40,
       "sources": [
         {
@@ -303,8 +303,8 @@
         }
       ],
       "confidence": "estimated",
-      "derivation": "Between body_bottom_height 302.1 (shell skin bottom, derived) and the sill top 398.6 (door_aperture_front polygon bottom): lower third = 302.1 + 0.3 x (398.6 - 302.1) = 330. Photos 4 and 7 show the floor mat clearly below the door sill plate (basis for 'lower third', not measurable: perspective).",
-      "notes": "PROVISIONAL. No floor figure exists. Floor top 330 leaves seat cushion only 126 mm above the floor, far less than a real 240 seat (~250): the blockout sill/body-bottom line (302) is higher than the real floor. PROVISIONAL (user pre-approved). Close-up perspective is severe, tolerance is wide on purpose.",
+      "derivation": "Bottom-up: belly body_bottom_height 150 (= ground_clearance 120 published + 30 floor-pan allowance) + pan slab 20 (floor_pan_dims thickness) + insulation and carpet 35 (estimated) = 205. Top-down cross-check: cushion top (SgRP) 456 - seat cushion height above floor ~250 (real 240 about 250; photo 7 near seat: cushion front face plus rail gap above the floor mat about 90 px x 2.05 mm/px = ~185 at the front edge, ~240 at the H-point, by eye) = 206. Agree within 1 mm.",
+      "notes": "PROVISIONAL. PROVISIONAL. Previous value 330 (lower third between the old body_bottom_height 302 and the sill top 398.6). Changed: 302 was the visible rocker-paint line, not the underside of the hull, so the floor was stacked on it and the seat cushion stood only 126 mm above the floor. The sill top (398.6) is unchanged, so the floor now sits 194 mm below the door sill plate. PROVISIONAL (user pre-approved). Close-up perspective is severe, tolerance is wide on purpose.",
       "check": [
         {
           "object": "INT_FLOOR_PAN",
@@ -372,7 +372,7 @@
         }
       ],
       "confidence": "estimated",
-      "derivation": "SgRP z = headliner 1395 - headroom_front 939.8 = 455.2; photo 7 cross-check 454. Taken as 456 (cushion top = SgRP; compressed-cushion offset ignored). Height above floor = 456 - 330 = 126.",
+      "derivation": "SgRP z = headliner 1395 - headroom_front 939.8 = 455.2; photo 7 cross-check 454. Taken as 456 (cushion top = SgRP; compressed-cushion offset ignored). Height above floor = 456 - 205 = 251 (was 126 on floor 330; value 456 unchanged, only the floor moved).",
       "notes": "PROVISIONAL. SAE headroom is measured from the seat reference point, used here as the cushion top. PROVISIONAL (user pre-approved). Close-up perspective is severe, tolerance is wide on purpose.",
       "check": [
         {
@@ -389,7 +389,7 @@
         "width": 540.0,
         "depth": 480.0,
         "back_height": 560.0,
-        "cushion_thickness": 126.0,
+        "cushion_thickness": 251.0,
         "back_thickness": 100.0
       },
       "tolerance_mm": 100,
@@ -401,7 +401,7 @@
         }
       ],
       "confidence": "estimated",
-      "derivation": "width 540 = (hip_room_front 1397 - 2 x 25 door clearance - tunnel 264)/2 = 542 (tunnel width 264 = console width 320 - 2 x 28, see tunnel_dims); depth 480 and back height 560 are typical sedan figures read against the photo-7 far seat (cushion front edge to back ~ 1.2 x cushion width; back top near the window sill line 966), not measured; thickness = cushion top 456 - floor 330 = 126.",
+      "derivation": "width 540 = (hip_room_front 1397 - 2 x 25 door clearance - tunnel 264)/2 = 542 (tunnel width 264 = console width 320 - 2 x 28, see tunnel_dims); depth 480 and back height 560 are typical sedan figures read against the photo-7 far seat (cushion front edge to back ~ 1.2 x cushion width; back top near the window sill line 966), not measured; thickness = cushion top 456 - floor 205 = 251.",
       "notes": "PROVISIONAL. Back top = 456 + 560 = 1016, just above the beltline as in photos 4 and 7 (headrests not modelled). PROVISIONAL (user pre-approved). Close-up perspective is severe, tolerance is wide on purpose.",
       "check": [
         {
@@ -447,7 +447,7 @@
       "dims": {
         "width": 1337.0,
         "depth": 450.0,
-        "cushion_thickness": 150.0,
+        "cushion_thickness": 275.0,
         "back_width": 1040.0,
         "back_height": 480.0,
         "back_thickness": 100.0
@@ -461,7 +461,7 @@
         }
       ],
       "confidence": "estimated",
-      "derivation": "cushion width 1337 = hip_room_rear 1397 - 2 x 30 (door/housing clearance); cushion top = headliner 1395 - headroom_rear 914.4 = 480.6 -> 480, thickness = 480 - floor 330 = 150; depth 450 typical bench, not measured; back width 1040 (between the rear wheel housings, shell void from |X| 553 by ray cast; narrower than the cushion), back top 960 = near the rear window sill/shelf level as in photos 2 and 3, back height 480; back thickness 100.",
+      "derivation": "cushion width 1337 = hip_room_rear 1397 - 2 x 30 (door/housing clearance); cushion top = headliner 1395 - headroom_rear 914.4 = 480.6 -> 480, thickness = 480 - floor 205 = 275 (was 150 on floor 330); depth 450 typical bench, not measured; back width 1040 (between the rear wheel housings, shell void from |X| 553 by ray cast; narrower than the cushion), back top 960 = near the rear window sill/shelf level as in photos 2 and 3, back height 480; back thickness 100.",
       "notes": "PROVISIONAL. Bench has no armrest or belts. PROVISIONAL (user pre-approved). Close-up perspective is severe, tolerance is wide on purpose.",
       "check": [
         {
@@ -664,7 +664,7 @@
       "dims": {
         "width": 320.0,
         "length": 380.0,
-        "height": 480.0,
+        "height": 605.0,
         "y_rear": 270.0
       },
       "tolerance_mm": 80,
@@ -676,7 +676,7 @@
         }
       ],
       "confidence": "estimated",
-      "derivation": "width = 310 px x 1.063 = 330 mm (photo 5 lower tan panel x 430->740), rounded to 320; height: tray top at y=285 vs hub y=301 -> 17 mm above the hub z 810 = 827, minus floor 330 = 480 above the floor (rounded); Y length 380 = from the stack rear face Y 270 to the toe-board Y 650 (estimated from photo 6: stack proud of the dash face by ~60 mm).",
+      "derivation": "width = 310 px x 1.063 = 330 mm (photo 5 lower tan panel x 430->740), rounded to 320; height: tray top at y=285 vs hub y=301 -> 17 mm above the hub z 810 = 827, minus floor 205 = 605 above the floor (top held at 810 as read; previous height 480 on floor 330); Y length 380 = from the stack rear face Y 270 to the toe-board Y 650 (estimated from photo 6: stack proud of the dash face by ~60 mm).",
       "notes": "PROVISIONAL. Photo 5 crops the right edge of the panel. PROVISIONAL (user pre-approved). Close-up perspective is severe, tolerance is wide on purpose.",
       "check": [
         {
@@ -748,7 +748,7 @@
         }
       ],
       "confidence": "estimated",
-      "derivation": "Slab from the pedal box front Y 650 to the dash front Y 690 (dash_depth), floor top 330 to dash lower edge 810.",
+      "derivation": "Slab from the pedal box front Y 650 to the dash front Y 690 (dash_depth), floor top 205 to dash lower edge 810.",
       "notes": "PROVISIONAL. Not photographed directly; closes the volume under the dash. PROVISIONAL (user pre-approved). Close-up perspective is severe, tolerance is wide on purpose."
     },
     {
@@ -827,7 +827,7 @@
       "values_mm": {
         "x": 0.0,
         "y": 130.0,
-        "z": 440.0,
+        "z": 315.0,
         "top_z": 540.0
       },
       "tolerance_mm": 70,
@@ -839,7 +839,7 @@
         }
       ],
       "confidence": "estimated",
-      "derivation": "X = 0 (tunnel centre); Y 130: between the console rear face (270) and the front seat cushion front edge (+100), read from photo 6 where the lever is just behind the console; Z base = tunnel top = floor 330 + 110 = 440; lever top 540 (100 above the tunnel, photo 6 knob a little above the cushion top 456).",
+      "derivation": "X = 0 (tunnel centre); Y 130: between the console rear face (270) and the front seat cushion front edge (+100), read from photo 6 where the lever is just behind the console; Z base = tunnel top = floor 205 + 110 = 315 (was 440 on floor 330); lever top 540 held (photo 6 knob a little above the cushion top 456), lever now 225 above the tunnel.",
       "notes": "PROVISIONAL. Estimated; the gate/boot is not modelled. PROVISIONAL (user pre-approved). Close-up perspective is severe, tolerance is wide on purpose.",
       "check": [
         {

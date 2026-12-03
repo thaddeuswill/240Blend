@@ -55,7 +55,11 @@ def add(id_, comp, tol, deriv, notes, check=None, src=None, **val):
 roof = body["overall_height_unladen"]["value_mm"]
 head_f, head_r = iv["headroom_front"]["value_mm"], iv["headroom_rear"]["value_mm"]
 HEAD = 1395.0
-FLOOR = 330.0
+GC = body["ground_clearance"]["value_mm"]           # 120 published
+BELLY = body["body_bottom_height"]["value_mm"]       # 150 = GC + 30 allowance
+PAN_T, TRIM_T = 20.0, 35.0                           # pan slab (floor_pan_dims) and insulation + carpet (estimated)
+FLOOR = BELLY + PAN_T + TRIM_T                       # 205
+SEAT_ABOVE_FLOOR = 250.0                             # target cushion height above floor (real 240 about 250; photos 4/7 cross-check)
 sgrp_f, sgrp_r = HEAD - head_f, HEAD - head_r
 fd = job["photo7_far_door"]
 belt = body["beltline_height"]["value_mm"]
@@ -65,10 +69,11 @@ CUSH = round(sgrp_f)  # 455 -> 456 kept as one number below
 CUSH = 456.0
 
 add("floor_height", "Cabin floor (carpet top) height above ground", 40,
-    "Between body_bottom_height %.1f (shell skin bottom, derived) and the sill top %.1f (door_aperture_front polygon bottom): lower third = %.1f + 0.3 x (%.1f - %.1f) = %.0f. "
-    "Photos 4 and 7 show the floor mat clearly below the door sill plate (basis for 'lower third', not measurable: perspective)."
-    % (body["body_bottom_height"]["value_mm"], sill, body["body_bottom_height"]["value_mm"], sill, body["body_bottom_height"]["value_mm"], FLOOR),
-    "No floor figure exists. Floor top 330 leaves seat cushion only %d mm above the floor, far less than a real 240 seat (~250): the blockout sill/body-bottom line (302) is higher than the real floor. " % (CUSH - FLOOR) + PROV,
+    "Bottom-up: belly body_bottom_height %.0f (= ground_clearance %.0f published + 30 floor-pan allowance) + pan slab %.0f (floor_pan_dims thickness) + insulation and carpet %.0f (estimated) = %.0f. "
+    "Top-down cross-check: cushion top (SgRP) 456 - seat cushion height above floor ~%.0f (real 240 about 250; photo 7 near seat: cushion front face plus rail gap above the floor mat about 90 px x 2.05 mm/px = ~185 at the front edge, ~240 at the H-point, by eye) = %.0f. Agree within %.0f mm."
+    % (BELLY, GC, PAN_T, TRIM_T, FLOOR, SEAT_ABOVE_FLOOR, CUSH - SEAT_ABOVE_FLOOR, abs(FLOOR - (CUSH - SEAT_ABOVE_FLOOR))),
+    "PROVISIONAL. Previous value 330 (lower third between the old body_bottom_height 302 and the sill top 398.6). Changed: 302 was the visible rocker-paint line, not the underside of the hull, "
+    "so the floor was stacked on it and the seat cushion stood only 126 mm above the floor. The sill top (398.6) is unchanged, so the floor now sits %.0f mm below the door sill plate. " % (sill - FLOOR) + PROV,
     check=[{"object": "INT_FLOOR_PAN", "measure": "max:z", "label": "floor top"}], value_mm=FLOOR)
 add("floor_pan_dims", "Floor pan slab extents (blockout)", 60,
     "Y front 690 = windshield glass base Y 689 (stage 3 GLASS_WINDSHIELD) rounded; Y rear -1010 stops at the rear tire front (tire Y min -1017 at the floor height, WHEEL_RL bbox); "
@@ -81,7 +86,7 @@ add("headliner_height", "Headliner underside height above ground", 40,
     "The 45 mm build-up is not sourced. " + PROV,
     check=[{"object": "INT_HEADLINER", "measure": "min:z", "label": "headliner underside"}], value_mm=HEAD)
 add("seat_front_cushion_height", "Front seat cushion top (H-point) height above ground", 50,
-    "SgRP z = headliner %.0f - headroom_front %.1f = %.1f; photo 7 cross-check %.0f. Taken as 456 (cushion top = SgRP; compressed-cushion offset ignored). Height above floor = 456 - %.0f = %.0f."
+    "SgRP z = headliner %.0f - headroom_front %.1f = %.1f; photo 7 cross-check %.0f. Taken as 456 (cushion top = SgRP; compressed-cushion offset ignored). Height above floor = 456 - %.0f = %.0f (was 126 on floor 330; value 456 unchanged, only the floor moved)."
     % (HEAD, head_f, sgrp_f, z_far, FLOOR, CUSH - FLOOR),
     "SAE headroom is measured from the seat reference point, used here as the cushion top. " + PROV,
     check=[{"object": "FRONT_SEAT_L_CUSHION", "measure": "max:z", "label": "cushion top"}], value_mm=CUSH)
@@ -102,14 +107,14 @@ add("seat_front_hpoint", "Front seat H-point (as photographed): X of driver seat
     "Seat modelled at the photographed position, not the published rearmost one. " + PROV,
     values_mm={"x": -402.0, "y": -250.0, "z": CUSH})
 add("seat_rear_dims", "Rear bench: cushion width/depth/thickness, back width/height above cushion", 100,
-    "cushion width 1337 = hip_room_rear 1397 - 2 x 30 (door/housing clearance); cushion top = headliner %.0f - headroom_rear %.1f = %.1f -> 480, thickness = 480 - floor %.0f = 150; "
+    "cushion width 1337 = hip_room_rear 1397 - 2 x 30 (door/housing clearance); cushion top = headliner %.0f - headroom_rear %.1f = %.1f -> 480, thickness = 480 - floor %.0f = %.0f (was 150 on floor 330); "
     "depth 450 typical bench, not measured; back width 1040 (between the rear wheel housings, shell void from |X| 553 by ray cast; narrower than the cushion), back top 960 = near the rear window sill/shelf level as in photos 2 and 3, back height 480; back thickness 100."
-    % (HEAD, head_r, sgrp_r, FLOOR),
+    % (HEAD, head_r, sgrp_r, FLOOR, 480 - FLOOR),
     "Bench has no armrest or belts. " + PROV,
     check=[{"object": "REAR_BENCH_CUSHION", "measure": "bbox_x", "key": "width"},
            {"object": "REAR_BENCH_CUSHION", "measure": "bbox_y", "key": "depth"},
            {"object": "REAR_BENCH_BACK", "measure": "bbox_z", "key": "back_height"}],
-    dims={"width": 1337.0, "depth": 450.0, "cushion_thickness": 150.0, "back_width": 1040.0, "back_height": 480.0, "back_thickness": 100.0})
+    dims={"width": 1337.0, "depth": 450.0, "cushion_thickness": 480.0 - FLOOR, "back_width": 1040.0, "back_height": 480.0, "back_thickness": 100.0})
 add("seat_rear_hpoint", "Rear bench H-point Y,Z", 100,
     "Y = -850: rear heel point = -850 + legroom_rear %.1f = %.0f lies under the front seat cushion front edge (-250 + 350 = +100, within %.0f mm); couple distance 600 mm. Z = cushion top 480."
     % (iv["legroom_rear"]["value_mm"], -850 + iv["legroom_rear"]["value_mm"], 100 - (-850 + iv["legroom_rear"]["value_mm"])),
@@ -158,19 +163,19 @@ add("instrument_cluster_dims", "Instrument cluster binnacle (hooded box): width,
     dims={"width": 356.0, "height": 170.0, "depth": 100.0})
 cx = job["photo5_console_px"]
 add("console_dims", "Centre stack / console block: width, Y length, height from floor", 80,
-    "width = %d px x %.3f = %.0f mm (photo 5 lower tan panel x %d->%d), rounded to 320; height: tray top at y=%d vs hub y=%d -> %.0f mm above the hub z 810 = %.0f, minus floor %.0f = 480 above the floor (rounded); "
+    "width = %d px x %.3f = %.0f mm (photo 5 lower tan panel x %d->%d), rounded to 320; height: tray top at y=%d vs hub y=%d -> %.0f mm above the hub z 810 = %.0f, minus floor %.0f = %.0f above the floor (top held at 810 as read; previous height 480 on floor 330); "
     "Y length 380 = from the stack rear face Y 270 to the toe-board Y 650 (estimated from photo 6: stack proud of the dash face by ~60 mm)."
-    % (cx["x1"] - cx["x0"], s_d, (cx["x1"] - cx["x0"]) * s_d, cx["x0"], cx["x1"], cx["tray_y"], w["hub"][1], (w["hub"][1] - cx["tray_y"]) * s_d, 810 + (w["hub"][1] - cx["tray_y"]) * s_d, FLOOR),
+    % (cx["x1"] - cx["x0"], s_d, (cx["x1"] - cx["x0"]) * s_d, cx["x0"], cx["x1"], cx["tray_y"], w["hub"][1], (w["hub"][1] - cx["tray_y"]) * s_d, 810 + (w["hub"][1] - cx["tray_y"]) * s_d, FLOOR, 810 - FLOOR),
     "Photo 5 crops the right edge of the panel. " + PROV,
     check=[{"object": "INT_CONSOLE", "measure": "bbox_x", "key": "width"}, {"object": "INT_CONSOLE", "measure": "bbox_y", "key": "length"}, {"object": "INT_CONSOLE", "measure": "bbox_z", "key": "height"}],
-    dims={"width": 320.0, "length": 380.0, "height": 480.0, "y_rear": 270.0})
+    dims={"width": 320.0, "length": 380.0, "height": 810.0 - FLOOR, "y_rear": 270.0})
 add("pedal_box_dims", "Pedal group envelope (automatic: brake + accelerator)", 60,
     "Heel point Y 600 (estimated, see seat_front_hpoint); group width 180 = photo 5 brake pad + accelerator span about 170 px x %.3f = %.0f mm (rounded); depth 80 (Y 570-650, up to the toe board); height 180 above the floor (pedal arms), estimated." % (s_d, 170 * s_d),
     "Real pedals are thin arms; this is an envelope volume. " + PROV,
     check=[{"object": "INT_PEDAL_BOX", "measure": "bbox_x", "key": "width"}, {"object": "INT_PEDAL_BOX", "measure": "bbox_y", "key": "depth"}],
     dims={"width": 180.0, "depth": 80.0, "height": 180.0, "y_rear": 570.0, "x_centre": -402.0})
 add("toe_board_dims", "Toe board / firewall interior slab: Y thickness (Y 650-690) full width, floor to dash underside", 40,
-    "Slab from the pedal box front Y 650 to the dash front Y 690 (dash_depth), floor top 330 to dash lower edge 810.",
+    "Slab from the pedal box front Y 650 to the dash front Y 690 (dash_depth), floor top %.0f to dash lower edge 810." % FLOOR + "",
     "Not photographed directly; closes the volume under the dash. " + PROV,
     dims={"y_rear": 650.0, "y_front": 690.0, "z_top": 810.0, "width": 1400.0})
 dcf_len = 398.0 + 265.0
@@ -186,10 +191,10 @@ add("door_card_dims_rear", "Rear door card slab: length along Y, height, thickne
     check=[{"object": "DOORCARD_RL", "measure": "bbox_y", "key": "length"}, {"object": "DOORCARD_RL", "measure": "bbox_z", "key": "height"}],
     dims={"length": 705.0, "height": 526.0, "thickness": 35.0, "y_front": -325.0, "z_bottom": 440.0, "x_inner": 698.5})
 add("shifter_position", "Automatic floor shifter: base on the tunnel top (X,Y,Z), lever height", 70,
-    "X = 0 (tunnel centre); Y 130: between the console rear face (270) and the front seat cushion front edge (+100), read from photo 6 where the lever is just behind the console; Z base = tunnel top = floor 330 + 110 = 440; lever top 540 (100 above the tunnel, photo 6 knob a little above the cushion top 456).",
+    "X = 0 (tunnel centre); Y 130: between the console rear face (270) and the front seat cushion front edge (+100), read from photo 6 where the lever is just behind the console; Z base = tunnel top = floor %.0f + 110 = %.0f (was 440 on floor 330); lever top 540 held (photo 6 knob a little above the cushion top 456), lever now %.0f above the tunnel." % (FLOOR, FLOOR + 110, 540 - FLOOR - 110),
     "Estimated; the gate/boot is not modelled. " + PROV,
     check=[{"object": "INT_SHIFTER", "measure": "mid:y", "key": "y", "label": "shifter y"}],
-    values_mm={"x": 0.0, "y": 130.0, "z": 440.0, "top_z": 540.0})
+    values_mm={"x": 0.0, "y": 130.0, "z": FLOOR + 110.0, "top_z": 540.0})
 vw = job["photo5_vents_px"]
 add("vent_dims", "Dash centre vent pair: overall width and height, count 2, centre X", 40,
     "photo 5: pair x %d->%d = %d px x %.3f = %.0f mm wide, y %d->%d = %d px x %.3f = %.0f mm tall; each vent ~ half the width; pair centre %.0f mm right of the wheel hub = X %.0f (about the car centreline, supports hub X -402). Reference data only, no geometry at blockout."

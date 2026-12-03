@@ -45,8 +45,10 @@ new.append(ent("side_profile_upper", "Side silhouette points (Y,Z mm) from front
                tol=60, deriv="Each point = (Y(x_px), Z(y_px)) of outline_upper_px.", dims={}))
 new[-1]["points_mm"] = up; new[-1].pop("dims")
 new[-1]["value_mm"] = None; new[-1].pop("value_mm")
-new.append(ent("body_bottom_height", "Underside of body shell (rocker bottom) above ground", value=Z(job["body_bottom_y"]), tol=40,
-               deriv=f"Z(y={job['body_bottom_y']})."))
+# body_bottom_height (belly) is NOT a photo reading any more: it lives in specs/body.json (ground_clearance 120 + 30 allowance = 150).
+# The photo reading is the visible rocker line. Re-running this tool must keep the hand-edited body_bottom_height entry.
+new.append(ent("rocker_line_height", "Visible lower edge of the painted rocker panel / sill (side-photo line)", value=Z(job["body_bottom_y"]), tol=40,
+               deriv=f"Z(y={job['body_bottom_y']}), the line where the paint ends in the side photo."))
 for side, nm in (("front", "bumper_front_dims"), ("rear", "bumper_rear_dims")):
     b = job[f"bumper_{side}_px"]
     new.append(ent(nm, f"{side.capitalize()} bumper, heights above ground (width not measurable from side view)",

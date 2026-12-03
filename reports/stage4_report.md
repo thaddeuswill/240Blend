@@ -22,7 +22,7 @@ Build: `build/car.blend`; rebuild = stages 0-3 scripts, then `scripts/build_inte
 - Everything stays inside BODY_SHELL (0 vertices outside), clear of the rear wheel housings (bench back and rear floor narrowed to 1040 for that).
 
 ## Where it does not
-- Seats are squat: cushion top is only 126 mm above the floor (real ~250). Cause: the blockout sill/body-bottom line (302) is higher than the real floor, and the headroom-derived H-point (455) is fixed; floor was not lowered below the shell skin. In photos 4 and 7 the cushions stand higher against the sill than in the render.
+- (Fixed, see Floor/seat fix) seats were squat at 126 mm above the floor.
 - Boxes only: no recline or bolsters, no headrests, no pedal arms, steering wheel is a bare ring (no hub/spokes/column), dash is a flat-topped block with no knee bolster, centre stack runs full height, door cards are plain slabs (no armrest, pocket, window frame), headliner is flat and ends at Y -900..150 (does not follow the roof curve), tunnel ends at the rear cushion.
 - Seat back top (1016), seat depth 480, dash rear face Y 330, hub-to-wheel run 370, rake 19 deg, door card margins 30 mm and thickness 35 are estimates with no measurement behind them.
 - Trunk interior and vents not modelled (trunk_volume_info gap; vent_dims is data only).
@@ -33,7 +33,17 @@ Build: `build/car.blend`; rebuild = stages 0-3 scripts, then `scripts/build_inte
 - Seat positions are one photographed mid-travel position; passenger side is mirrored from the driver side.
 
 ## Provisional inputs (user approved, all estimated)
-floor_height 330, floor_pan_dims, tunnel_dims, headliner_height 1395 (45 mm build-up), seat_front_cushion_height 456, seat_front_dims, seat_front_hpoint, seat_rear_dims, seat_rear_hpoint, steering_wheel_position (hub -402/120/810, rake 19), dash_top_height 1000, dash_depth 360, instrument_cluster_dims, console_dims, pedal_box_dims, toe_board_dims, door_card_dims_front/rear, shifter_position, vent_dims (data only), parcel_shelf_dims; plus the assumed 65 deg FOV and the stage 1-3 provisional items carried over.
+floor_height 205 (was 330), floor_pan_dims, tunnel_dims, headliner_height 1395 (45 mm build-up), seat_front_cushion_height 456, seat_front_dims, seat_front_hpoint, seat_rear_dims, seat_rear_hpoint, steering_wheel_position (hub -402/120/810, rake 19), dash_top_height 1000, dash_depth 360, instrument_cluster_dims, console_dims, pedal_box_dims, toe_board_dims, door_card_dims_front/rear, shifter_position, vent_dims (data only), parcel_shelf_dims; plus the assumed 65 deg FOV and the stage 1-3 provisional items carried over.
 
 ## Objects
 INTERIOR collection (24): INT_FLOOR_PAN, INT_TUNNEL, FRONT_SEAT_L/R (+_CUSHION/_BACK), REAR_BENCH (+_CUSHION/_BACK), INT_DASH, INT_BINNACLE, INT_CONSOLE, INT_TOEBOARD, INT_PEDAL_BOX, STEERING_WHEEL, INT_SHIFTER, DOORCARD_FL/FR/RL/RR, INT_HEADLINER, INT_PARCEL_SHELF; each mesh has mat_role.
+
+## Floor/seat fix
+Root cause: the stage-1 reading 302 (side-photo pixel row of the painted rocker edge) was stored as body_bottom_height, i.e. used as the hull underside; stage 4 then derived floor_height 330 as "lower third" above it and stacked the seats on that. floor_height itself was a faithful consequence; the wrong input was the shell underside. The seat construction was fine (cushion top 456 = headliner 1395 - headroom 939.8, unchanged).
+Spec (all PROVISIONAL, estimated, previous values in each entry's notes):
+- body_bottom_height 302.1 -> 150 = ground_clearance 120 (published) + 30 floor-pan allowance (estimated). 302.1 kept as new entry rocker_line_height (derived) = visible sill edge. New blockout param underbody_chamfer_mm 60.
+- floor_height 330 -> 205 = 150 + 20 pan slab + 35 insulation/carpet; cross-check 456 - ~250 seat height above floor = 206.
+- Seat cushion height above floor 126 -> 251 mm (cushion top 456 unchanged; front cushion thickness 251, rear 275). Knock-ons: console height 480 -> 605 (top held 810), shifter base 440 -> 315 (lever top 540 held), tunnel top 315.
+- The ~250 mm target is a typical-car figure plus a by-eye photo 7 reading (~185 at the cushion front edge, ~240 at the H-point); no published 240 figure was found.
+Geometry (scripts/build_body_blockout.py): octagonal section; belly flat at 150 between the axles, rising linearly to 302 at the fascias, tucked in 60 mm from the side face; the vertical side face still starts at 302. Tools photo_profile.py/photo_interior.py updated so regeneration keeps the new values. Rebuilt cage, body, wheels, glass, interior.
+Checks: verify_dimensions 46/46 pass; shell min Z 150, wheels min Z 0, floor 205, containment 0 outside. Silhouette overlay (photo 11.jpg): outline top, ends and rocker side face unchanged; the orthographic silhouette now also shows the belly strip 150-302 below the rocker line between the axles, about 45 px on the overlay, which lands on the dark underbody shadow under the sill in the photo. Accepted: the photo cannot show the belly, and the painted sill edge itself did not move.

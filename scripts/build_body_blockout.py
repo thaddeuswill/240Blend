@@ -4,9 +4,10 @@ Run (from repo root):
   /root/venv-bpy42/bin/python tools/bpy_run.py build/car.blend scripts/build_body_blockout.py       # in the cloud container
   blender --background build/car.blend --python scripts/build_body_blockout.py -- --save           # on the Mac
 
-Geometry: a loft of hexagonal cross-sections placed at each point of the measured side silhouette
+Geometry: a loft of octagonal cross-sections placed at each point of the measured side silhouette
 (side_profile_upper, Y/Z in mm, origin mid-wheelbase on the ground, +Y forward). Each section has
-  bottom (body_bottom_height), beltline (beltline_height, never above the section top), top (silhouette Z),
+  belly (body_bottom_height between the axles, rising to rocker_line_height at the fascias, tucked in by underbody_chamfer_mm),
+  side face from rocker_line_height up to the beltline (beltline_height (beltline_height, never above the section top), top (silhouette Z),
   half-width W/2 * plan-taper (blockout_params), roof narrowed by roof_width_ratio above the beltline.
 Bumpers are boxes from the bumper_*_dims heights at the published overhang faces.
 Nothing here is invented: every number comes from specs/body.json. The four ratios in blockout_params are
@@ -26,7 +27,7 @@ import quiet_log as ql  # noqa: E402
 ql.init("build_body_blockout")
 
 IDS = ("wheelbase", "overall_width_excl_mirrors", "overall_height_unladen", "front_overhang", "rear_overhang",
-       "beltline_height", "body_bottom_height", "side_profile_upper", "bumper_front_dims", "bumper_rear_dims",
+       "beltline_height", "body_bottom_height", "rocker_line_height", "side_profile_upper", "bumper_front_dims", "bumper_rear_dims",
        "blockout_params")
 
 
@@ -70,7 +71,8 @@ def build(specs):
     H = specs["overall_height_unladen"]["value_mm"]
     FO, RO = specs["front_overhang"]["value_mm"], specs["rear_overhang"]["value_mm"]
     ZB = specs["beltline_height"]["value_mm"]
-    Z0 = specs["body_bottom_height"]["value_mm"]
+    Z0 = specs["body_bottom_height"]["value_mm"]       # belly / floor pan underside between the axles
+    ZR = specs["rocker_line_height"]["value_mm"]       # visible lower edge of the side face (sill line)
     pts = specs["side_profile_upper"]["points_mm"]
     P = specs["blockout_params"]["params"]
     y_front, y_rear = WB / 2 + FO, -(WB / 2 + RO)
@@ -84,13 +86,26 @@ def build(specs):
         r = P["taper_rear_ratio"]
         return 1.0 - (1.0 - r) * min(1.0, (-y - WB / 2) / (-pts[-1][0] - WB / 2))
 
-    verts, faces, n = [], [], 6
+    CH = P["underbody_chamfer_mm"]
+    HUB = WB / 2
+
+    def belly(y):
+        """Underside Z: Z0 between the axles, rising linearly to the rocker line at the fascia ends."""
+        if abs(y) <= HUB:
+            return Z0
+        end = (y_front if y > 0 else -y_rear) - HUB
+        return Z0 + (ZR - Z0) * min(1.0, (abs(y) - HUB) / end)
+
+    verts, faces, n = [], [], 8
     for y, zt in pts:
         zt = min(zt, H)
         hw = W / 2 * taper(y)
         zb = min(ZB, zt - 1.0)
+        zl = belly(y)
+        zr = min(ZR, zb - 1.0)
+        hf = hw - CH * (zr - zl) / max(zr - Z0, 1.0)
         hi = hw * (1.0 - (1.0 - P["roof_width_ratio"]) * max(0.0, (zt - zb) / max(H - zb, 1.0)))
-        for x, z in ((-hw, Z0), (hw, Z0), (hw, zb), (hi, zt), (-hi, zt), (-hw, zb)):
+        for x, z in ((-hf, zl), (hf, zl), (hw, zr), (hw, zb), (hi, zt), (-hi, zt), (-hw, zb), (-hw, zr)):
             verts.append((m(x), m(y), m(z)))
     for k in range(len(pts) - 1):
         for i in range(n):
