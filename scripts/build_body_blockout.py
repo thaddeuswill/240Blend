@@ -127,7 +127,7 @@ def build(specs):
         v = [(m(x), m(y), m(z)) for z in (zb, zt) for y in (y0, y1) for x in (-bw, bw)]
         f = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 2, 6, 4), (1, 5, 7, 3), (0, 4, 5, 1), (2, 3, 7, 6)]
         ob = _finish(nm, v, f, coll)
-        ob["mat_role"] = "trim"
+        ob["mat_role"] = "bumper"
     ql.summary("[blockout] BODY_SHELL (%d sections) + 2 bumpers: L=%.0f W=%.0f H=%.0f mm" % (
         len(pts), y_front - y_rear, W, H))
 

@@ -164,7 +164,7 @@ def build(specs):
         outboard = side * 50.0
         rim = _revolve([(1.0, -10.0), (rim_r - 3.0, -10.0), (rim_r - 3.0, 10.0), (1.0, 10.0)],
                        0.0, 0.0, 0.0, rn, coll, close=True)
-        rim["mat_role"] = "chrome"
+        rim["mat_role"] = "wheel"
         rim.parent = tire
         rim.location = (outboard / 1000.0, 0.0, 0.0)
     shell["arches_cut"] = True

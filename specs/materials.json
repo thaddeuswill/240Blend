@@ -344,6 +344,21 @@
       "notes": "Walnut-ish satin lacquer: base ~#5B3A24, roughness 0.3-0.45 (satin) with coat 0.5-1.0, grain texture needed (anisotropic streak). Estimated; user did not specify wood species."
     },
     {
+      "id": "carpet_dark_brown",
+      "component": "Interior carpet (floor, tunnel, parcel shelf)",
+      "hex": "#2F1410",
+      "sources": [
+        {
+          "url": "specs/USER_BRIEF.md",
+          "quote": "Interior trim + steering wheel: brown #55251D",
+          "figure": "#55251D"
+        }
+      ],
+      "confidence": "derived",
+      "derivation": "interior_trim_brown #55251D scaled by 0.55 in sRGB-linear-agnostic channel terms: R 0x55=85*0.55=46.75->47=0x2F, G 0x25=37*0.55=20.35->20=0x14, B 0x1D=29*0.55=15.95->16=0x10 -> #2F1410. The 0.55 darkening replaces the factor previously hard-coded in apply_materials.py (carpet reads darker than trim); stock 240 carpet colour is not sourced (see gaps).",
+      "notes": "Provisional: carpet colour is a modeller choice derived from the user's brown, not a measured or published value."
+    },
+    {
       "id": "brass_data_plate",
       "component": "Brass (data plate, clock bezel)",
       "hex": "#C9A24D",

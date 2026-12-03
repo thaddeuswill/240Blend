@@ -14,7 +14,7 @@ windshield_dims, backlight_dims and trunk_aperture_dims are estimated/PROVISIONA
 Method: every feature is projected onto the BODY_SHELL surface by ray casting (side features along X, windshield, backlight and
 trunk line along the slope normal / straight down), so the shell's own blockout surface defines where things sit.
   - Glass: a 12 mm deep pocket is cut into the shell (one EXACT boolean, applied); a 3 mm glass panel sits 5 mm below the
-    surface inside it, over a thin dark backing plate (GLASS_BACKING, rubber role) so the glass reads against something dark.
+    surface inside it, over a thin backing plate (GLASS_BACKING, aperture role: transparent in materials so the cabin shows through).
   - Shut-lines: 5 mm wide, 5 mm deep grooves along the door outlines (4 doors) and the trunk lid outline, with a dark ribbon at
     the groove floor (SHUTLINE_DOOR_FL/FR/RL/RR, SHUTLINE_TRUNK) which the verify checks measure.
 Rays that miss the shell (e.g. door sill corners over the wheel arches) just drop those samples.
@@ -358,7 +358,7 @@ def build(specs):
     # ---- objects
     for nm, hits in panels:
         panel_object(nm, hits, coll, "glass")
-    _object("GLASS_BACKING", backing.v, backing.f, coll, "rubber")
+    _object("GLASS_BACKING", backing.v, backing.f, coll, "aperture")
     for nm, mr in rib.items():
         _object(nm, mr.v, mr.f, coll, "rubber")
     ql.summary("[glass] %d glass panels + backing, %d shut-line ribbons; pockets %d mm, grooves %.0fx%.0f mm" % (
