@@ -1,6 +1,6 @@
 {
   "assembly": "interior",
-  "vehicle": "1982 Volvo 244 (US spec)",
+  "vehicle": "1989 Volvo 240 DL sedan (US spec)",
   "status": "draft",
   "entries": [
     {
@@ -10,23 +10,23 @@
       "tolerance_mm": 25,
       "sources": [
         {
-          "url": "https://www.iseecars.com/car/1982-volvo-240-dimensions",
-          "quote": "1982 Volvo 240 DL 4dr Sedan / GL 4dr Sedan: Head Room Front 37.0 in",
+          "url": "https://www.iseecars.com/car/1989-volvo-240-dimensions",
+          "quote": "1989 Volvo 240 DL 4dr Sedan: Head Room Front 37.0 in",
           "figure": "37.0 in"
         },
         {
-          "url": "https://www.iseecars.com/car/volvo-240-dimensions",
-          "quote": "front headroom 37.9 in (generic 240 page)",
-          "figure": "37.9 in"
+          "url": "https://www.iseecars.com/car/1988-volvo-240-dimensions",
+          "quote": "1988 DL 4dr Sedan: Head Room Front 37.0 in (adjacent year, same vendor)",
+          "figure": "37.0 in"
         },
         {
-          "url": "https://www.edmunds.com/volvo/240/1992/st-6280/features-specs",
-          "quote": "same 37.9 in on 1992 GL listing",
+          "url": "https://www.iseecars.com/car/1990-volvo-240-dimensions",
+          "quote": "1990 DL 4dr Sedan: Head Room Front 37.9 in (different model year, not used)",
           "figure": "37.9 in"
         }
       ],
       "confidence": "published",
-      "notes": "Pass 3: switched to 1982-specific sedan figure 37.0 in (939.8 mm), identical on iSeeCars 1981 and 1983 sedan pages. Earlier generic/1992 figure 37.9 in (962.7 mm) retained as source (differs 22.9 mm, inside tolerance). iSeeCars and Edmunds likely share EPA lineage (not fully independent). Wagon 37.0 also."
+      "notes": "1989 DL sedan re-verified on iSeeCars 1989 page (37.0 in). Same as 1982 sedan value. 1990 page shows 37.9 in (962.7 mm), not used for 1989. Single vendor (iSeeCars); 1988 page is same vendor, not independent."
     },
     {
       "id": "headroom_rear",
@@ -35,53 +35,48 @@
       "tolerance_mm": 25,
       "sources": [
         {
-          "url": "https://www.iseecars.com/car/1982-volvo-240-dimensions",
-          "quote": "1982 DL/GL 4dr Sedan: Head Room Rear 36.0 in",
+          "url": "https://www.iseecars.com/car/1989-volvo-240-dimensions",
+          "quote": "1989 Volvo 240 DL 4dr Sedan: Head Room Rear 36.0 in",
           "figure": "36.0 in"
         },
         {
-          "url": "https://www.iseecars.com/car/volvo-240-dimensions",
-          "quote": "rear headroom 36.1 in",
-          "figure": "36.1 in"
+          "url": "https://www.iseecars.com/car/1988-volvo-240-dimensions",
+          "quote": "1988 DL 4dr Sedan: Head Room Rear 36.0 in",
+          "figure": "36.0 in"
         },
         {
-          "url": "https://www.edmunds.com/volvo/240/1992/st-6280/features-specs",
-          "quote": "same on 1992 GL listing",
+          "url": "https://www.iseecars.com/car/1990-volvo-240-dimensions",
+          "quote": "1990 DL 4dr Sedan: Head Room Rear 36.1 in (different model year, not used)",
           "figure": "36.1 in"
         }
       ],
       "confidence": "published",
-      "notes": "Pass 3: switched to 1982-specific 36.0 in (914.4 mm), same on 1981/1983 pages; generic 36.1 in (916.9 mm) retained as source. Lineage not fully independent."
+      "notes": "1989 DL sedan re-verified (iSeeCars 1989: 36.0 in). Unchanged from 1982. Single vendor; 1988 page same vendor."
     },
     {
       "id": "legroom_front",
       "component": "Front legroom",
-      "value_mm": 990.6,
+      "value_mm": 1016.0,
       "tolerance_mm": 25,
       "sources": [
         {
-          "url": "https://www.iseecars.com/car/1982-volvo-240-dimensions",
-          "quote": "1982 DL/GL 4dr Sedan: Leg Room Front 39.0 in",
-          "figure": "39.0 in"
+          "url": "https://www.iseecars.com/car/1989-volvo-240-dimensions",
+          "quote": "1989 Volvo 240 DL 4dr Sedan: Leg Room Front 40.0 in",
+          "figure": "40.0 in"
         },
         {
-          "url": "https://www.iseecars.com/car/volvo-240-dimensions",
-          "quote": "front leg room 40.1 in",
+          "url": "https://www.iseecars.com/car/1988-volvo-240-dimensions",
+          "quote": "1988 DL 4dr Sedan: Leg Room Front 40.0 in (adjacent year, same vendor)",
+          "figure": "40.0 in"
+        },
+        {
+          "url": "https://www.iseecars.com/car/1990-volvo-240-dimensions",
+          "quote": "1990 DL 4dr Sedan: Leg Room Front 40.1 in (different model year, not used)",
           "figure": "40.1 in"
-        },
-        {
-          "url": "https://www.edmunds.com/volvo/240/1992/st-6280/features-specs",
-          "quote": "same 1992 GL",
-          "figure": "40.1 in"
-        },
-        {
-          "url": "https://www.cargurus.com/Cars/1982-Volvo-240-Trims-c7447",
-          "quote": "1982 sedan front legroom 39 in",
-          "figure": "39 in"
         }
       ],
       "confidence": "published",
-      "notes": "Pass 3: 1982 iSeeCars (39.0 in) and CarGurus 1982 sedan (39 in) agree = 990.6 mm; generic/1992 figure 40.1 in (1018.5 mm) kept as disagreeing source (27.9 mm higher, outside tolerance, so 1982 value chosen)."
+      "notes": "CHANGED for 1989: 40.0 in = 1016.0 mm (was 39.0 in / 990.6 mm on 1982 sedan). 1982 CarGurus and iSeeCars 1982 pages no longer applicable. Single vendor for 1989; 1988 same vendor. The 1982 value (990.6 mm) differs by 25.4 mm, so the 1989 value is used."
     },
     {
       "id": "legroom_rear",
@@ -90,28 +85,23 @@
       "tolerance_mm": 25,
       "sources": [
         {
-          "url": "https://www.iseecars.com/car/1982-volvo-240-dimensions",
-          "quote": "1982 DL/GL 4dr Sedan: Leg Room Rear 36.0 in",
+          "url": "https://www.iseecars.com/car/1989-volvo-240-dimensions",
+          "quote": "1989 Volvo 240 DL 4dr Sedan: Leg Room Rear 36.0 in",
           "figure": "36.0 in"
         },
         {
-          "url": "https://www.iseecars.com/car/volvo-240-dimensions",
-          "quote": "rear leg room 36.4 in",
-          "figure": "36.4 in"
+          "url": "https://www.iseecars.com/car/1988-volvo-240-dimensions",
+          "quote": "1988 DL 4dr Sedan: Leg Room Rear 36.0 in",
+          "figure": "36.0 in"
         },
         {
-          "url": "https://www.edmunds.com/volvo/240/1992/st-6280/features-specs",
-          "quote": "same 1992 GL",
+          "url": "https://www.iseecars.com/car/1990-volvo-240-dimensions",
+          "quote": "1990 DL 4dr Sedan: Leg Room Rear 36.4 in (different model year, not used)",
           "figure": "36.4 in"
-        },
-        {
-          "url": "https://www.cargurus.com/Cars/1982-Volvo-240-Trims-c7447",
-          "quote": "1982 sedan back legroom 36 in",
-          "figure": "36 in"
         }
       ],
       "confidence": "published",
-      "notes": "Pass 3: 1982 iSeeCars and CarGurus 1982 agree 36 in = 914.4 mm; generic 36.4 in (924.6 mm) kept as source."
+      "notes": "1989 DL sedan re-verified (iSeeCars 1989: 36.0 in). Unchanged from 1982. CarGurus 'Back Legroom 36 in' page used earlier was a 1982 page and is dropped. Single vendor for 1989."
     },
     {
       "id": "steering_wheel_diameter",
@@ -121,32 +111,17 @@
       "sources": [
         {
           "url": "https://cararac.com/steering-wheel-size/volvo/200-series.html",
-          "quote": "200 Series steering wheel size 15 in",
+          "quote": "200 Series steering wheel chart (search snippet, not fetched): 1989 standard diameter 15 in (381 mm), grip 3.5 in",
           "figure": "15 in (381 mm)"
         },
         {
-          "url": "https://vparts.se/dk/volvo-c30/styling/sportratt-omp-traratt-350mm-22110305.html",
-          "quote": "original wheels on these models approx 380 mm",
-          "figure": "~380 mm"
+          "url": "https://www.autopadre.com/steering-wheel-size/volvo-245",
+          "quote": "Volvo 245 (wagon) steering wheel size for 1989: 15 in x 3.5 in (search snippet, not fetched)",
+          "figure": "15 in (381 mm)"
         }
       ],
       "confidence": "published",
-      "notes": "Search-snippet level only (WebFetch hosts blocked). An eBay listing mentions a 16 in 'early style' 240 wheel (~406 mm) - disagreement unresolved; 1982 US wheel presumed the later 4-spoke ~380 mm. Rim OD, not hub."
-    },
-    {
-      "id": "trunk_volume_info",
-      "component": "Trunk capacity (info only)",
-      "value_mm": null,
-      "tolerance_mm": null,
-      "sources": [
-        {
-          "url": "https://www.ultimatespecs.com/car-specs/Volvo/4487/Volvo-240-Sedan-(244)-23.html",
-          "quote": "1982 sedan trunk 395 L",
-          "figure": "395 L / 13.9 cu ft"
-        }
-      ],
-      "confidence": "published",
-      "notes": "Info only, litres not mm; single source seen in snippet."
+      "notes": "1989 recheck: both sources give 15 in (381 mm) for 1989 (200 Series chart; 245 wagon listing, assumed to share the 240 sedan wheel). Snippet-level only: cararac and autopadre pages were not fetchable (proxy 000 / 403). The 1989 wheel is the later-style wheel; 1982 value unchanged. Earlier eBay 16 in early-style (~406 mm) claim still unresolved and not used. Rim OD, not hub."
     },
     {
       "id": "cluster_aux_gauge_bezel",
@@ -167,10 +142,21 @@
     {
       "id": "material_seats",
       "component": "Seat upholstery material type",
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://www.hagerty.com/media/?p=149894",
+          "quote": "Hagerty 240 buyer's guide (search snippet, not fetched): DL had cloth interior on 242/244 sedans; 245 wagon got vinyl",
+          "figure": "cloth (DL 244)"
+        },
+        {
+          "url": "https://classiccars.com/listings/view/1824089/1989-volvo-240-for-sale-in-o-fallon-illinois-62269",
+          "quote": "1989 240DL listing (search snippet, not fetched): cloth interior",
+          "figure": "cloth"
+        }
+      ],
       "confidence": "estimated",
-      "derivation": "Notes-only; no numeric value; general knowledge not a cited source.",
-      "notes": "Base 244 DL: vinyl (leatherette) or cloth/velour optional; GL/GLE leather option. Brief: cream canvas/wool plaid + brown leather edging. Type not verified from a published source in this pass. Hex colors belong to research-color-material."
+      "derivation": "Search-snippet evidence only (both pages blocked by proxy on fetch). Not promoted to published: one guide and one listing, neither fetched.",
+      "notes": "1989 DL sedan: cloth is the standard seat trim per snippets; vinyl is the 245 wagon/option. Brief uses cream canvas/wool plaid with brown leather edging (modelling choice, not sourced). OEM upholstery code for the 1989 DL sedan not found (would need VIN lookup in Volvo parts catalogue). Hex colors belong to research-color-material."
     },
     {
       "id": "material_door_cards",
@@ -223,47 +209,62 @@
     {
       "id": "hip_room_front",
       "component": "Front hip room (cabin envelope)",
-      "value_mm": 1422.4,
+      "value_mm": 1397.0,
       "tolerance_mm": 25,
       "sources": [
         {
-          "url": "https://www.iseecars.com/car/1982-volvo-240-dimensions",
-          "quote": "Hip Room Front 56.0 in",
-          "figure": "56.0 in"
+          "url": "https://www.iseecars.com/car/1989-volvo-240-dimensions",
+          "quote": "1989 Volvo 240 DL 4dr Sedan: Hip Room Front 55.0 in",
+          "figure": "55.0 in"
+        },
+        {
+          "url": "https://www.iseecars.com/car/1988-volvo-240-dimensions",
+          "quote": "1988 DL 4dr Sedan: Hip Room Front 55.0 in",
+          "figure": "55.0 in"
         }
       ],
       "confidence": "published",
-      "notes": "Info for seat_front_dims width bound. Single vendor (identical on iSeeCars 1981/1982/1983 sedan pages); not independently confirmed. Cabin-width envelope, not a seat dimension."
+      "notes": "CHANGED for 1989: 55.0 in = 1397.0 mm (was 56.0 in / 1422.4 mm on 1982 sedan). Single vendor (iSeeCars), 1988 page identical. Cabin-width envelope, not a seat dimension."
     },
     {
       "id": "hip_room_rear",
       "component": "Rear hip room (cabin envelope)",
-      "value_mm": 1422.4,
+      "value_mm": 1397.0,
       "tolerance_mm": 25,
       "sources": [
         {
-          "url": "https://www.iseecars.com/car/1982-volvo-240-dimensions",
-          "quote": "Hip Room Rear 56.0 in",
-          "figure": "56.0 in"
+          "url": "https://www.iseecars.com/car/1989-volvo-240-dimensions",
+          "quote": "1989 Volvo 240 DL 4dr Sedan: Hip Room Rear 55.0 in",
+          "figure": "55.0 in"
+        },
+        {
+          "url": "https://www.iseecars.com/car/1988-volvo-240-dimensions",
+          "quote": "1988 DL 4dr Sedan: Hip Room Rear 55.0 in",
+          "figure": "55.0 in"
         }
       ],
       "confidence": "published",
-      "notes": "Info for seat_rear_dims width bound. Single vendor (identical on iSeeCars 1981/1982/1983 sedan pages); not independently confirmed. Cabin-width envelope, not a seat dimension."
+      "notes": "CHANGED for 1989: 55.0 in = 1397.0 mm (was 56.0 in / 1422.4 mm on 1982). Single vendor (iSeeCars), 1988 page identical. Cabin-width envelope, not a seat dimension."
     },
     {
       "id": "shoulder_room_front",
       "component": "Front shoulder room (cabin envelope)",
-      "value_mm": 1371.6,
+      "value_mm": 1397.0,
       "tolerance_mm": 25,
       "sources": [
         {
-          "url": "https://www.iseecars.com/car/1982-volvo-240-dimensions",
-          "quote": "Shoulder Room Front 54.0 in",
-          "figure": "54.0 in"
+          "url": "https://www.iseecars.com/car/1989-volvo-240-dimensions",
+          "quote": "1989 Volvo 240 DL 4dr Sedan: Shoulder Room Front 55.0 in",
+          "figure": "55.0 in"
+        },
+        {
+          "url": "https://www.iseecars.com/car/1988-volvo-240-dimensions",
+          "quote": "1988 DL 4dr Sedan: Shoulder Room Front 55.0 in",
+          "figure": "55.0 in"
         }
       ],
       "confidence": "published",
-      "notes": "Interior width at shoulder. Single vendor (identical on iSeeCars 1981/1982/1983 sedan pages); not independently confirmed. Cabin-width envelope, not a seat dimension."
+      "notes": "CHANGED for 1989: 55.0 in = 1397.0 mm (was 54.0 in / 1371.6 mm on 1982). Single vendor (iSeeCars), 1988 page identical. Interior width at shoulder."
     },
     {
       "id": "shoulder_room_rear",
@@ -272,13 +273,18 @@
       "tolerance_mm": 25,
       "sources": [
         {
-          "url": "https://www.iseecars.com/car/1982-volvo-240-dimensions",
-          "quote": "Shoulder Room Rear 53.0 in",
+          "url": "https://www.iseecars.com/car/1989-volvo-240-dimensions",
+          "quote": "1989 Volvo 240 DL 4dr Sedan: Shoulder Room Rear 53.0 in",
+          "figure": "53.0 in"
+        },
+        {
+          "url": "https://www.iseecars.com/car/1988-volvo-240-dimensions",
+          "quote": "1988 DL 4dr Sedan: Shoulder Room Rear 53.0 in",
           "figure": "53.0 in"
         }
       ],
       "confidence": "published",
-      "notes": "Interior width at shoulder. Single vendor (identical on iSeeCars 1981/1982/1983 sedan pages); not independently confirmed. Cabin-width envelope, not a seat dimension."
+      "notes": "1989 DL sedan re-verified (iSeeCars 1989: 53.0 in). Unchanged from 1982. Single vendor, 1988 page identical."
     }
   ],
   "gaps": [
@@ -415,6 +421,18 @@
         "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
         "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims",
         "Pass 3 (WebSearch + tools/fetch.py): iseecars 1981/82/83 (only headroom/legroom/hip/shoulder), carsguide.com.au (no interior data), en.wikipedia Volvo_200_Series (text only, no dims), ultimatespecs 244 (trunk only), conceptcarz (nothing), commons Category:Volvo_245 (file list only; image binaries not retrievable via fetch.py, so no photo scale derivation possible); volvoforums.org.uk fetch failed (000); 240.se/usparts/edmunds blocked and not bypassed; archive.org manual PDFs unreachable; searched forums for pedal/seat/dash mm figures, none published"
+      ]
+    },
+    {
+      "component": "trunk_volume_info (1989 DL sedan)",
+      "what_is_missing": "1989 DL sedan trunk/cargo capacity not found. iSeeCars 1989 sedan cargo field blank. Only 395 L / 13.9 cu ft (ultimatespecs, page for 1982-labelled 2.3 sedan, not 1989) and KBB 1993 page 41.7 cu ft (1992 NHTSA, wagon/sedan mixed, not 1989) seen. Earlier 395 L figure dropped from entries as not 1989-specific.",
+      "tried": [
+        "https://www.iseecars.com/car/1989-volvo-240-dimensions",
+        "https://www.iseecars.com/car/1988-volvo-240-dimensions",
+        "https://www.ultimatespecs.com/car-specs/Volvo/4487/Volvo-240-Sedan-(244)-23.html",
+        "https://www.ultimatespecs.com/car-specs/Volvo/4488/Volvo-240-Sedan-1989.html (Turbo 1982-labelled page, 13.9 cu ft)",
+        "https://www.kbb.com/volvo/240/1993/specs (proxy 403)",
+        "WebSearch: 1989 Volvo 240 DL sedan trunk capacity cubic feet"
       ]
     }
   ]
