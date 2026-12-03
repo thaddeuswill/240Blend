@@ -8,7 +8,7 @@ READY = all needed ids sourced; PARTIAL = some estimated; BLOCKED = some missing
 | 1 Body shell blockout | **READY** | - | - |
 | 2 Wheel wells + wheels/tires | **PARTIAL** | - | wheel_offset_stock |
 | 3 Glass + door apertures | **PARTIAL** | - | windshield_dims, backlight_dims, trunk_aperture_dims |
-| 4 Interior volume | **BLOCKED** | floor_height, headliner_height, seat_front_dims, dash_depth, console_dims, pedal_box_dims, door_card_dims_front | - |
+| 4 Interior volume | **PARTIAL** | - | floor_height, headliner_height, seat_front_dims, dash_depth, console_dims, pedal_box_dims, door_card_dims_front, seat_front_cushion_height, seat_rear_dims, steering_wheel_position, dash_top_height, instrument_cluster_dims, door_card_dims_rear, shifter_position, vent_dims |
 | 5 Lights, grille, trim detail | **READY** | - | - |
 | 6 Paint + materials | **PARTIAL** | - | paint_vernon_dark_green_142_paintscratch, paint_vernon_dark_green_142_user |
 
@@ -28,6 +28,7 @@ READY = all needed ids sourced; PARTIAL = some estimated; BLOCKED = some missing
 - hip_room_front: 1397.0 (+/-25) [published]
 - hip_room_rear: 1397.0 (+/-25) [published]
 - hood_height_at_cowl: 1016.7 (+/-52) [derived]
+- interior_inside_shell: 0 (+/-0) [derived]
 - legroom_front: 1016.0 (+/-25) [published]
 - legroom_rear: 914.4 (+/-25) [published]
 - overall_height_unladen: 1440 (+/-10) [published]

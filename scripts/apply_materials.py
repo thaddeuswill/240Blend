@@ -48,6 +48,9 @@ ROLES = {
 
 ASSIGN_TOKENS = [  # first match wins; lowercase substring of object name
     (("windshield", "backlight", "glass", "window"), "MAT_Glass"),
+    (("doorcard", "int_dash", "int_binnacle", "int_console", "int_toeboard"), "MAT_Trim"),
+    (("int_floor", "int_tunnel", "int_parcel"), "MAT_Carpet"),
+    (("int_headliner",), "MAT_Canvas"),
     (("tire", "tyre", "rubber"), "MAT_Rubber"),
     (("chrome", "hubcap", "spoke", "rim", "bumper"), "MAT_Chrome"),
     (("brass",), "MAT_Brass"),
@@ -60,7 +63,10 @@ ASSIGN_TOKENS = [  # first match wins; lowercase substring of object name
 ]
 ROLE_TO_MAT = {"paint": "MAT_Paint", "stripe": "MAT_Stripe", "glass": "MAT_Glass", "leather": "MAT_Leather",
                "wool": "MAT_Wool_Plaid", "plaid": "MAT_Wool_Plaid", "canvas": "MAT_Canvas", "chrome": "MAT_Chrome",
-               "rubber": "MAT_Rubber", "brass": "MAT_Brass", "wood": "MAT_Wood"}
+               "rubber": "MAT_Rubber", "brass": "MAT_Brass", "wood": "MAT_Wood",
+               # stage 4 interior roles (build_interior.py): seats/headliner cream canvas, dash/door cards/console brown trim, carpet darker brown
+               "seat": "MAT_Canvas", "headliner": "MAT_Canvas", "dash": "MAT_Trim", "doorcard": "MAT_Trim",
+               "console": "MAT_Trim", "trim": "MAT_Trim", "carpet": "MAT_Carpet"}
 
 
 # ------------------------------------------------------------ colour resolution
@@ -364,6 +370,16 @@ def mat_rubber(name, rgba):
     return m
 
 
+def mat_matte(name, rgba, rough, scale=1.0):
+    """Plain interior plastic / carpet: colour (optionally darkened) + roughness."""
+    m, nt = new_material(name)
+    p, _ = principled(nt)
+    r, g, b, a = rgba
+    p.inputs["Base Color"].default_value = (r * scale, g * scale, b * scale, a)
+    setv(p, "Roughness", rough)
+    return m
+
+
 def mat_wood(name, rgba):
     m, nt = new_material(name)
     p, _ = principled(nt)
@@ -437,6 +453,8 @@ def main():
         mat_rubber("MAT_Rubber", c.rgba("rubber"))
         mat_metal("MAT_Brass", c.rgba("brass"), 0.28, 0.2)
         mat_wood("MAT_Wood", c.rgba("wood"))
+        mat_matte("MAT_Trim", c.rgba("brown"), 0.6)
+        mat_matte("MAT_Carpet", c.rgba("brown"), 0.95, 0.55)
     except ls.SpecError as ex:
         ql.error("[materials] ERROR: %s" % ex)
         sys.exit(2)

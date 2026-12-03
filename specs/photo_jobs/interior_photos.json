@@ -1,0 +1,16 @@
+{
+ "photos": "user interior snapshots 2.jpg-7.jpg (800x600, 1989 240 DL sedan dealer listing, not committed)",
+ "pixel_readings_note": "Pixel coords read off 1x-3x gridded crops of the 800x600 photos, +/-3 px. Perspective is severe: tolerances 15-25 percent.",
+ "photo5_wheel_px": {"x_left": 2, "x_right": 530, "y_top": 42, "y_bottom": 560, "hub": [266, 301]},
+ "photo5_binnacle_px": {"x0": 195, "x1": 530, "y0": 85, "y1": 245},
+ "photo5_vents_px": {"x0": 538, "x1": 750, "y0": 190, "y1": 248},
+ "photo5_console_px": {"x0": 430, "x1": 740, "tray_y": 285},
+ "photo5_dash_top_y": 88,
+ "photo4_wheel_major_axis_px": [[400, 120], [360, 235]],
+ "photo4_hub_to_cluster_face_px": 75,
+ "photo7_hub_to_cluster_face_px": 170,
+ "photo7_wheel_extent_px": [[350, 120], [690, 285]],
+ "photo7_far_door": {"glass_bottom_y": 110, "door_card_bottom_y": 265, "far_cushion_top_y": 250},
+ "assumed_fov_deg_h": 65,
+ "hub_to_cluster_face_mm": 210
+}

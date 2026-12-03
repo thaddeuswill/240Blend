@@ -7,6 +7,10 @@ Checks
   1. Every spec entry with a "check" field:
         "check": {"object": "Body", "measure": "bbox_x|bbox_y|bbox_z|dist:<empty_a>:<empty_b>",
                   "key": "optional dims/values_mm key to compare against"}
+     "check" may also be a LIST of such dicts (one row each, optional "label"). Extra measures (stage 4):
+        max:<x|y|z> / min:<x|y|z> / mid:<x|y|z>   world max / min / centre of the object (+ children) on that axis, mm
+        outside_shell:<SHELL_OBJECT>              "object" is a COLLECTION name; value = number of its mesh vertices that lack a
+                                                  shell surface hit along +X, -X, +Z or -Z (containment; spec value 0)
      bbox_* is the world-space extent of the object plus all its children (mesh evaluated, modifiers applied).
   2. Overall envelope of all visible meshes (excluding REFERENCE_CAGE, objects whose name contains
      an --exclude-name token [default: mirror,studio_ground], and excluded collections) against
@@ -82,8 +86,45 @@ def extent_of(obj, depsgraph):
     return lo, hi
 
 
+def _outside_shell(shell_name, coll_name, depsgraph):
+    from mathutils.bvhtree import BVHTree
+    shell = bpy.data.objects.get(shell_name)
+    coll = bpy.data.collections.get(coll_name)
+    if shell is None or coll is None:
+        return None, "MISSING %s" % (shell_name if shell is None else "collection " + coll_name)
+    bvh = BVHTree.FromObject(shell, depsgraph)
+    dirs = [Vector(d) for d in ((1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1))]
+    bad, n = 0, 0
+    for o in coll.all_objects:
+        if o.type != "MESH":
+            continue
+        for p in _world_points(o, depsgraph):
+            n += 1
+            if any(bvh.ray_cast(p, d)[0] is None for d in dirs):
+                bad += 1
+    if n == 0:
+        return None, "no geometry in collection %s" % coll_name
+    return float(bad), None
+
+
 def measure(measure_str, depsgraph, obj_name):
     """Return (actual_mm, err) ."""
+    if measure_str.startswith("outside_shell:"):
+        return _outside_shell(measure_str.split(":", 1)[1], obj_name, depsgraph)
+    if measure_str.split(":")[0] in ("max", "min", "mid"):
+        kind, ax = measure_str.split(":")[:2]
+        axis = {"x": 0, "y": 1, "z": 2}.get(ax)
+        obj = bpy.data.objects.get(obj_name)
+        if axis is None:
+            return None, "bad measure %r" % measure_str
+        if obj is None:
+            return None, "MISSING object %r" % obj_name
+        ext = extent_of(obj, depsgraph)
+        if ext is None:
+            return None, "object %r has no geometry" % obj_name
+        lo, hi = ext
+        v = hi[axis] if kind == "max" else lo[axis] if kind == "min" else (hi[axis] + lo[axis]) / 2.0
+        return v * 1000.0, None
     if measure_str.startswith("dist:"):
         parts = measure_str.split(":")
         if len(parts) != 3:
@@ -171,19 +212,20 @@ def main():
 
     # 1. entries with check
     for eid, e in sorted(specs.items()):
-        chk = e.get("check")
-        if not chk:
+        chks = e.get("check")
+        if not chks:
             continue
-        label = "%s (%s)" % (eid, chk.get("measure"))
-        try:
-            spec_mm = ls.value_mm(specs, eid, chk.get("key"))
-            tol = ls.tolerance_mm(specs, eid)
-        except ls.SpecError as ex:
-            fails += 1
-            rows.append(_row(None, None, None, None, "ERROR", label + "  [" + str(ex)[:60] + "]"))
-            continue
-        actual, err = measure(str(chk.get("measure", "")), dg, chk.get("object", ""))
-        judge(label, spec_mm, actual, err, tol)
+        for chk in (chks if isinstance(chks, list) else [chks]):
+            label = "%s (%s%s)" % (eid, chk.get("measure"), " " + chk["key"] if chk.get("key") and isinstance(chks, list) else "")
+            try:
+                spec_mm = ls.value_mm(specs, eid, chk.get("key"))
+                tol = ls.tolerance_mm(specs, eid)
+            except ls.SpecError as ex:
+                fails += 1
+                rows.append(_row(None, None, None, None, "ERROR", label + "  [" + str(ex)[:60] + "]"))
+                continue
+            actual, err = measure(str(chk.get("measure", "")), dg, chk.get("object", ""))
+            judge(label, spec_mm, actual, err, tol)
 
     # 2. overall envelope
     if not opts["skip_overall"]:

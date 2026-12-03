@@ -12,7 +12,7 @@ STAGES = {
  "1 Body shell blockout": ["overall_length", "overall_width_excl_mirrors", "overall_height_unladen", "front_overhang", "rear_overhang", "hood_height_at_cowl", "beltline_height", "windshield_rake_deg", "roof_height_at_peak", "bumper_front_dims", "bumper_rear_dims"],
  "2 Wheel wells + wheels/tires": ["wheel_arch_front_dims", "wheel_arch_rear_dims", "tire_stock", "wheel_diameter_stock", "bolt_pattern", "center_bore", "wheel_offset_stock", "ground_clearance"],
  "3 Glass + door apertures": ["windshield_dims", "backlight_dims", "side_glass_front_dims", "side_glass_rear_dims", "door_aperture_front", "door_aperture_rear", "trunk_aperture_dims"],
- "4 Interior volume": ["headroom_front", "legroom_front", "headroom_rear", "legroom_rear", "floor_height", "headliner_height", "seat_front_dims", "dash_depth", "console_dims", "pedal_box_dims", "steering_wheel_diameter", "door_card_dims_front"],
+ "4 Interior volume": ["headroom_front", "legroom_front", "headroom_rear", "legroom_rear", "floor_height", "headliner_height", "seat_front_dims", "dash_depth", "console_dims", "pedal_box_dims", "steering_wheel_diameter", "door_card_dims_front", "seat_front_cushion_height", "seat_rear_dims", "steering_wheel_position", "dash_top_height", "instrument_cluster_dims", "door_card_dims_rear", "shifter_position", "vent_dims"],
  "5 Lights, grille, trim detail": ["headlight_aperture_dims", "grille_dims", "bumper_front_dims"],
  "6 Paint + materials": ["paint_vernon_dark_green_142_paintscratch", "paint_vernon_dark_green_142_user", "glass_ior"],
 }
