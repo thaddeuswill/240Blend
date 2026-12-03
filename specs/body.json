@@ -1,452 +1,482 @@
 {
- "assembly": "body",
- "vehicle": "1982 Volvo 244 (US spec)",
- "status": "draft",
- "entries": [
-  {
-   "id": "overall_length",
-   "component": "Overall length",
-   "value_mm": 4890,
-   "tolerance_mm": 12,
-   "sources": [
+  "assembly": "body",
+  "vehicle": "1982 Volvo 244 (US spec)",
+  "status": "draft",
+  "entries": [
     {
-     "url": "https://en.wikipedia.org/wiki/Volvo_200_Series",
-     "quote": "Length (US/Canada): 1975-1982: 489 cm (192.5 in); 1983-1985 US: 479 cm (188.6 in); Length (Europe) 1981-1993: 479 cm (188.6 in) [page read]",
-     "figure": "489 cm = 192.5 in = 4889 mm"
+      "id": "overall_length",
+      "component": "Overall length",
+      "value_mm": 4890,
+      "tolerance_mm": 12,
+      "sources": [
+        {
+          "url": "user-supplied document: Volvo Section 8 Body (240/260) TP 11410/1 (2000.2.79), not committed to repo",
+          "quote": "Group 80 General, Specifications p.1, 'Vehicle general dimensions and weights' (applies to 242-244-245 and 262-264-265)",
+          "figure": "489 cm / 192.6 in"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Volvo_200_Series",
+          "quote": "Length (US/Canada): 1975-1982: 489 cm (192.5 in); 1983-1985 US: 479 cm (188.6 in); Length (Europe) 1981-1993: 479 cm (188.6 in) [page read]",
+          "figure": "489 cm = 192.5 in = 4889 mm"
+        },
+        {
+          "url": "https://www.conceptcarz.com/s20078/volvo-240-series.aspx",
+          "quote": "The 1982 Volvo 240 Series has a length of 192.50 inches. [page read]",
+          "figure": "192.5 in = 4890 mm"
+        },
+        {
+          "url": "https://www.carsguide.com.au/volvo/244/car-dimensions/1982",
+          "quote": "The length is 4898 mm across all variants. [page read]",
+          "figure": "4898 mm"
+        },
+        {
+          "url": "https://www.iseecars.com/car/1982-volvo-240-dimensions",
+          "quote": "1982 240 DL 4dr Sedan: Length 192.0 in [page read]",
+          "figure": "192.0 in = 4877 mm"
+        },
+        {
+          "url": "https://www.ultimatespecs.com/car-specs/Volvo/4498/Volvo-244-23-GL.html",
+          "quote": "Length: 188.39 inches / 478.5 cm [page read] - DISAGREES (Euro-spec 244 2.3 GL)",
+          "figure": "478.5 cm = 4785 mm"
+        },
+        {
+          "url": "https://cars-data.com/en/volvo/240/1982-sedan/gl-2-3-528--528/specs",
+          "quote": "length 4,790 mm (188.6 in) - disagreeing figure (search snippet, Euro-spec)",
+          "figure": "4790 mm"
+        }
+      ],
+      "confidence": "published",
+      "notes": "RESOLVED (page-verified). Wikipedia's Volvo 200 Series page separates markets: US/Canada 1975-1982 = 489 cm (192.5 in) with the 5-mph bumpers; 1983-85 US = 479 cm (188.6 in); Europe 1981-93 = 479 cm. So 4790/4785 mm (cars-data, ultimatespecs 244 2.3 GL = 188.39 in) is the short Euro-style bumper car and applies to 1983+ US cars, NOT a 1982 US 244. 190.7 in (~4844) is the 1986-93 US figure. For a 1982 US 244 use 4890; independent page-read confirmations: Wikipedia 4889, ConceptCarz 4889, CarsGuide 4898 (AU, similar bumpers), iSeeCars 4877. Range 4877-4898 => tolerance 12. Residual caveat: 1982 brochure not found; sources are secondary. Primary source: Volvo service manual TP 11410 (user-supplied)."
     },
     {
-     "url": "https://www.conceptcarz.com/s20078/volvo-240-series.aspx",
-     "quote": "The 1982 Volvo 240 Series has a length of 192.50 inches. [page read]",
-     "figure": "192.5 in = 4890 mm"
+      "id": "overall_width_excl_mirrors",
+      "component": "Overall width excluding mirrors",
+      "value_mm": 1710,
+      "tolerance_mm": 8,
+      "sources": [
+        {
+          "url": "user-supplied document: Volvo Section 8 Body (240/260) TP 11410/1 (2000.2.79), not committed to repo",
+          "quote": "Group 80 General, Specifications p.1, 'Vehicle general dimensions and weights' (applies to 242-244-245 and 262-264-265)",
+          "figure": "171 cm / 67.3 in"
+        },
+        {
+          "url": "https://www.carsguide.com.au/volvo/244/car-dimensions/1982",
+          "quote": "overall width 1710mm",
+          "figure": "1710 mm"
+        },
+        {
+          "url": "https://www.ultimatespecs.com/car-specs/Volvo/4498/Volvo-244-23-GL.html",
+          "quote": "67.32 in (search snippet)",
+          "figure": "67.32 in = 1710 mm"
+        },
+        {
+          "url": "https://www.automobile-catalog.com/make/volvo/240/240/1982.html",
+          "quote": "width 67.2 in (search snippet)",
+          "figure": "67.2 in = 1707 mm"
+        },
+        {
+          "url": "https://www.conceptcarz.com/s20078/volvo-240-series.aspx",
+          "quote": "The 1982 Volvo 240 Series has a width of 67.10 inches. [page read]",
+          "figure": "67.1 in = 1704 mm"
+        },
+        {
+          "url": "https://www.iseecars.com/car/1982-volvo-240-dimensions",
+          "quote": "Width 67.0 in [page read]",
+          "figure": "67.0 in = 1702 mm"
+        }
+      ],
+      "confidence": "published",
+      "notes": "Wikipedia range 67.3-67.7 in (1710-1720 mm) also consistent. Page-read second pass: ConceptCarz 67.1 in, iSeeCars 67.0 in (1702-1704), CarsGuide 1710; tolerance 8 covers all. Primary source: Volvo service manual TP 11410 (user-supplied)."
     },
     {
-     "url": "https://www.carsguide.com.au/volvo/244/car-dimensions/1982",
-     "quote": "The length is 4898 mm across all variants. [page read]",
-     "figure": "4898 mm"
+      "id": "overall_height_unladen",
+      "component": "Overall height, unladen",
+      "value_mm": 1440,
+      "tolerance_mm": 10,
+      "sources": [
+        {
+          "url": "user-supplied document: Volvo Section 8 Body (240/260) TP 11410/1 (2000.2.79), not committed to repo",
+          "quote": "Group 80 General, Specifications p.1, 'Vehicle general dimensions and weights' (applies to 242-244-245 and 262-264-265)",
+          "figure": "144 cm / 56.5 in (curb weight; 146 cm for 245/265)"
+        },
+        {
+          "url": "https://www.carsguide.com.au/volvo/244/car-dimensions/1982",
+          "quote": "overall height 1435mm",
+          "figure": "1435 mm"
+        },
+        {
+          "url": "https://www.carsales.com.au/research/volvo/244/1982/gl/",
+          "quote": "height 1440 mm (search snippet)",
+          "figure": "1440 mm"
+        },
+        {
+          "url": "https://www.ultimatespecs.com/car-specs/Volvo/4498/Volvo-244-23-GL.html",
+          "quote": "56.3 in (search snippet)",
+          "figure": "56.3 in = 1430 mm"
+        },
+        {
+          "url": "https://www.iseecars.com/car/1982-volvo-240-dimensions",
+          "quote": "Height 56.0 in [page read]",
+          "figure": "56.0 in = 1422 mm"
+        },
+        {
+          "url": "https://www.ultimatespecs.com/car-specs/Volvo/M712/240-Sedan-(244)",
+          "quote": "Height: 56.3 inches / 143.0 cm [page read]",
+          "figure": "1430 mm"
+        }
+      ],
+      "confidence": "published",
+      "notes": "Range 1430-1440 mm across sources; 1435 is the midpoint and CarsGuide's figure. Second pass: iSeeCars US 1982 DL = 56.0 in (1422); Wikipedia range 56.3-57.5 in. Spread 1422-1440; tolerance 10 is tight vs 1422 but US figure is rounded to whole inches. Value changed 1435->1440 mm to follow Volvo's own Section 8 table; secondary sources differ by <=10 mm. Primary source: Volvo service manual TP 11410 (user-supplied)."
     },
     {
-     "url": "https://www.iseecars.com/car/1982-volvo-240-dimensions",
-     "quote": "1982 240 DL 4dr Sedan: Length 192.0 in [page read]",
-     "figure": "192.0 in = 4877 mm"
+      "id": "wheelbase",
+      "component": "Wheelbase",
+      "value_mm": 2640,
+      "tolerance_mm": 5,
+      "sources": [
+        {
+          "url": "user-supplied document: Volvo Section 8 Body (240/260) TP 11410/1 (2000.2.79), not committed to repo",
+          "quote": "Group 80 General, Specifications p.1, 'Vehicle general dimensions and weights' (applies to 242-244-245 and 262-264-265)",
+          "figure": "264 cm / 104 in"
+        },
+        {
+          "url": "https://www.carsguide.com.au/volvo/244/car-dimensions/1982",
+          "quote": "wheelbase 2640mm",
+          "figure": "2640 mm"
+        },
+        {
+          "url": "https://cars-data.com/en/volvo/240/1982-sedan/dl--39671/specs",
+          "quote": "2,640 mm (103.9 in) (search snippet)",
+          "figure": "2640 mm"
+        },
+        {
+          "url": "https://www.ultimatespecs.com/car-specs/Volvo/4498/Volvo-244-23-GL.html",
+          "quote": "103.94 in / 264.0 cm",
+          "figure": "103.94 in = 2640 mm"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Volvo_200_Series",
+          "quote": "Wheelbase: 104.3 in (2,649 mm)",
+          "figure": "104.3 in = 2649 mm"
+        },
+        {
+          "url": "https://www.conceptcarz.com/s20078/volvo-240-series.aspx",
+          "quote": "wheelbase size of 104.00 inches [page read]",
+          "figure": "104.0 in = 2642 mm"
+        },
+        {
+          "url": "https://www.iseecars.com/car/1982-volvo-240-dimensions",
+          "quote": "Wheel Base 103.9 in [page read]",
+          "figure": "103.9 in = 2639 mm"
+        }
+      ],
+      "confidence": "published",
+      "notes": "2640 vs 2649 mm: 9 mm disagreement; 2640 chosen (3 sources). Tolerance covers both. Second pass: page-read confirmation from CarsGuide 2640, ultimatespecs 103.94 in, ConceptCarz 104.0 in, iSeeCars 103.9 in; Wikipedia 104.3 in is the outlier. Primary source: Volvo service manual TP 11410 (user-supplied)."
     },
     {
-     "url": "https://www.ultimatespecs.com/car-specs/Volvo/4498/Volvo-244-23-GL.html",
-     "quote": "Length: 188.39 inches / 478.5 cm [page read] - DISAGREES (Euro-spec 244 2.3 GL)",
-     "figure": "478.5 cm = 4785 mm"
+      "id": "track_front",
+      "component": "Front track",
+      "value_mm": 1420,
+      "tolerance_mm": 10,
+      "sources": [
+        {
+          "url": "user-supplied document: Volvo Section 8 Body (240/260) TP 11410/1 (2000.2.79), not committed to repo",
+          "quote": "Group 80 General, Specifications p.1, 'Vehicle general dimensions and weights' (applies to 242-244-245 and 262-264-265)",
+          "figure": "142 cm / 55.9 in"
+        },
+        {
+          "url": "https://cars-data.com/en/volvo/240/1982-sedan/240--1016/specs",
+          "quote": "front track 1,430 mm (search snippet)",
+          "figure": "1430 mm = 56.3 in"
+        }
+      ],
+      "confidence": "published",
+      "notes": "SINGLE SOURCE (cars-data.com, several pages of same DB). CarsGuide 'track' fields are garbage (show '5.5x14'). Not independently confirmed. Second pass: Wikipedia, ultimatespecs, iSeeCars (blank track fields), CarsGuide pages read - none list track; still single source. Value changed 1430->1420 mm to follow Volvo's own Section 8 table; secondary sources differ by <=10 mm. Primary source: Volvo service manual TP 11410 (user-supplied)."
     },
     {
-     "url": "https://cars-data.com/en/volvo/240/1982-sedan/gl-2-3-528--528/specs",
-     "quote": "length 4,790 mm (188.6 in) - disagreeing figure (search snippet, Euro-spec)",
-     "figure": "4790 mm"
+      "id": "track_rear",
+      "component": "Rear track",
+      "value_mm": 1350,
+      "tolerance_mm": 10,
+      "sources": [
+        {
+          "url": "user-supplied document: Volvo Section 8 Body (240/260) TP 11410/1 (2000.2.79), not committed to repo",
+          "quote": "Group 80 General, Specifications p.1, 'Vehicle general dimensions and weights' (applies to 242-244-245 and 262-264-265)",
+          "figure": "135 cm / 53.1 in"
+        },
+        {
+          "url": "https://cars-data.com/en/volvo/240/1982-sedan/240--1016/specs",
+          "quote": "rear track 1,360 mm (search snippet)",
+          "figure": "1360 mm = 53.5 in"
+        }
+      ],
+      "confidence": "published",
+      "notes": "SINGLE SOURCE, see track_front. Value changed 1360->1350 mm to follow Volvo's own Section 8 table; secondary sources differ by <=10 mm. Primary source: Volvo service manual TP 11410 (user-supplied)."
+    },
+    {
+      "id": "ground_clearance",
+      "component": "Ground clearance, unladen",
+      "value_mm": 140,
+      "tolerance_mm": 15,
+      "sources": [
+        {
+          "url": "https://www.carsguide.com.au/volvo/244/car-dimensions/1982",
+          "quote": "Ground clearance unladen 140 mm",
+          "figure": "140 mm (6 in)"
+        },
+        {
+          "url": "https://www.carsguide.com.au/volvo/240/car-dimensions/1983",
+          "quote": "ground clearance unladen 140 mm",
+          "figure": "140 mm"
+        }
+      ],
+      "confidence": "published",
+      "notes": "Single publisher (CarsGuide, two pages). Australian-market data; US cars with larger bumpers/ride height may differ slightly."
+    },
+    {
+      "id": "curb_weight",
+      "component": "Curb weight (info only)",
+      "value_mm": 1247,
+      "tolerance_mm": 50,
+      "sources": [
+        {
+          "url": "https://dearcars.com/catalog/volvo/244/75500",
+          "quote": "1247 kg for 244 DL 4-speed manual (search snippet)",
+          "figure": "1247 kg"
+        },
+        {
+          "url": "https://www.ultimatespecs.com/car-specs/Volvo/4498/Volvo-244-23-GL.html",
+          "quote": "2705 lbs / 1227 kg",
+          "figure": "1227 kg"
+        },
+        {
+          "url": "https://www.carsguide.com.au/volvo/244/price/1982/gl",
+          "quote": "1320 kg GL / 1338 kg GLE",
+          "figure": "1320-1338 kg"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Volvo_200_Series",
+          "quote": "Weight: 2,840 lb (1,288.2 kg) (1989 US spec 240, fully fueled, no driver) [page read]",
+          "figure": "1288 kg"
+        }
+      ],
+      "confidence": "published",
+      "notes": "Value is in KILOGRAMS (not mm); field name kept for script compatibility. Sources span 1227-1338 kg by trim/market; US iSeeCars lists 2875-3036 lb (1304-1377 kg). Info only."
+    },
+    {
+      "id": "roof_height_at_peak",
+      "component": "Roof height at peak",
+      "value_mm": 1435,
+      "tolerance_mm": 15,
+      "sources": [],
+      "confidence": "derived",
+      "derivation": "Roof peak of a sedan = overall_height_unladen (1435 mm), no separate published figure. Feeds from overall_height_unladen.",
+      "notes": "Ground-to-roof, unladen."
+    },
+    {
+      "id": "tire_stock",
+      "component": "Stock tire size",
+      "dims": {
+        "section": 175,
+        "aspect": 70,
+        "rim_in": 14
+      },
+      "tolerance_mm": 0,
+      "sources": [
+        {
+          "url": "https://tirewheelguide.com/sizes/volvo/240/1990/",
+          "quote": "175/R14 with 14x5.5 (profile digits truncated in snippet)",
+          "figure": "175/70R14 on 14x5.5"
+        },
+        {
+          "url": "https://tirewheelguide.com/sizes/volvo/240/1982/",
+          "quote": "1982 Volvo 240 tire and wheel sizes (page not readable)",
+          "figure": "unread"
+        },
+        {
+          "url": "https://www.ultimatespecs.com/car-specs/Volvo/4498/Volvo-244-23-GL.html",
+          "quote": "Front Tyres - Rims dimensions : 175/- R14 [page read]",
+          "figure": "175/R14 (aspect blank)"
+        }
+      ],
+      "confidence": "estimated",
+      "derivation": "Only 1990/1991 240 fitment entries were visible; 1982 page was found but not readable. 175/70R14 on 14x5.5 assumed for 1982 GL/DL steel wheels. Early US 240s may have used 165R15 (unverified).",
+      "notes": "Section in mm, aspect in %, rim in inches. Confirm against a 1982 owner's manual. Second pass: ultimatespecs (244 2.3 GL, Euro) lists 175/R14 front and rear (profile blank), consistent with the 14-in rim."
+    },
+    {
+      "id": "wheel_diameter_stock",
+      "component": "Stock wheel (rim) diameter",
+      "value_mm": 355.6,
+      "tolerance_mm": 1,
+      "sources": [
+        {
+          "url": "https://www.carsguide.com.au/volvo/244/car-dimensions/1982",
+          "quote": "Wheel size 127x356 mm [page read]",
+          "figure": "356 mm = 14 in rim"
+        }
+      ],
+      "confidence": "estimated",
+      "derivation": "14 in rim from tire_stock x 25.4 = 355.6 mm. Inherits tire_stock uncertainty.",
+      "notes": "Overall tire OD 175/70R14 = 355.6 + 2*0.70*175 = 600.6 mm (derived). 14-in rim also supported by CarsGuide 'Wheel size 127x356 mm' (5.0x14 in) [page read]."
+    },
+    {
+      "id": "bolt_pattern",
+      "component": "Wheel bolt pattern",
+      "value_mm": 108,
+      "tolerance_mm": 0,
+      "sources": [
+        {
+          "url": "https://autostw.com.au/blogs/news/volvo-240-260-tyre-size-guide-wheel-pcd-centre-bore-torque-specs",
+          "quote": "5x108, M12x1.75 studs (search snippet)",
+          "figure": "5x108 mm PCD"
+        },
+        {
+          "url": "https://tirewheelguide.com/sizes/volvo/240/1974/",
+          "quote": "5x108 (search snippet)",
+          "figure": "5x108"
+        },
+        {
+          "url": "https://www.wheel-size.com/size/volvo/240/1980/",
+          "quote": "1980 Volvo 240 wheel fitment",
+          "figure": "5x108"
+        }
+      ],
+      "confidence": "published",
+      "notes": "value_mm is the PCD; 5 lugs, M12x1.75."
+    },
+    {
+      "id": "center_bore",
+      "component": "Wheel center bore",
+      "value_mm": 65.1,
+      "tolerance_mm": 0.1,
+      "sources": [
+        {
+          "url": "https://autostw.com.au/blogs/news/volvo-240-260-tyre-size-guide-wheel-pcd-centre-bore-torque-specs",
+          "quote": "65.1 mm centre bore (search snippet)",
+          "figure": "65.1 mm"
+        },
+        {
+          "url": "https://www.wheel-size.com/size/volvo/240/1980/",
+          "quote": "1980 Volvo 240 wheel fitment",
+          "figure": "65.1 mm"
+        }
+      ],
+      "confidence": "published",
+      "notes": "Search-snippet level confirmation."
+    },
+    {
+      "id": "wheel_offset_stock",
+      "component": "Stock wheel offset (ET)",
+      "value_mm": 22,
+      "tolerance_mm": 5,
+      "sources": [
+        {
+          "url": "https://tirewheelguide.com/sizes/volvo/240/1974/",
+          "quote": "14x5.5 ET25",
+          "figure": "ET25"
+        },
+        {
+          "url": "https://tirewheelguide.com/sizes/volvo/240/1990/",
+          "quote": "ET20",
+          "figure": "ET20"
+        },
+        {
+          "url": "https://autostw.com.au/blogs/news/volvo-240-260-tyre-size-guide-wheel-pcd-centre-bore-torque-specs",
+          "quote": "ET15-25",
+          "figure": "ET15-25"
+        }
+      ],
+      "confidence": "estimated",
+      "derivation": "No 1982 figure found. Midpoint of ET20 (1990-91) and ET25 (1974) ~ 22 mm; tolerance 5 spans both.",
+      "notes": "Aftermarket fitment DBs, not factory data."
     }
-   ],
-   "confidence": "published",
-   "notes": "RESOLVED (page-verified). Wikipedia's Volvo 200 Series page separates markets: US/Canada 1975-1982 = 489 cm (192.5 in) with the 5-mph bumpers; 1983-85 US = 479 cm (188.6 in); Europe 1981-93 = 479 cm. So 4790/4785 mm (cars-data, ultimatespecs 244 2.3 GL = 188.39 in) is the short Euro-style bumper car and applies to 1983+ US cars, NOT a 1982 US 244. 190.7 in (~4844) is the 1986-93 US figure. For a 1982 US 244 use 4890; independent page-read confirmations: Wikipedia 4889, ConceptCarz 4889, CarsGuide 4898 (AU, similar bumpers), iSeeCars 4877. Range 4877-4898 => tolerance 12. Residual caveat: 1982 brochure not found; sources are secondary."
-  },
-  {
-   "id": "overall_width_excl_mirrors",
-   "component": "Overall width excluding mirrors",
-   "value_mm": 1710,
-   "tolerance_mm": 8,
-   "sources": [
+  ],
+  "gaps": [
     {
-     "url": "https://www.carsguide.com.au/volvo/244/car-dimensions/1982",
-     "quote": "overall width 1710mm",
-     "figure": "1710 mm"
+      "component": "front_overhang / rear_overhang",
+      "what_is_missing": "Axle-to-bumper split not published. Total is known (overall_length 4890 US, wheelbase 2640 => overhangs sum 2250 mm) but front/rear split needs a drawing or photo measurement. Do not guess.",
+      "tried": [
+        "web searches on 240 dimensions",
+        "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
+      ]
     },
     {
-     "url": "https://www.ultimatespecs.com/car-specs/Volvo/4498/Volvo-244-23-GL.html",
-     "quote": "67.32 in (search snippet)",
-     "figure": "67.32 in = 1710 mm"
+      "component": "hood_height_at_cowl, beltline_height",
+      "what_is_missing": "No published figures; need drawings or measurement.",
+      "tried": [
+        "WebSearch 240 dimensions",
+        "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
+      ]
     },
     {
-     "url": "https://www.automobile-catalog.com/make/volvo/240/240/1982.html",
-     "quote": "width 67.2 in (search snippet)",
-     "figure": "67.2 in = 1707 mm"
+      "component": "windshield_rake_deg, a_pillar_rake_deg",
+      "what_is_missing": "Not published in any source reached.",
+      "tried": [
+        "WebSearch windshield rake",
+        "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
+      ]
     },
     {
-     "url": "https://www.conceptcarz.com/s20078/volvo-240-series.aspx",
-     "quote": "The 1982 Volvo 240 Series has a width of 67.10 inches. [page read]",
-     "figure": "67.1 in = 1704 mm"
+      "component": "door_aperture_front, door_aperture_rear",
+      "what_is_missing": "No published door opening sizes.",
+      "tried": [
+        "WebSearch",
+        "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
+      ]
     },
     {
-     "url": "https://www.iseecars.com/car/1982-volvo-240-dimensions",
-     "quote": "Width 67.0 in [page read]",
-     "figure": "67.0 in = 1702 mm"
+      "component": "windshield_dims, backlight_dims, side_glass_front_dims, side_glass_rear_dims",
+      "what_is_missing": "Glass sizes only in parts catalogs/blueprints.",
+      "tried": [
+        "WebSearch",
+        "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
+      ]
+    },
+    {
+      "component": "trunk_aperture_dims, trunk_floor_height",
+      "what_is_missing": "Trunk volume exists in specs but no opening dims or floor height found.",
+      "tried": [
+        "WebSearch trunk opening",
+        "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
+      ]
+    },
+    {
+      "component": "wheel_arch_front_dims, wheel_arch_rear_dims",
+      "what_is_missing": "No published arch sizes; could be measured from blueprints/photos.",
+      "tried": [
+        "none productive",
+        "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
+      ]
+    },
+    {
+      "component": "headlight_aperture_dims",
+      "what_is_missing": "No dimensions. Qualitative: 1981+ facelift added rectangular sealed-beam quad headlights (US); 1982 added white reflectors under headlights (curbsideclassic.com, volvohowto.com). One snippet says rectangular sealed beams on the 1982 242GLT; trim breakdown unclear (single 2-lamp vs quad on DL unverified).",
+      "tried": [
+        "WebSearch headlight changes",
+        "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
+      ]
+    },
+    {
+      "component": "grille_dims",
+      "what_is_missing": "No dimensions. 1981-82 US grille is the facelift unit.",
+      "tried": [
+        "WebSearch",
+        "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
+      ]
+    },
+    {
+      "component": "bumper_front_dims, bumper_rear_dims",
+      "what_is_missing": "No dimensions. Conflicting model-year notes: one source says 1983 introduced new bumpers on all US 240s; US cars carried 5-mph bumpers earlier in a different style. Confirm the 1982 style against photos or a parts catalog.",
+      "tried": [
+        "WebSearch bumper changes",
+        "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
+      ]
     }
-   ],
-   "confidence": "published",
-   "notes": "Wikipedia range 67.3-67.7 in (1710-1720 mm) also consistent. Page-read second pass: ConceptCarz 67.1 in, iSeeCars 67.0 in (1702-1704), CarsGuide 1710; tolerance 8 covers all."
-  },
-  {
-   "id": "overall_height_unladen",
-   "component": "Overall height, unladen",
-   "value_mm": 1435,
-   "tolerance_mm": 10,
-   "sources": [
-    {
-     "url": "https://www.carsguide.com.au/volvo/244/car-dimensions/1982",
-     "quote": "overall height 1435mm",
-     "figure": "1435 mm"
-    },
-    {
-     "url": "https://www.carsales.com.au/research/volvo/244/1982/gl/",
-     "quote": "height 1440 mm (search snippet)",
-     "figure": "1440 mm"
-    },
-    {
-     "url": "https://www.ultimatespecs.com/car-specs/Volvo/4498/Volvo-244-23-GL.html",
-     "quote": "56.3 in (search snippet)",
-     "figure": "56.3 in = 1430 mm"
-    },
-    {
-     "url": "https://www.iseecars.com/car/1982-volvo-240-dimensions",
-     "quote": "Height 56.0 in [page read]",
-     "figure": "56.0 in = 1422 mm"
-    },
-    {
-     "url": "https://www.ultimatespecs.com/car-specs/Volvo/M712/240-Sedan-(244)",
-     "quote": "Height: 56.3 inches / 143.0 cm [page read]",
-     "figure": "1430 mm"
-    }
-   ],
-   "confidence": "published",
-   "notes": "Range 1430-1440 mm across sources; 1435 is the midpoint and CarsGuide's figure. Second pass: iSeeCars US 1982 DL = 56.0 in (1422); Wikipedia range 56.3-57.5 in. Spread 1422-1440; tolerance 10 is tight vs 1422 but US figure is rounded to whole inches."
-  },
-  {
-   "id": "wheelbase",
-   "component": "Wheelbase",
-   "value_mm": 2640,
-   "tolerance_mm": 5,
-   "sources": [
-    {
-     "url": "https://www.carsguide.com.au/volvo/244/car-dimensions/1982",
-     "quote": "wheelbase 2640mm",
-     "figure": "2640 mm"
-    },
-    {
-     "url": "https://cars-data.com/en/volvo/240/1982-sedan/dl--39671/specs",
-     "quote": "2,640 mm (103.9 in) (search snippet)",
-     "figure": "2640 mm"
-    },
-    {
-     "url": "https://www.ultimatespecs.com/car-specs/Volvo/4498/Volvo-244-23-GL.html",
-     "quote": "103.94 in / 264.0 cm",
-     "figure": "103.94 in = 2640 mm"
-    },
-    {
-     "url": "https://en.wikipedia.org/wiki/Volvo_200_Series",
-     "quote": "Wheelbase: 104.3 in (2,649 mm)",
-     "figure": "104.3 in = 2649 mm"
-    },
-    {
-     "url": "https://www.conceptcarz.com/s20078/volvo-240-series.aspx",
-     "quote": "wheelbase size of 104.00 inches [page read]",
-     "figure": "104.0 in = 2642 mm"
-    },
-    {
-     "url": "https://www.iseecars.com/car/1982-volvo-240-dimensions",
-     "quote": "Wheel Base 103.9 in [page read]",
-     "figure": "103.9 in = 2639 mm"
-    }
-   ],
-   "confidence": "published",
-   "notes": "2640 vs 2649 mm: 9 mm disagreement; 2640 chosen (3 sources). Tolerance covers both. Second pass: page-read confirmation from CarsGuide 2640, ultimatespecs 103.94 in, ConceptCarz 104.0 in, iSeeCars 103.9 in; Wikipedia 104.3 in is the outlier."
-  },
-  {
-   "id": "track_front",
-   "component": "Front track",
-   "value_mm": 1430,
-   "tolerance_mm": 10,
-   "sources": [
-    {
-     "url": "https://cars-data.com/en/volvo/240/1982-sedan/240--1016/specs",
-     "quote": "front track 1,430 mm (search snippet)",
-     "figure": "1430 mm = 56.3 in"
-    }
-   ],
-   "confidence": "published",
-   "notes": "SINGLE SOURCE (cars-data.com, several pages of same DB). CarsGuide 'track' fields are garbage (show '5.5x14'). Not independently confirmed. Second pass: Wikipedia, ultimatespecs, iSeeCars (blank track fields), CarsGuide pages read - none list track; still single source."
-  },
-  {
-   "id": "track_rear",
-   "component": "Rear track",
-   "value_mm": 1360,
-   "tolerance_mm": 10,
-   "sources": [
-    {
-     "url": "https://cars-data.com/en/volvo/240/1982-sedan/240--1016/specs",
-     "quote": "rear track 1,360 mm (search snippet)",
-     "figure": "1360 mm = 53.5 in"
-    }
-   ],
-   "confidence": "published",
-   "notes": "SINGLE SOURCE, see track_front."
-  },
-  {
-   "id": "ground_clearance",
-   "component": "Ground clearance, unladen",
-   "value_mm": 140,
-   "tolerance_mm": 15,
-   "sources": [
-    {
-     "url": "https://www.carsguide.com.au/volvo/244/car-dimensions/1982",
-     "quote": "Ground clearance unladen 140 mm",
-     "figure": "140 mm (6 in)"
-    },
-    {
-     "url": "https://www.carsguide.com.au/volvo/240/car-dimensions/1983",
-     "quote": "ground clearance unladen 140 mm",
-     "figure": "140 mm"
-    }
-   ],
-   "confidence": "published",
-   "notes": "Single publisher (CarsGuide, two pages). Australian-market data; US cars with larger bumpers/ride height may differ slightly."
-  },
-  {
-   "id": "curb_weight",
-   "component": "Curb weight (info only)",
-   "value_mm": 1247,
-   "tolerance_mm": 50,
-   "sources": [
-    {
-     "url": "https://dearcars.com/catalog/volvo/244/75500",
-     "quote": "1247 kg for 244 DL 4-speed manual (search snippet)",
-     "figure": "1247 kg"
-    },
-    {
-     "url": "https://www.ultimatespecs.com/car-specs/Volvo/4498/Volvo-244-23-GL.html",
-     "quote": "2705 lbs / 1227 kg",
-     "figure": "1227 kg"
-    },
-    {
-     "url": "https://www.carsguide.com.au/volvo/244/price/1982/gl",
-     "quote": "1320 kg GL / 1338 kg GLE",
-     "figure": "1320-1338 kg"
-    },
-    {
-     "url": "https://en.wikipedia.org/wiki/Volvo_200_Series",
-     "quote": "Weight: 2,840 lb (1,288.2 kg) (1989 US spec 240, fully fueled, no driver) [page read]",
-     "figure": "1288 kg"
-    }
-   ],
-   "confidence": "published",
-   "notes": "Value is in KILOGRAMS (not mm); field name kept for script compatibility. Sources span 1227-1338 kg by trim/market; US iSeeCars lists 2875-3036 lb (1304-1377 kg). Info only."
-  },
-  {
-   "id": "roof_height_at_peak",
-   "component": "Roof height at peak",
-   "value_mm": 1435,
-   "tolerance_mm": 15,
-   "sources": [],
-   "confidence": "derived",
-   "derivation": "Roof peak of a sedan = overall_height_unladen (1435 mm), no separate published figure. Feeds from overall_height_unladen.",
-   "notes": "Ground-to-roof, unladen."
-  },
-  {
-   "id": "tire_stock",
-   "component": "Stock tire size",
-   "dims": {
-    "section": 175,
-    "aspect": 70,
-    "rim_in": 14
-   },
-   "tolerance_mm": 0,
-   "sources": [
-    {
-     "url": "https://tirewheelguide.com/sizes/volvo/240/1990/",
-     "quote": "175/R14 with 14x5.5 (profile digits truncated in snippet)",
-     "figure": "175/70R14 on 14x5.5"
-    },
-    {
-     "url": "https://tirewheelguide.com/sizes/volvo/240/1982/",
-     "quote": "1982 Volvo 240 tire and wheel sizes (page not readable)",
-     "figure": "unread"
-    },
-    {
-     "url": "https://www.ultimatespecs.com/car-specs/Volvo/4498/Volvo-244-23-GL.html",
-     "quote": "Front Tyres - Rims dimensions : 175/- R14 [page read]",
-     "figure": "175/R14 (aspect blank)"
-    }
-   ],
-   "confidence": "estimated",
-   "derivation": "Only 1990/1991 240 fitment entries were visible; 1982 page was found but not readable. 175/70R14 on 14x5.5 assumed for 1982 GL/DL steel wheels. Early US 240s may have used 165R15 (unverified).",
-   "notes": "Section in mm, aspect in %, rim in inches. Confirm against a 1982 owner's manual. Second pass: ultimatespecs (244 2.3 GL, Euro) lists 175/R14 front and rear (profile blank), consistent with the 14-in rim."
-  },
-  {
-   "id": "wheel_diameter_stock",
-   "component": "Stock wheel (rim) diameter",
-   "value_mm": 355.6,
-   "tolerance_mm": 1,
-   "sources": [
-    {
-     "url": "https://www.carsguide.com.au/volvo/244/car-dimensions/1982",
-     "quote": "Wheel size 127x356 mm [page read]",
-     "figure": "356 mm = 14 in rim"
-    }
-   ],
-   "confidence": "estimated",
-   "derivation": "14 in rim from tire_stock x 25.4 = 355.6 mm. Inherits tire_stock uncertainty.",
-   "notes": "Overall tire OD 175/70R14 = 355.6 + 2*0.70*175 = 600.6 mm (derived). 14-in rim also supported by CarsGuide 'Wheel size 127x356 mm' (5.0x14 in) [page read]."
-  },
-  {
-   "id": "bolt_pattern",
-   "component": "Wheel bolt pattern",
-   "value_mm": 108,
-   "tolerance_mm": 0,
-   "sources": [
-    {
-     "url": "https://autostw.com.au/blogs/news/volvo-240-260-tyre-size-guide-wheel-pcd-centre-bore-torque-specs",
-     "quote": "5x108, M12x1.75 studs (search snippet)",
-     "figure": "5x108 mm PCD"
-    },
-    {
-     "url": "https://tirewheelguide.com/sizes/volvo/240/1974/",
-     "quote": "5x108 (search snippet)",
-     "figure": "5x108"
-    },
-    {
-     "url": "https://www.wheel-size.com/size/volvo/240/1980/",
-     "quote": "1980 Volvo 240 wheel fitment",
-     "figure": "5x108"
-    }
-   ],
-   "confidence": "published",
-   "notes": "value_mm is the PCD; 5 lugs, M12x1.75."
-  },
-  {
-   "id": "center_bore",
-   "component": "Wheel center bore",
-   "value_mm": 65.1,
-   "tolerance_mm": 0.1,
-   "sources": [
-    {
-     "url": "https://autostw.com.au/blogs/news/volvo-240-260-tyre-size-guide-wheel-pcd-centre-bore-torque-specs",
-     "quote": "65.1 mm centre bore (search snippet)",
-     "figure": "65.1 mm"
-    },
-    {
-     "url": "https://www.wheel-size.com/size/volvo/240/1980/",
-     "quote": "1980 Volvo 240 wheel fitment",
-     "figure": "65.1 mm"
-    }
-   ],
-   "confidence": "published",
-   "notes": "Search-snippet level confirmation."
-  },
-  {
-   "id": "wheel_offset_stock",
-   "component": "Stock wheel offset (ET)",
-   "value_mm": 22,
-   "tolerance_mm": 5,
-   "sources": [
-    {
-     "url": "https://tirewheelguide.com/sizes/volvo/240/1974/",
-     "quote": "14x5.5 ET25",
-     "figure": "ET25"
-    },
-    {
-     "url": "https://tirewheelguide.com/sizes/volvo/240/1990/",
-     "quote": "ET20",
-     "figure": "ET20"
-    },
-    {
-     "url": "https://autostw.com.au/blogs/news/volvo-240-260-tyre-size-guide-wheel-pcd-centre-bore-torque-specs",
-     "quote": "ET15-25",
-     "figure": "ET15-25"
-    }
-   ],
-   "confidence": "estimated",
-   "derivation": "No 1982 figure found. Midpoint of ET20 (1990-91) and ET25 (1974) ~ 22 mm; tolerance 5 spans both.",
-   "notes": "Aftermarket fitment DBs, not factory data."
-  }
- ],
- "gaps": [
-  {
-   "component": "front_overhang / rear_overhang",
-   "what_is_missing": "Axle-to-bumper split not published. Total is known (overall_length 4890 US, wheelbase 2640 => overhangs sum 2250 mm) but front/rear split needs a drawing or photo measurement. Do not guess.",
-   "tried": [
-    "web searches on 240 dimensions",
-    "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
-   ]
-  },
-  {
-   "component": "hood_height_at_cowl, beltline_height",
-   "what_is_missing": "No published figures; need drawings or measurement.",
-   "tried": [
-    "WebSearch 240 dimensions",
-    "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
-   ]
-  },
-  {
-   "component": "windshield_rake_deg, a_pillar_rake_deg",
-   "what_is_missing": "Not published in any source reached.",
-   "tried": [
-    "WebSearch windshield rake",
-    "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
-   ]
-  },
-  {
-   "component": "door_aperture_front, door_aperture_rear",
-   "what_is_missing": "No published door opening sizes.",
-   "tried": [
-    "WebSearch",
-    "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
-   ]
-  },
-  {
-   "component": "windshield_dims, backlight_dims, side_glass_front_dims, side_glass_rear_dims",
-   "what_is_missing": "Glass sizes only in parts catalogs/blueprints.",
-   "tried": [
-    "WebSearch",
-    "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
-   ]
-  },
-  {
-   "component": "trunk_aperture_dims, trunk_floor_height",
-   "what_is_missing": "Trunk volume exists in specs but no opening dims or floor height found.",
-   "tried": [
-    "WebSearch trunk opening",
-    "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
-   ]
-  },
-  {
-   "component": "wheel_arch_front_dims, wheel_arch_rear_dims",
-   "what_is_missing": "No published arch sizes; could be measured from blueprints/photos.",
-   "tried": [
-    "none productive",
-    "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
-   ]
-  },
-  {
-   "component": "headlight_aperture_dims",
-   "what_is_missing": "No dimensions. Qualitative: 1981+ facelift added rectangular sealed-beam quad headlights (US); 1982 added white reflectors under headlights (curbsideclassic.com, volvohowto.com). One snippet says rectangular sealed beams on the 1982 242GLT; trim breakdown unclear (single 2-lamp vs quad on DL unverified).",
-   "tried": [
-    "WebSearch headlight changes",
-    "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
-   ]
-  },
-  {
-   "component": "grille_dims",
-   "what_is_missing": "No dimensions. 1981-82 US grille is the facelift unit.",
-   "tried": [
-    "WebSearch",
-    "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
-   ]
-  },
-  {
-   "component": "bumper_front_dims, bumper_rear_dims",
-   "what_is_missing": "No dimensions. Conflicting model-year notes: one source says 1983 introduced new bumpers on all US 240s; US cars carried 5-mph bumpers earlier in a different style. Confirm the 1982 style against photos or a parts catalog.",
-   "tried": [
-    "WebSearch bumper changes",
-    "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
-   ]
-  }
- ],
- "research_notes": [
-  "Second pass: WebFetch cannot resolve hosts, but curl through the agent proxy read Wikipedia, CarsGuide, ultimatespecs, iSeeCars and ConceptCarz as real pages; automobile-catalog, usparts.volvocars, edmunds, 240.se got 403 and volvocars.com/media.volvocars.com were unreachable.",
-  "overall_length resolved: 1982 US 244 = 4890 mm (192.5 in, 5-mph bumper era through 1982). 4790 is Euro and 1983+ US; see entry notes.",
-  "Commons had no 240 blueprint/dimensioned drawing, so no gaps could be derived from drawings.",
-  "Trim not specified; figures represent base 244 DL/GL (per brief assume DL)."
- ]
+  ],
+  "research_notes": [
+    "Second pass: WebFetch cannot resolve hosts, but curl through the agent proxy read Wikipedia, CarsGuide, ultimatespecs, iSeeCars and ConceptCarz as real pages; automobile-catalog, usparts.volvocars, edmunds, 240.se got 403 and volvocars.com/media.volvocars.com were unreachable.",
+    "overall_length resolved: 1982 US 244 = 4890 mm (192.5 in, 5-mph bumper era through 1982). 4790 is Euro and 1983+ US; see entry notes.",
+    "Commons had no 240 blueprint/dimensioned drawing, so no gaps could be derived from drawings.",
+    "Trim not specified; figures represent base 244 DL/GL (per brief assume DL)."
+  ]
 }
