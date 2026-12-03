@@ -27,6 +27,8 @@ import bpy
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals()
                 else os.environ.get("VOLVO_SCRIPTS_DIR", os.path.dirname(bpy.data.filepath)))
 import load_spec as ls  # noqa: E402
+import quiet_log as ql  # noqa: E402
+ql.init("apply_materials")
 
 # role -> (exact ids, token patterns [all tokens must be in id], fallback hex from USER_BRIEF / typical)
 ROLES = {
@@ -93,11 +95,11 @@ class Colors:
                         return self.hex(other)
                 raise ls.SpecError("No spec colour for role %r. Looked for ids %s or ids containing %s."
                                    % (role, ids, patterns))
-            print("[materials] WARNING: role %-12s not in specs -> fallback %s (USER_BRIEF/typical)" % (role, fb))
+            ql.warn("[materials] WARNING: role %-12s not in specs -> fallback %s (USER_BRIEF/typical)" % (role, fb))
             h, why = fb, "FALLBACK"
         else:
             conf = self.specs[why]["confidence"] if why in self.specs else "?"
-            print("[materials] role %-12s <- %-34s %s (%s)" % (role, why, h, conf))
+            ql.info("[materials] role %-12s <- %-34s %s (%s)" % (role, why, h, conf))
         self.resolved[role] = h
         return h
 
@@ -136,7 +138,7 @@ def setv(n, name_or_names, value):
     try:
         sock(n, *names).default_value = value
     except KeyError:
-        print("[materials] note: socket %s missing on Principled (Blender version?)" % (names,))
+        ql.warn("[materials] note: socket %s missing on Principled (Blender version?)" % (names,))
 
 
 def principled(nt, out_x=300):
@@ -399,7 +401,7 @@ def assign(force=False):
         if role:
             matname = ROLE_TO_MAT.get(role)
             if not matname:
-                print("[materials] WARNING: %s has unknown mat_role %r (known: %s)" % (o.name, role, sorted(ROLE_TO_MAT)))
+                ql.warn("[materials] WARNING: %s has unknown mat_role %r (known: %s)" % (o.name, role, sorted(ROLE_TO_MAT)))
         else:
             low = o.name.lower()
             for toks, mn in ASSIGN_TOKENS:
@@ -412,14 +414,14 @@ def assign(force=False):
         o.data.materials.clear()
         o.data.materials.append(mat)
         n += 1
-    print("[materials] assigned materials to %d object(s)" % n)
+    ql.info("[materials] assigned materials to %d object(s)" % n)
 
 
 def main():
     a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     paint = a[a.index("--paint") + 1].lower() if "--paint" in a else "a"
     if paint not in ("a", "b"):
-        print("[materials] ERROR: --paint must be a or b", file=sys.stderr)
+        ql.error("[materials] ERROR: --paint must be a or b")
         sys.exit(2)
     sd = a[a.index("--spec-dir") + 1] if "--spec-dir" in a else None
     try:
@@ -436,14 +438,14 @@ def main():
         mat_metal("MAT_Brass", c.rgba("brass"), 0.28, 0.2)
         mat_wood("MAT_Wood", c.rgba("wood"))
     except ls.SpecError as ex:
-        print("[materials] ERROR: %s" % ex, file=sys.stderr)
+        ql.error("[materials] ERROR: %s" % ex)
         sys.exit(2)
     for m in bpy.data.materials:
         if m.name.startswith("MAT_"):
             m.use_fake_user = True
     if "--assign" in a:
         assign("--force" in a)
-    print("[materials] done (paint option %s)" % paint.upper())
+    ql.summary("[materials] done (paint option %s)" % paint.upper())
 
 
 if __name__ == "__main__":

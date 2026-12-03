@@ -24,6 +24,8 @@ import bpy
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals()
                 else os.environ.get("VOLVO_SCRIPTS_DIR", os.path.dirname(bpy.data.filepath)))
 import load_spec as ls  # noqa: E402
+import quiet_log as ql  # noqa: E402
+ql.init("build_reference_cage")
 
 COLL = "REFERENCE_CAGE"
 
@@ -89,7 +91,7 @@ def _quad(coll, name, corners, image=None):
         o.display_type = "TEXTURED"
         o.color[3] = 0.6
     elif image:
-        print("[cage] WARNING: image not found: %s" % image)
+        ql.warn("[cage] WARNING: image not found: %s" % image)
     return o
 
 
@@ -130,10 +132,10 @@ def build(specs, images=None, lock=True):
         rim_mm = t["rim_in"] * 25.4
         overall_mm = rim_mm + 2 * t["section"] * t["aspect"] / 100.0
         R = overall_mm / 2000.0
-        print(f"[cage] tire overall dia {overall_mm:.1f} mm -> wheel centre height {R*1000:.1f} mm")
+        ql.info(f"[cage] tire overall dia {overall_mm:.1f} mm -> wheel centre height {R*1000:.1f} mm")
     else:
         R = ls.value_m(specs, "wheel_diameter_stock") / 2.0
-        print("[cage] WARNING: no tire_stock; using rim radius for wheel-centre height")
+        ql.warn("[cage] WARNING: no tire_stock; using rim radius for wheel-centre height")
 
     if "front_overhang" in specs:
         y_front = WB / 2 + ls.value_m(specs, "front_overhang")
@@ -142,7 +144,7 @@ def build(specs, images=None, lock=True):
         y_rear = -WB / 2 - ls.value_m(specs, "rear_overhang")
         y_front = y_rear + L
     else:
-        print("[cage] WARNING: no overhang entries; centring envelope on wheelbase midpoint")
+        ql.warn("[cage] WARNING: no overhang entries; centring envelope on wheelbase midpoint")
         y_front, y_rear = L / 2, -L / 2
 
     coll = _collection()
@@ -182,7 +184,7 @@ def build(specs, images=None, lock=True):
     if lock:
         for o in created:
             _lock(o)
-    print("[cage] built %d objects in %s  L=%.3f W=%.3f H=%.3f WB=%.3f R=%.3f (m)"
+    ql.summary("[cage] built %d objects in %s  L=%.3f W=%.3f H=%.3f WB=%.3f R=%.3f (m)"
           % (len(created), COLL, L, W, H, WB, R))
     return coll
 
@@ -193,7 +195,7 @@ def main():
     try:
         build(specs, o["images"], o["lock"])
     except ls.SpecError as ex:
-        print("[cage] ERROR: %s" % ex, file=sys.stderr)
+        ql.error("[cage] ERROR: %s" % ex)
         sys.exit(2)
 
 

@@ -1,0 +1,8 @@
+*.blend
+*.blend1
+/renders/
+*.hdr
+*.exr
+*.png
+*.jpg
+/logs/

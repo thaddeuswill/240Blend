@@ -31,6 +31,8 @@ import json
 import os
 import re
 import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import quiet_log as ql  # noqa: E402
 
 SPEC_FILES = ("body.json", "interior.json", "materials.json",
               "wheels.json", "lighting.json", "glass.json")
@@ -117,8 +119,8 @@ def _validate(e):
     for i, s in enumerate(e["sources"]):
         if not isinstance(s, dict) or not (s.get("url") or s.get("quote") or s.get("figure")):
             return "sources[%d] has no url/quote/figure" % i
-    if not _has_value(e) and "hex" not in e:
-        return "no value_mm / values_mm / dims / hex"
+    if not _has_value(e) and not any(k in e for k in ("hex", "params", "notes")):
+        return "no value_mm / values_mm / dims / hex / params / notes"
     if "hex" in e and not HEX_RE.match(str(e["hex"])):
         return "hex %r is not #RRGGBB" % e["hex"]
     return None
@@ -126,7 +128,7 @@ def _validate(e):
 
 def _warn(msg):
     WARNINGS.append(msg)
-    print("[load_spec] WARNING: " + msg, file=sys.stderr)
+    ql.warn("[load_spec] WARNING: " + msg)
 
 
 # ---------------------------------------------------------------- loading
@@ -181,11 +183,11 @@ def load_specs(spec_dir=None, strict=False, files=SPEC_FILES, quiet=False):
             e["_file"] = fn
             specs[eid] = e
     for p in problems:
-        print("[load_spec] REFUSED/ERROR: " + p, file=sys.stderr)
+        ql.warn("[load_spec] REFUSED: " + p)
     if strict and problems:
         raise SpecError("%d spec problem(s):\n  " % len(problems) + "\n  ".join(problems))
     if not quiet:
-        print("[load_spec] loaded %d entries from %s (%d estimated, %d refused, %d gaps)"
+        ql.warn("[load_spec] loaded %d entries from %s (%d estimated, %d refused, %d gaps)"
               % (len(specs), d, n_est, len(REFUSED), len(GAPS)))
     return specs
 
@@ -262,13 +264,15 @@ def hex_to_linear_rgb(h):
 
 
 if __name__ == "__main__":
+    ql.init("load_spec")
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     strict = "--strict" in argv
     sd = argv[argv.index("--spec-dir") + 1] if "--spec-dir" in argv else None
     try:
         s = load_specs(sd, strict=strict)
     except SpecError as ex:
-        print(ex, file=sys.stderr)
+        ql.error(ex)
         sys.exit(2)
     for k, v in sorted(s.items()):
-        print("%-34s %-9s %s" % (k, v["confidence"], v.get("value_mm", v.get("values_mm", v.get("dims", v.get("hex"))))))
+        ql.info("%-34s %-9s %s" % (k, v["confidence"], v.get("value_mm", v.get("values_mm", v.get("dims", v.get("hex"))))))
+    ql.summary("[load_spec] %d entries loaded, %d refused, %d gaps" % (len(s), len(REFUSED), len(GAPS)))

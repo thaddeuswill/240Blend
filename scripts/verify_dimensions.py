@@ -23,6 +23,8 @@ from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals()
                 else os.environ.get("VOLVO_SCRIPTS_DIR", os.path.dirname(bpy.data.filepath)))
 import load_spec as ls  # noqa: E402
+import quiet_log as ql  # noqa: E402
+ql.init("verify_dimensions")
 
 CAGE = "REFERENCE_CAGE"
 
@@ -138,7 +140,7 @@ def main():
     try:
         specs = ls.load_specs(opts["spec_dir"], strict=opts["strict"])
     except ls.SpecError as ex:
-        print("[verify] ERROR: %s" % ex, file=sys.stderr)
+        ql.error("[verify] ERROR: %s" % ex)
         sys.exit(2)
 
     dg = bpy.context.evaluated_depsgraph_get()
@@ -204,15 +206,18 @@ def main():
     hdr = ("check", "spec mm", "actual mm", "dev mm", "tol mm", "result")
     w = [max(len(str(r[i])) for r in rows + [hdr]) for i in range(6)] if rows else [10] * 6
     line = lambda r: "  ".join(str(c).ljust(w[i]) if i == 0 else str(c).rjust(w[i]) for i, c in enumerate(r))
-    print("\n" + line(hdr))
-    print("  ".join("-" * x for x in w))
+    # Full table -> log file only. Console gets deviations over tolerance + one summary line.
+    ql.info(line(hdr))
+    ql.info("  ".join("-" * x for x in w))
     for r in rows:
-        print(line(r))
+        ql.info(line(r))
+        if r[5] != "PASS":
+            print(line(r))
     npass = sum(1 for r in rows if r[5] == "PASS")
-    print("\n[verify] %d checks: %d pass, %d fail/missing/error" % (len(rows), npass, fails))
     if not rows:
-        print("[verify] nothing was checked - failing")
+        ql.error("[verify] nothing was checked - failing")
         sys.exit(1)
+    ql.summary("[verify] %d checks: %d pass, %d fail/missing/error" % (len(rows), npass, fails))
     sys.exit(1 if fails else 0)
 
 

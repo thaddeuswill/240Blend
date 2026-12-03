@@ -27,6 +27,8 @@ from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals()
                 else os.environ.get("VOLVO_SCRIPTS_DIR", os.path.dirname(bpy.data.filepath)))
 import load_spec as ls  # noqa: E402
+import quiet_log as ql  # noqa: E402
+ql.init("setup_render")
 
 PRESETS = {
     "preview": dict(res=(960, 540), samples=48, min_samples=16, threshold=0.05, frames=(1, 1), depth="8",
@@ -51,7 +53,7 @@ def _args():
         time_limit=val("--time-limit", 0.0, float), render="--render" in a, out=val("--out"),
         spec_dir=val("--spec-dir"))
     if o["preset"] not in PRESETS:
-        print("[render] ERROR: --preset must be one of %s" % sorted(PRESETS), file=sys.stderr)
+        ql.error("[render] ERROR: --preset must be one of %s" % sorted(PRESETS))
         sys.exit(2)
     return o
 
@@ -63,7 +65,7 @@ def car_dims(spec_dir):
         return (ls.value_m(s, "overall_length"), ls.value_m(s, "overall_width_excl_mirrors"),
                 ls.value_m(s, "overall_height_unladen"))
     except ls.SpecError as ex:
-        print("[render] WARNING: using default car dimensions for framing (%s)" % str(ex).splitlines()[0])
+        ql.warn("[render] WARNING: using default car dimensions for framing (%s)" % str(ex).splitlines()[0])
         return 4.79, 1.71, 1.41
 
 
@@ -157,7 +159,7 @@ def find_hdri(explicit):
         if c:
             if os.path.isfile(c):
                 return c
-            print("[render] WARNING: HDRI not found: %s (falling back)" % c)
+            ql.warn("[render] WARNING: HDRI not found: %s (falling back)" % c)
     for d in dirs:
         for pat in ("*.hdr", "*.exr"):
             hits = sorted(glob.glob(os.path.join(d, pat)))
@@ -191,9 +193,9 @@ def build_world(o):
         nt.links.new(mp.outputs["Vector"], env.inputs["Vector"])
         nt.links.new(env.outputs["Color"], bg.inputs["Color"])
         bg.inputs["Strength"].default_value = o["hdri_strength"]
-        print("[render] HDRI: %s" % path)
+        ql.info("[render] HDRI: %s" % path)
         return True
-    print("[render] No HDRI found (use --hdri / $VOLVO_HDRI / assets/hdri/*.hdr) -> procedural sky")
+    ql.info("[render] No HDRI found (use --hdri / $VOLVO_HDRI / assets/hdri/*.hdr) -> procedural sky")
     try:
         sky = nt.nodes.new("ShaderNodeTexSky")
         sky.location = (-150, 0)
@@ -206,7 +208,7 @@ def build_world(o):
         nt.links.new(sky.outputs["Color"], bg.inputs["Color"])
         bg.inputs["Strength"].default_value = 1.0
     except (TypeError, RuntimeError, AttributeError) as ex:
-        print("[render] Nishita sky unavailable (%s) -> gradient background" % ex)
+        ql.warn("[render] Nishita sky unavailable (%s) -> gradient background" % ex)
         tc = nt.nodes.new("ShaderNodeTexCoord")
         sep = nt.nodes.new("ShaderNodeSeparateXYZ")
         ramp = nt.nodes.new("ShaderNodeValToRGB")
@@ -280,12 +282,12 @@ def enable_metal(scene):
                 used.append(d.name)
         if used:
             cy.device = "GPU"
-            print("[render] Cycles device: Metal GPU -> %s" % ", ".join(used))
+            ql.info("[render] Cycles device: Metal GPU -> %s" % ", ".join(used))
             return True
     except Exception as ex:  # noqa: BLE001 - any failure falls back to CPU
-        print("[render] WARNING: Metal setup failed: %s" % ex)
+        ql.warn("[render] WARNING: Metal setup failed: %s" % ex)
     cy.device = "CPU"
-    print("[render] WARNING: no Metal GPU found, using CPU (slow)")
+    ql.warn("[render] WARNING: no Metal GPU found, using CPU (slow)")
     return False
 
 
@@ -306,7 +308,7 @@ def configure_cycles(scene, p, o):
         try:
             setattr(cy, attr, v)
         except (TypeError, AttributeError):
-            print("[render] note: %s unsupported here" % attr)
+            ql.warn("[render] note: %s unsupported here" % attr)
     cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces = 8, 3, 4
     cy.transmission_bounces, cy.transparent_max_bounces, cy.volume_bounces = 8, 8, 0
     cy.sample_clamp_direct, cy.sample_clamp_indirect = 0.0, 10.0
@@ -355,7 +357,7 @@ def main():
     out = o["out"] or os.path.join(os.path.dirname(bpy.data.filepath) if bpy.data.filepath else os.getcwd(),
                                    "renders", o["preset"] + ("_" if o["preset"] == "orbit" else ""))
     scene.render.filepath = out
-    print("[render] preset=%s %dx%d spp=%d frames=%d-%d camera=%s out=%s" % (
+    ql.summary("[render] preset=%s %dx%d spp=%d frames=%d-%d camera=%s out=%s" % (
         o["preset"], p["res"][0], p["res"][1], scene.cycles.samples, p["frames"][0], p["frames"][1],
         scene.camera.name, out))
     if o["render"]:
