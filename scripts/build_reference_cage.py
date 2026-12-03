@@ -123,8 +123,17 @@ def build(specs, images=None, lock=True):
     WB = ls.value_m(specs, "wheelbase")
     TF = ls.value_m(specs, "track_front")
     TR = ls.value_m(specs, "track_rear")
-    WD = ls.value_m(specs, "wheel_diameter_stock")
-    R = WD / 2.0
+    # Wheel-centre height = OVERALL tire radius (rim + 2 sidewalls), not the rim radius.
+    # wheel_diameter_stock in body.json is the RIM diameter (355.6 mm for 14 in).
+    if "tire_stock" in specs and "dims" in specs["tire_stock"]:
+        t = specs["tire_stock"]["dims"]
+        rim_mm = t["rim_in"] * 25.4
+        overall_mm = rim_mm + 2 * t["section"] * t["aspect"] / 100.0
+        R = overall_mm / 2000.0
+        print(f"[cage] tire overall dia {overall_mm:.1f} mm -> wheel centre height {R*1000:.1f} mm")
+    else:
+        R = ls.value_m(specs, "wheel_diameter_stock") / 2.0
+        print("[cage] WARNING: no tire_stock; using rim radius for wheel-centre height")
 
     if "front_overhang" in specs:
         y_front = WB / 2 + ls.value_m(specs, "front_overhang")
