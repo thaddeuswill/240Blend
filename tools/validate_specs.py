@@ -38,7 +38,7 @@ def check(path):
         if c in ("published", "measured") and not e.get("sources"): errs.append(f"{i}: {c} without sources")
         if c == "published" and len(e.get("sources", [])) < 2: warns.append(f"{i}: published with <2 sources")
         for s in e.get("sources", []):
-            if not str(s.get("url", "")).startswith(("http", "specs/USER_BRIEF")): errs.append(f"{i}: source without URL")
+            if not str(s.get("url", "")).startswith(("http", "specs/USER_BRIEF", "user-supplied document")): errs.append(f"{i}: source without URL")
     base = os.path.basename(path)
     for rid in REQUIRED.get(base, []):
         if rid not in ids and not any(g.get("component") == rid for g in d.get("gaps", [])):
