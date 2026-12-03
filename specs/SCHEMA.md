@@ -1,12 +1,12 @@
 # Spec schema (shared contract for all agents)
 
-Project: 1982 Volvo 240 sedan (242/244 body), semi-photorealistic exterior + interior. Blender 4.2 LTS, Cycles, Apple M3 MacBook Air (Cycles Metal, OIDN denoise).
+Project: 1989 Volvo 240 DL sedan (244 body, US), semi-photorealistic exterior + interior. Blender 4.2 LTS, Cycles, Apple M3 MacBook Air (Cycles Metal, OIDN denoise).
 Units: millimeters. Colors: hex strings "#RRGGBB". Coordinate system: X = right (driver side is LEFT in US-spec LHD car => driver at -X), Y = forward (front of car +Y), Z = up. Origin: ground plane (Z=0) at the midpoint between front and rear axle centerlines, on the car centerline (X=0). Blender units: 1 BU = 1 m, scripts convert mm/1000.
 
 ## File format (one per assembly)
 {
   "assembly": "body",
-  "vehicle": "1982 Volvo 244 (US spec)",
+  "vehicle": "1989 Volvo 240 DL sedan (US spec)",
   "status": "draft | reviewed",
   "entries": [ <entry>, ... ],
   "gaps": [ {"component": "...", "what_is_missing": "...", "tried": ["urls/searches"]} ]
