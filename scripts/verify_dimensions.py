@@ -9,7 +9,7 @@ Checks
                   "key": "optional dims/values_mm key to compare against"}
      bbox_* is the world-space extent of the object plus all its children (mesh evaluated, modifiers applied).
   2. Overall envelope of all visible meshes (excluding REFERENCE_CAGE, objects whose name contains
-     an --exclude-name token [default: mirror], and excluded collections) against
+     an --exclude-name token [default: mirror,studio_ground], and excluded collections) against
      overall_width_excl_mirrors (X), overall_length (Y), overall_height_unladen (Z).
 
 Exit code: 0 all pass, 1 any FAIL (or MISSING object unless --allow-missing), 2 spec load error.
@@ -39,7 +39,7 @@ def _args():
         "allow_missing": "--allow-missing" in a,
         "skip_overall": "--skip-overall" in a,
         "spec_dir": val("--spec-dir"),
-        "exclude_names": [s.lower() for s in val("--exclude-name", "mirror").split(",") if s],
+        "exclude_names": [s.lower() for s in val("--exclude-name", "mirror,studio_ground").split(",") if s],
         "exclude_colls": [s for s in val("--exclude-collection", "").split(",") if s],
     }
 
@@ -211,7 +211,7 @@ def main():
     ql.info("  ".join("-" * x for x in w))
     for r in rows:
         ql.info(line(r))
-        if r[5] != "PASS":
+        if r[5] not in ("PASS", "SKIP"):
             print(line(r))
     npass = sum(1 for r in rows if r[5] == "PASS")
     if not rows:
