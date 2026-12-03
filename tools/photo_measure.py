@@ -82,4 +82,4 @@ if __name__ == "__main__":
         print(f"{e['id']:<28}{e['value_mm']:>9.1f} mm  +/-{e['tolerance_mm']}")
     out = sys.argv[1].replace(".json", ".entries.json")
     json.dump(entries, open(out, "w"), indent=2)
-    print("entries written:", out, "(merge into specs/*.json by hand or via tools/merge_entries.py)")
+    print("entries written:", out, "(append to the matching specs JSON entries list, drop the filled gap, run tools/validate_specs.py)")
