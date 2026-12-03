@@ -11,7 +11,7 @@
       "sources": [
         {
           "url": "https://en.wikipedia.org/wiki/Volvo_200_Series",
-          "quote": "Length (US/Canada) 1986–1993 US/Cdn: 484.378 cm (190.7 in); infobox Length 189.9–190.7 in (4,823–4,844 mm)",
+          "quote": "Length (US/Canada) 1986\u20131993 US/Cdn: 484.378 cm (190.7 in); infobox Length 189.9\u2013190.7 in (4,823\u20134,844 mm)",
           "figure": "190.7 in = 4844 mm (1986-93 US/Cdn)"
         },
         {
@@ -36,7 +36,7 @@
       "sources": [
         {
           "url": "https://en.wikipedia.org/wiki/Volvo_200_Series",
-          "quote": "Width (1986-93 US infobox): 67.3–67.7 in (1,709–1,720 mm)",
+          "quote": "Width (1986-93 US infobox): 67.3\u201367.7 in (1,709\u20131,720 mm)",
           "figure": "67.3-67.7 in = 1709-1720 mm"
         },
         {
@@ -61,7 +61,7 @@
       "sources": [
         {
           "url": "https://en.wikipedia.org/wiki/Volvo_200_Series",
-          "quote": "Height 1986-93 infobox: 56.3–57.5 in (1,430–1,460 mm)",
+          "quote": "Height 1986-93 infobox: 56.3\u201357.5 in (1,430\u20131,460 mm)",
           "figure": "56.3-57.5 in = 1430-1460 mm"
         },
         {
@@ -268,6 +268,79 @@
       "confidence": "derived",
       "derivation": "161.0 px x scale 6.3147 mm/px = 1016.7 mm; scale = wheelbase 2649 mm (spec id wheelbase, 1989) / 419.5 px; error est. +/-52 mm incl. 5% perspective allowance",
       "notes": "Measured on the 1989 Volvo 240 DL sedan in user-supplied dealer photos. Recomputed for the 1989 wheelbase 2649 (was 2640 => 1013.2). Photo is an angled-lens snapshot: 5% perspective allowance."
+    },
+    {
+      "id": "grille_dims",
+      "component": "Grille opening (outer edge of chrome surround), 1989 US",
+      "dims": {
+        "width": 612.0,
+        "height": 221.1
+      },
+      "tolerance_mm": 62,
+      "sources": [
+        {
+          "url": "user-supplied photos: dealer listing of a 1989 Volvo 240 DL sedan (not committed)",
+          "quote": "photo user photo 9 (front, straight-on, 1989 240 DL) (front view), pixels [252.5, 360]->[521, 360]",
+          "figure": "268.5 px"
+        }
+      ],
+      "confidence": "derived",
+      "derivation": "grille_w: 268.5 px x scale 2.2795 mm/px = 612.0 mm; scale = front plate-bracket strip spacing, assumed = standard 7 in plate bolt spacing 177.8 mm (spec id (none: SAE plate hole spacing 7 in)) / 78.0 px; error est. +/-62 mm incl. 10% perspective allowance | grille_h: 97.0 px x scale 2.2795 mm/px = 221.1 mm; scale = front plate-bracket strip spacing, assumed = standard 7 in plate bolt spacing 177.8 mm (spec id (none: SAE plate hole spacing 7 in)) / 78.0 px; error est. +/-23 mm incl. 10% perspective allowance",
+      "notes": "Derived from a user-supplied straight-on dealer photo of a 1989 Volvo 240 DL (not committed). Scale = licence-plate bracket strip spacing ASSUMED equal to the standard 7 in (177.8 mm) plate bolt spacing: this assumption is unverified. Feature is on the same plane as the bracket; 10% allowance for lens/plane error. Treat as +/-10%."
+    },
+    {
+      "id": "headlight_aperture_dims",
+      "component": "Headlight lens, each side, 1989 US composite lamp",
+      "dims": {
+        "width": 314.6,
+        "height": 205.2
+      },
+      "tolerance_mm": 32,
+      "sources": [
+        {
+          "url": "user-supplied photos: dealer listing of a 1989 Volvo 240 DL sedan (not committed)",
+          "quote": "photo user photo 9 (front, straight-on, 1989 240 DL) (front view), pixels [111, 350]->[249, 350]",
+          "figure": "138.0 px"
+        }
+      ],
+      "confidence": "derived",
+      "derivation": "headlight_w: 138.0 px x scale 2.2795 mm/px = 314.6 mm; scale = front plate-bracket strip spacing, assumed = standard 7 in plate bolt spacing 177.8 mm (spec id (none: SAE plate hole spacing 7 in)) / 78.0 px; error est. +/-32 mm incl. 10% perspective allowance | headlight_h: 90.0 px x scale 2.2795 mm/px = 205.2 mm; scale = front plate-bracket strip spacing, assumed = standard 7 in plate bolt spacing 177.8 mm (spec id (none: SAE plate hole spacing 7 in)) / 78.0 px; error est. +/-21 mm incl. 10% perspective allowance",
+      "notes": "Derived from a user-supplied straight-on dealer photo of a 1989 Volvo 240 DL (not committed). Scale = licence-plate bracket strip spacing ASSUMED equal to the standard 7 in (177.8 mm) plate bolt spacing: this assumption is unverified. Feature is on the same plane as the bracket; 10% allowance for lens/plane error. Treat as +/-10%."
+    },
+    {
+      "id": "taillight_cluster_dims",
+      "component": "Taillight cluster (amber+white+red), each side, 1989 US",
+      "dims": {
+        "width": 397.9,
+        "height": 171.6
+      },
+      "tolerance_mm": 41,
+      "sources": [
+        {
+          "url": "user-supplied photos: dealer listing of a 1989 Volvo 240 DL sedan (not committed)",
+          "quote": "photo user photo 8 (rear, straight-on, 1989 240 DL) (rear view), pixels [100, 400]->[260, 400]",
+          "figure": "160.0 px"
+        }
+      ],
+      "confidence": "derived",
+      "derivation": "taillight_w: 160.0 px x scale 2.4867 mm/px = 397.9 mm; scale = rear plate-bracket strip spacing, assumed = standard 7 in plate bolt spacing 177.8 mm (spec id (none: SAE plate hole spacing 7 in)) / 71.5 px; error est. +/-41 mm incl. 10% perspective allowance | taillight_h: 69.0 px x scale 2.4867 mm/px = 171.6 mm; scale = rear plate-bracket strip spacing, assumed = standard 7 in plate bolt spacing 177.8 mm (spec id (none: SAE plate hole spacing 7 in)) / 71.5 px; error est. +/-18 mm incl. 10% perspective allowance",
+      "notes": "Derived from a user-supplied straight-on dealer photo of a 1989 Volvo 240 DL (not committed). Scale = licence-plate bracket strip spacing ASSUMED equal to the standard 7 in (177.8 mm) plate bolt spacing: this assumption is unverified. Feature is on the same plane as the bracket; 10% allowance for lens/plane error. Treat as +/-10%."
+    },
+    {
+      "id": "rear_panel_width",
+      "component": "Rear panel width trim-end to trim-end (trunk lid level)",
+      "value_mm": 1498.2,
+      "tolerance_mm": 153,
+      "sources": [
+        {
+          "url": "user-supplied photos: dealer listing of a 1989 Volvo 240 DL sedan (not committed)",
+          "quote": "photo user photo 8 (rear, straight-on, 1989 240 DL) (rear view), pixels [92.5, 350]->[695, 350]",
+          "figure": "602.5 px"
+        }
+      ],
+      "confidence": "derived",
+      "derivation": "602.5 px x scale 2.4867 mm/px = 1498.2 mm; scale = rear plate-bracket strip spacing, assumed = standard 7 in plate bolt spacing 177.8 mm (spec id (none: SAE plate hole spacing 7 in)) / 71.5 px; error est. +/-153 mm incl. 10% perspective allowance",
+      "notes": "Derived from a user-supplied straight-on dealer photo of a 1989 Volvo 240 DL (not committed). Scale = licence-plate bracket strip spacing ASSUMED equal to the standard 7 in (177.8 mm) plate bolt spacing: this assumption is unverified. Feature is on the same plane as the bracket; 10% allowance for lens/plane error. Treat as +/-10%. Wider tolerance: rear panel ends sit at different depth from the bracket."
     }
   ],
   "gaps": [
@@ -380,22 +453,6 @@
       "what_is_missing": "No published arch sizes; could be measured from blueprints/photos.",
       "tried": [
         "none productive",
-        "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
-      ]
-    },
-    {
-      "component": "headlight_aperture_dims",
-      "what_is_missing": "No dimensions. Qualitative: 1981+ facelift added rectangular sealed-beam quad headlights (US); 1982 added white reflectors under headlights (curbsideclassic.com, volvohowto.com). One snippet says rectangular sealed beams on the 1982 242GLT; trim breakdown unclear (single 2-lamp vs quad on DL unverified).",
-      "tried": [
-        "WebSearch headlight changes",
-        "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
-      ]
-    },
-    {
-      "component": "grille_dims",
-      "what_is_missing": "No dimensions. 1981-82 US grille is the facelift unit.",
-      "tried": [
-        "WebSearch",
         "Second pass: WebFetch DNS-blocked; curl via proxy reached Wikipedia, CarsGuide, ultimatespecs, iSeeCars, ConceptCarz, Commons (read); automobile-catalog, usparts.volvocars, edmunds, 240.se returned 403; cargurus 406; volvocars.com unreachable. Commons searches (blueprint/drawing/dimensions/brochure) returned no 240 drawing files; no dimensioned drawing available, so no scale-derivation possible."
       ]
     },

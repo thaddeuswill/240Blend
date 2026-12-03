@@ -9,7 +9,7 @@ READY = all needed ids sourced; PARTIAL = some estimated; BLOCKED = some missing
 | 2 Wheel wells + wheels/tires | **BLOCKED** | wheel_arch_front_dims, wheel_arch_rear_dims, wheel_offset_stock | - |
 | 3 Glass + door apertures | **BLOCKED** | windshield_dims, backlight_dims, side_glass_front_dims, side_glass_rear_dims, door_aperture_front, door_aperture_rear, trunk_aperture_dims | - |
 | 4 Interior volume | **BLOCKED** | floor_height, headliner_height, seat_front_dims, dash_depth, console_dims, pedal_box_dims, door_card_dims_front | - |
-| 5 Lights, grille, trim detail | **BLOCKED** | headlight_aperture_dims, grille_dims, bumper_front_dims | - |
+| 5 Lights, grille, trim detail | **BLOCKED** | bumper_front_dims | - |
 | 6 Paint + materials | **PARTIAL** | - | paint_vernon_dark_green_142_paintscratch, paint_vernon_dark_green_142_user |
 
 ## Locked figures (published/measured/derived, mm)
@@ -29,6 +29,7 @@ READY = all needed ids sourced; PARTIAL = some estimated; BLOCKED = some missing
 - overall_height_unladen: 1440 (+/-10) [published]
 - overall_length: 4844 (+/-12) [published]
 - overall_width_excl_mirrors: 1710 (+/-8) [published]
+- rear_panel_width: 1498.2 (+/-153) [derived]
 - roof_height_at_peak: 1440 (+/-15) [derived]
 - shoulder_room_front: 1397.0 (+/-25) [published]
 - shoulder_room_rear: 1346.2 (+/-25) [published]
