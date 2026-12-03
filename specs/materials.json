@@ -42,6 +42,21 @@
       "notes": "#2C4636 is the user's approximation. No numeric hex/RGB/Lab/chip scan for code 142 was found in any source (PaintScratch and AutomotiveTouchup show swatch images only, explicitly 'approximate'). LOW confidence: fine as a render starting point; a real chip or DuPont H7984 / paint-supplier formula would be needed to verify. Aged 1982 paint also fades vs. original chip. Suggested PBR: base color this hex, metallic 0, roughness ~0.35 under coat, coat weight 1, coat roughness 0.03-0.08, coat IOR 1.5. Code 142 is solid (non-metallic) per absence of 'Metallic' in its name (contrast 178 Dusty Green Metallic); not explicitly confirmed."
     },
     {
+      "id": "paint_vernon_dark_green_142_paintscratch",
+      "component": "Exterior paint code 142 Vernon (Dark) Green, PaintScratch published approximate hex (for comparison with user value)",
+      "hex": "#234B25",
+      "sources": [
+        {
+          "url": "https://www.paintscratch.com/colors/volvo/vernon-dark-green-142/",
+          "quote": "w.PS_SSR.make=\"Volvo\";w.PS_SSR.color=\"Vernon (Dark) Green\";w.PS_SSR.code=\"142\";w.PS_SSR.hex=\"234B25\"",
+          "figure": "hex 234B25 (page script data; page labels colour 'approximate')"
+        }
+      ],
+      "confidence": "estimated",
+      "derivation": "Vendor-published approximate hex read from page script data. Cross-check: pixels sampled (PIL) from the vendor's 1600x404 rendered preview image https://www.paintscratch.com/img/paint/v2/volvo-vernon-dark-green-142.jpg on flat panel areas gave mean #1D3D1E (x100-500,y100-350) and #1F4221 (x300-700,y150-350); these are shaded/lit-gradient pixels of a recoloured stock photo of a different car, so darker than the base hex but same hue. The /img/swatch/234B25.jpg file is a grey overlay mask, not a colour chip.",
+      "notes": "Single vendor, hand-matched approximation, NOT a chip scan, NOT a Volvo/DuPont formula, so 'estimated'. #234B25 (more saturated green, R35 G75 B37) vs user #2C4636 (R44 G70 B54, greyer/bluer): both dark green; delta ~ +9 R, -5 G, +17 B toward the user value being greyer. Suggest #234B25 as the sourced alternative; user value kept as approved starting point. Aged 1982 paint will differ."
+    },
+    {
       "id": "paint_british_racing_green",
       "component": "Exterior paint Option B: British Racing Green (custom respray, not factory)",
       "hex": "#004225",
@@ -196,18 +211,22 @@
       "id": "glass_ior",
       "component": "Glass IOR",
       "params": {
-        "ior": 1.52,
-        "ior_source_confirmed": 1.5
+        "ior": 1.52
       },
       "sources": [
         {
           "url": "https://docs.blender.org/manual/en/4.2/render/shader_nodes/shader/principled.html",
           "quote": "default IOR of 1.5 is a good approximation for glass",
           "figure": "1.5"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/List_of_refractive_indices",
+          "quote": "Plate glass (window glass) 1.52",
+          "figure": "n = 1.52 (cites high-temperature glass melt property database, ACerS 2005); crown glass (pure) 1.50-1.54"
         }
       ],
       "confidence": "published",
-      "notes": "Blender 4.2 Principled BSDF docs: default IOR 1.5 is a good approximation for glass. 1.52 is requested by task; only the 1.5 default is source-confirmed here, one source only (so 'published' with a single-source caveat; use 1.5-1.52)."
+      "notes": "Wikipedia List of refractive indices: plate (window) glass 1.52; Blender 4.2 docs: 1.5 default is a good approximation for glass. Two sources agree within 1.5-1.52; use 1.52. Caveat: Wikipedia is a tertiary source and automotive laminated/tempered glass was not specifically measured."
     },
     {
       "id": "glass_tint",
@@ -409,61 +428,46 @@
   "gaps": [
     {
       "component": "Hex/chip for code 142 Vernon Dark Green",
-      "what_is_missing": "No numeric hex/RGB/Lab or measured chip scan found. PaintScratch/AutomotiveTouchup swatches are images only and flagged approximate. #2C4636 stays an approximation.",
+      "what_is_missing": "No chip scan, Lab value or DuPont H7984 formula. PaintScratch's published approximate hex #234B25 is now recorded (paint_vernon_dark_green_142_paintscratch) but is a vendor approximation; the vendor preview image is a recoloured photo, not a chip. #2C4636 stays the user approximation.",
       "tried": [
         "web search: 'Volvo 240 1982 paint code 142 Vernon Dark Green color chip hex'",
         "https://www.paintscratch.com/touch_up_paint/Volvo/1982-Volvo-240-Vernon-Dark-Green-142.html",
         "https://uniquecarsandparts.com.au/colour_swatch_volvo_1982",
         "search: Vernon Dark Green 142 Volvo RGB hex swatch",
-        "Second pass: WebFetch failed with getaddrinfo ENOTFOUND (host not in session allowlist) - no content retrieved (paintscratch, autopaper, uniquecarsandparts, en.wikipedia.org tested)"
-      ]
-    },
-    {
-      "component": "Direct page fetch",
-      "what_is_missing": "WebFetch failed (host not resolvable) for paintscratch.com, uniquecarsandparts.com.au, volvoclub.org.uk; findings rely on search snippets. Allow these hosts and re-fetch to read swatch CSS colors and verify names.",
-      "tried": [
-        "https://www.paintscratch.com/touch_up_paint/Volvo/1982-Volvo-240-Vernon-Dark-Green-142.html",
-        "https://uniquecarsandparts.com.au/colour_swatch_volvo_1982",
-        "https://volvoclub.org.uk/paint_colour_codes.shtml",
-        "Second pass: WebFetch failed with getaddrinfo ENOTFOUND (host not in session allowlist) - no content retrieved (paintscratch, autopaper, uniquecarsandparts, en.wikipedia.org tested)"
+        "Second pass: WebFetch failed with getaddrinfo ENOTFOUND (host not in session allowlist) - no content retrieved (paintscratch, autopaper, uniquecarsandparts, en.wikipedia.org tested)",
+        "Third pass: paintscratch page script data (hex 234B25); sampled preview jpg; /img/swatch/234B25.jpg is a grey mask; volvoclub.org.uk/faq/VolvoPaintCodes.htm fetch failed (000)"
       ]
     },
     {
       "component": "Stock 1982 244 interior colors (seats, dash, carpet, door cards)",
-      "what_is_missing": "Not obtained. A 1982 Volvo color and upholstery sales brochure exists (autopaper.com) but content not retrievable; only the facts that DL used cloth and wagons vinyl, with anecdotal beige cloth.",
+      "what_is_missing": "Brochure contents still unreadable. AutoPaper listing (ASP 03-0981-300) confirms the 1982 brochure shows exterior colours and an upholstery-by-model-and-colour chart (DL Gas & Diesel, GL Gas & Diesel, GLT, GLE) but gives no colour names. Stock 244 DL interior colours not found.",
       "tried": [
         "https://www.autopaper.com/1982-volvo-color-and-upholstery-sales-brochure.php",
         "search: 1982 Volvo 244 DL interior colors",
-        "Second pass: WebFetch failed with getaddrinfo ENOTFOUND (host not in session allowlist) - no content retrieved (paintscratch, autopaper, uniquecarsandparts, en.wikipedia.org tested)"
+        "Second pass: WebFetch failed with getaddrinfo ENOTFOUND (host not in session allowlist) - no content retrieved (paintscratch, autopaper, uniquecarsandparts, en.wikipedia.org tested)",
+        "Third pass: https://www.autopaper.com/1982-volvo-color-and-upholstery-sales-brochure.php fetched (description only); 240.se/litteratur PDFs (34-17-4010.pdf, pressrelease1982.pdf) fetch failed (host not reachable); search found 240.se/litteratur/ASP8525.pdf etc. but host not allowed"
       ]
     },
     {
       "component": "Window glass tint and light transmission",
       "what_is_missing": "No source for 1982 240 glass tint or visible light transmission %.",
       "tried": [
-        "not searched specifically beyond general queries"
+        "Third pass: en.wikipedia.org Window_tinting page fetched (generic film info, nothing on 1982 Volvo glass); no 1982-specific source reachable"
       ]
     },
     {
       "component": "Lens colors/exact hex (headlight, turn signal, taillight)",
       "what_is_missing": "Hex values and lens segment layout for 1982 US 244 not sourced.",
       "tried": [
-        "none specific"
+        "Third pass: no 1982 brochure/lens source reachable on allowed hosts (not exhaustively searched)"
       ]
     },
     {
       "component": "Numeric PBR ranges for chrome roughness, leather, wool, wood, brass",
-      "what_is_missing": "No authoritative automotive reference; values are modeller estimates (marked estimated).",
+      "what_is_missing": "Chrome/leather/wool/wood/brass/clearcoat roughness ranges remain modeller estimates. Wikipedia refractive-index list has no leather/clearcoat/automotive-paint entries (only plate glass 1.52, PMMA 1.49, Pyrex 1.47).",
       "tried": [
-        "search: PBR IOR glass 1.52 clearcoat chrome roughness (only Blender docs found)"
-      ]
-    },
-    {
-      "component": "Glass IOR 1.52",
-      "what_is_missing": "Only Blender's 1.5 default confirmed; 1.52 not sourced.",
-      "tried": [
-        "https://docs.blender.org/manual/en/4.2/render/shader_nodes/shader/principled.html",
-        "Second pass: WebFetch failed with getaddrinfo ENOTFOUND (host not in session allowlist) - no content retrieved (paintscratch, autopaper, uniquecarsandparts, en.wikipedia.org tested)"
+        "search: PBR IOR glass 1.52 clearcoat chrome roughness (only Blender docs found)",
+        "Third pass: en.wikipedia.org List_of_refractive_indices, Refractive_index"
       ]
     }
   ]

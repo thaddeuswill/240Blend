@@ -6,9 +6,14 @@
     {
       "id": "headroom_front",
       "component": "Front headroom (sedan)",
-      "value_mm": 962.7,
+      "value_mm": 939.8,
       "tolerance_mm": 25,
       "sources": [
+        {
+          "url": "https://www.iseecars.com/car/1982-volvo-240-dimensions",
+          "quote": "1982 Volvo 240 DL 4dr Sedan / GL 4dr Sedan: Head Room Front 37.0 in",
+          "figure": "37.0 in"
+        },
         {
           "url": "https://www.iseecars.com/car/volvo-240-dimensions",
           "quote": "front headroom 37.9 in (generic 240 page)",
@@ -21,14 +26,19 @@
         }
       ],
       "confidence": "published",
-      "notes": "Sources are generic 240 / 1992 GL figures (EPA-style, likely same lineage, not independent); 1982-specific iSeeCars page had blank interior fields. Verify vs 1982 brochure. Some trim pages give 37.0 in (940 mm) for 1981/1984 wagons; sedan figure used."
+      "notes": "Pass 3: switched to 1982-specific sedan figure 37.0 in (939.8 mm), identical on iSeeCars 1981 and 1983 sedan pages. Earlier generic/1992 figure 37.9 in (962.7 mm) retained as source (differs 22.9 mm, inside tolerance). iSeeCars and Edmunds likely share EPA lineage (not fully independent). Wagon 37.0 also."
     },
     {
       "id": "headroom_rear",
       "component": "Rear headroom (sedan)",
-      "value_mm": 916.9,
+      "value_mm": 914.4,
       "tolerance_mm": 25,
       "sources": [
+        {
+          "url": "https://www.iseecars.com/car/1982-volvo-240-dimensions",
+          "quote": "1982 DL/GL 4dr Sedan: Head Room Rear 36.0 in",
+          "figure": "36.0 in"
+        },
         {
           "url": "https://www.iseecars.com/car/volvo-240-dimensions",
           "quote": "rear headroom 36.1 in",
@@ -41,14 +51,19 @@
         }
       ],
       "confidence": "published",
-      "notes": "Sources are generic 240 / 1992 GL figures (EPA-style, likely same lineage, not independent); 1982-specific iSeeCars page had blank interior fields. Verify vs 1982 brochure. Wagon pages give 36.0 in."
+      "notes": "Pass 3: switched to 1982-specific 36.0 in (914.4 mm), same on 1981/1983 pages; generic 36.1 in (916.9 mm) retained as source. Lineage not fully independent."
     },
     {
       "id": "legroom_front",
       "component": "Front legroom",
-      "value_mm": 1018.5,
+      "value_mm": 990.6,
       "tolerance_mm": 25,
       "sources": [
+        {
+          "url": "https://www.iseecars.com/car/1982-volvo-240-dimensions",
+          "quote": "1982 DL/GL 4dr Sedan: Leg Room Front 39.0 in",
+          "figure": "39.0 in"
+        },
         {
           "url": "https://www.iseecars.com/car/volvo-240-dimensions",
           "quote": "front leg room 40.1 in",
@@ -66,14 +81,19 @@
         }
       ],
       "confidence": "published",
-      "notes": "DISAGREEMENT: iSeeCars/Edmunds 40.1 in (1018.5 mm) vs CarGurus 1982 sedan 39 in (990.6 mm); 1984 iSeeCars page 40.0 in. Chose 40.1 (2 sources, mid of range with tolerance 25)."
+      "notes": "Pass 3: 1982 iSeeCars (39.0 in) and CarGurus 1982 sedan (39 in) agree = 990.6 mm; generic/1992 figure 40.1 in (1018.5 mm) kept as disagreeing source (27.9 mm higher, outside tolerance, so 1982 value chosen)."
     },
     {
       "id": "legroom_rear",
       "component": "Rear legroom",
-      "value_mm": 924.6,
+      "value_mm": 914.4,
       "tolerance_mm": 25,
       "sources": [
+        {
+          "url": "https://www.iseecars.com/car/1982-volvo-240-dimensions",
+          "quote": "1982 DL/GL 4dr Sedan: Leg Room Rear 36.0 in",
+          "figure": "36.0 in"
+        },
         {
           "url": "https://www.iseecars.com/car/volvo-240-dimensions",
           "quote": "rear leg room 36.4 in",
@@ -91,7 +111,7 @@
         }
       ],
       "confidence": "published",
-      "notes": "CarGurus 1982 gives 36 in (914.4 mm); within tolerance of chosen 924.6."
+      "notes": "Pass 3: 1982 iSeeCars and CarGurus 1982 agree 36 in = 914.4 mm; generic 36.4 in (924.6 mm) kept as source."
     },
     {
       "id": "steering_wheel_diameter",
@@ -199,16 +219,76 @@
       "confidence": "estimated",
       "derivation": "Notes-only; no numeric value; general knowledge not a cited source.",
       "notes": "Hard plastic/vinyl-wrapped rim, 4-spoke plastic spokes; brief: brown leather/wood. Unverified. Hex colors belong to research-color-material."
+    },
+    {
+      "id": "hip_room_front",
+      "component": "Front hip room (cabin envelope)",
+      "value_mm": 1422.4,
+      "tolerance_mm": 25,
+      "sources": [
+        {
+          "url": "https://www.iseecars.com/car/1982-volvo-240-dimensions",
+          "quote": "Hip Room Front 56.0 in",
+          "figure": "56.0 in"
+        }
+      ],
+      "confidence": "published",
+      "notes": "Info for seat_front_dims width bound. Single vendor (identical on iSeeCars 1981/1982/1983 sedan pages); not independently confirmed. Cabin-width envelope, not a seat dimension."
+    },
+    {
+      "id": "hip_room_rear",
+      "component": "Rear hip room (cabin envelope)",
+      "value_mm": 1422.4,
+      "tolerance_mm": 25,
+      "sources": [
+        {
+          "url": "https://www.iseecars.com/car/1982-volvo-240-dimensions",
+          "quote": "Hip Room Rear 56.0 in",
+          "figure": "56.0 in"
+        }
+      ],
+      "confidence": "published",
+      "notes": "Info for seat_rear_dims width bound. Single vendor (identical on iSeeCars 1981/1982/1983 sedan pages); not independently confirmed. Cabin-width envelope, not a seat dimension."
+    },
+    {
+      "id": "shoulder_room_front",
+      "component": "Front shoulder room (cabin envelope)",
+      "value_mm": 1371.6,
+      "tolerance_mm": 25,
+      "sources": [
+        {
+          "url": "https://www.iseecars.com/car/1982-volvo-240-dimensions",
+          "quote": "Shoulder Room Front 54.0 in",
+          "figure": "54.0 in"
+        }
+      ],
+      "confidence": "published",
+      "notes": "Interior width at shoulder. Single vendor (identical on iSeeCars 1981/1982/1983 sedan pages); not independently confirmed. Cabin-width envelope, not a seat dimension."
+    },
+    {
+      "id": "shoulder_room_rear",
+      "component": "Rear shoulder room (cabin envelope)",
+      "value_mm": 1346.2,
+      "tolerance_mm": 25,
+      "sources": [
+        {
+          "url": "https://www.iseecars.com/car/1982-volvo-240-dimensions",
+          "quote": "Shoulder Room Rear 53.0 in",
+          "figure": "53.0 in"
+        }
+      ],
+      "confidence": "published",
+      "notes": "Interior width at shoulder. Single vendor (identical on iSeeCars 1981/1982/1983 sedan pages); not independently confirmed. Cabin-width envelope, not a seat dimension."
     }
   ],
   "gaps": [
     {
       "component": "seat_front_dims",
-      "what_is_missing": "Front seat cushion width/depth/backrest height in mm; no published figure found (only cabin hip/shoulder room: 56/54 in front on 1984 trims).",
+      "what_is_missing": "Front seat cushion width/depth/backrest height in mm; no published figure found (only cabin hip/shoulder room 56/54 in front, now added as hip_room_front/shoulder_room_front).",
       "tried": [
         "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
-        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)",
-        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims"
+        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims",
+        "Pass 3 (WebSearch + tools/fetch.py): iseecars 1981/82/83 (only headroom/legroom/hip/shoulder), carsguide.com.au (no interior data), en.wikipedia Volvo_200_Series (text only, no dims), ultimatespecs 244 (trunk only), conceptcarz (nothing), commons Category:Volvo_245 (file list only; image binaries not retrievable via fetch.py, so no photo scale derivation possible); volvoforums.org.uk fetch failed (000); 240.se/usparts/edmunds blocked and not bypassed; archive.org manual PDFs unreachable; searched forums for pedal/seat/dash mm figures, none published"
       ]
     },
     {
@@ -216,8 +296,8 @@
       "what_is_missing": "Seat cushion (H-point) height above floor; not found.",
       "tried": [
         "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
-        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)",
-        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims"
+        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims",
+        "Pass 3 (WebSearch + tools/fetch.py): iseecars 1981/82/83 (only headroom/legroom/hip/shoulder), carsguide.com.au (no interior data), en.wikipedia Volvo_200_Series (text only, no dims), ultimatespecs 244 (trunk only), conceptcarz (nothing), commons Category:Volvo_245 (file list only; image binaries not retrievable via fetch.py, so no photo scale derivation possible); volvoforums.org.uk fetch failed (000); 240.se/usparts/edmunds blocked and not bypassed; archive.org manual PDFs unreachable; searched forums for pedal/seat/dash mm figures, none published"
       ]
     },
     {
@@ -225,8 +305,8 @@
       "what_is_missing": "Rear bench dims; not found. Hip/shoulder rear 53 in shoulder room (1984 page) only.",
       "tried": [
         "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
-        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)",
-        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims"
+        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims",
+        "Pass 3 (WebSearch + tools/fetch.py): iseecars 1981/82/83 (only headroom/legroom/hip/shoulder), carsguide.com.au (no interior data), en.wikipedia Volvo_200_Series (text only, no dims), ultimatespecs 244 (trunk only), conceptcarz (nothing), commons Category:Volvo_245 (file list only; image binaries not retrievable via fetch.py, so no photo scale derivation possible); volvoforums.org.uk fetch failed (000); 240.se/usparts/edmunds blocked and not bypassed; archive.org manual PDFs unreachable; searched forums for pedal/seat/dash mm figures, none published"
       ]
     },
     {
@@ -234,8 +314,8 @@
       "what_is_missing": "xyz of wheel centre from origin; needs column rake and hip-point data; not found.",
       "tried": [
         "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
-        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)",
-        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims"
+        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims",
+        "Pass 3 (WebSearch + tools/fetch.py): iseecars 1981/82/83 (only headroom/legroom/hip/shoulder), carsguide.com.au (no interior data), en.wikipedia Volvo_200_Series (text only, no dims), ultimatespecs 244 (trunk only), conceptcarz (nothing), commons Category:Volvo_245 (file list only; image binaries not retrievable via fetch.py, so no photo scale derivation possible); volvoforums.org.uk fetch failed (000); 240.se/usparts/edmunds blocked and not bypassed; archive.org manual PDFs unreachable; searched forums for pedal/seat/dash mm figures, none published"
       ]
     },
     {
@@ -243,8 +323,8 @@
       "what_is_missing": "Dash depth from windshield base/firewall to occupant; not found.",
       "tried": [
         "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
-        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)",
-        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims"
+        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims",
+        "Pass 3 (WebSearch + tools/fetch.py): iseecars 1981/82/83 (only headroom/legroom/hip/shoulder), carsguide.com.au (no interior data), en.wikipedia Volvo_200_Series (text only, no dims), ultimatespecs 244 (trunk only), conceptcarz (nothing), commons Category:Volvo_245 (file list only; image binaries not retrievable via fetch.py, so no photo scale derivation possible); volvoforums.org.uk fetch failed (000); 240.se/usparts/edmunds blocked and not bypassed; archive.org manual PDFs unreachable; searched forums for pedal/seat/dash mm figures, none published"
       ]
     },
     {
@@ -252,8 +332,8 @@
       "what_is_missing": "Height of dash top above ground; not found.",
       "tried": [
         "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
-        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)",
-        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims"
+        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims",
+        "Pass 3 (WebSearch + tools/fetch.py): iseecars 1981/82/83 (only headroom/legroom/hip/shoulder), carsguide.com.au (no interior data), en.wikipedia Volvo_200_Series (text only, no dims), ultimatespecs 244 (trunk only), conceptcarz (nothing), commons Category:Volvo_245 (file list only; image binaries not retrievable via fetch.py, so no photo scale derivation possible); volvoforums.org.uk fetch failed (000); 240.se/usparts/edmunds blocked and not bypassed; archive.org manual PDFs unreachable; searched forums for pedal/seat/dash mm figures, none published"
       ]
     },
     {
@@ -261,8 +341,8 @@
       "what_is_missing": "Cluster bezel w/h/d; only a 52 mm aux gauge bezel snippet found.",
       "tried": [
         "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
-        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)",
-        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims"
+        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims",
+        "Pass 3 (WebSearch + tools/fetch.py): iseecars 1981/82/83 (only headroom/legroom/hip/shoulder), carsguide.com.au (no interior data), en.wikipedia Volvo_200_Series (text only, no dims), ultimatespecs 244 (trunk only), conceptcarz (nothing), commons Category:Volvo_245 (file list only; image binaries not retrievable via fetch.py, so no photo scale derivation possible); volvoforums.org.uk fetch failed (000); 240.se/usparts/edmunds blocked and not bypassed; archive.org manual PDFs unreachable; searched forums for pedal/seat/dash mm figures, none published"
       ]
     },
     {
@@ -270,8 +350,8 @@
       "what_is_missing": "Centre console w/l/h; not found.",
       "tried": [
         "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
-        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)",
-        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims"
+        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims",
+        "Pass 3 (WebSearch + tools/fetch.py): iseecars 1981/82/83 (only headroom/legroom/hip/shoulder), carsguide.com.au (no interior data), en.wikipedia Volvo_200_Series (text only, no dims), ultimatespecs 244 (trunk only), conceptcarz (nothing), commons Category:Volvo_245 (file list only; image binaries not retrievable via fetch.py, so no photo scale derivation possible); volvoforums.org.uk fetch failed (000); 240.se/usparts/edmunds blocked and not bypassed; archive.org manual PDFs unreachable; searched forums for pedal/seat/dash mm figures, none published"
       ]
     },
     {
@@ -279,8 +359,8 @@
       "what_is_missing": "Pedal spacing/box dims; not found.",
       "tried": [
         "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
-        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)",
-        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims"
+        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims",
+        "Pass 3 (WebSearch + tools/fetch.py): iseecars 1981/82/83 (only headroom/legroom/hip/shoulder), carsguide.com.au (no interior data), en.wikipedia Volvo_200_Series (text only, no dims), ultimatespecs 244 (trunk only), conceptcarz (nothing), commons Category:Volvo_245 (file list only; image binaries not retrievable via fetch.py, so no photo scale derivation possible); volvoforums.org.uk fetch failed (000); 240.se/usparts/edmunds blocked and not bypassed; archive.org manual PDFs unreachable; searched forums for pedal/seat/dash mm figures, none published"
       ]
     },
     {
@@ -288,8 +368,8 @@
       "what_is_missing": "Headliner height above ground / above seat; derivable only with roof height and seat data not yet in specs.",
       "tried": [
         "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
-        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)",
-        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims"
+        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims",
+        "Pass 3 (WebSearch + tools/fetch.py): iseecars 1981/82/83 (only headroom/legroom/hip/shoulder), carsguide.com.au (no interior data), en.wikipedia Volvo_200_Series (text only, no dims), ultimatespecs 244 (trunk only), conceptcarz (nothing), commons Category:Volvo_245 (file list only; image binaries not retrievable via fetch.py, so no photo scale derivation possible); volvoforums.org.uk fetch failed (000); 240.se/usparts/edmunds blocked and not bypassed; archive.org manual PDFs unreachable; searched forums for pedal/seat/dash mm figures, none published"
       ]
     },
     {
@@ -297,8 +377,8 @@
       "what_is_missing": "Front door card w/h; not found.",
       "tried": [
         "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
-        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)",
-        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims"
+        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims",
+        "Pass 3 (WebSearch + tools/fetch.py): iseecars 1981/82/83 (only headroom/legroom/hip/shoulder), carsguide.com.au (no interior data), en.wikipedia Volvo_200_Series (text only, no dims), ultimatespecs 244 (trunk only), conceptcarz (nothing), commons Category:Volvo_245 (file list only; image binaries not retrievable via fetch.py, so no photo scale derivation possible); volvoforums.org.uk fetch failed (000); 240.se/usparts/edmunds blocked and not bypassed; archive.org manual PDFs unreachable; searched forums for pedal/seat/dash mm figures, none published"
       ]
     },
     {
@@ -306,8 +386,8 @@
       "what_is_missing": "Rear door card w/h; not found.",
       "tried": [
         "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
-        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)",
-        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims"
+        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims",
+        "Pass 3 (WebSearch + tools/fetch.py): iseecars 1981/82/83 (only headroom/legroom/hip/shoulder), carsguide.com.au (no interior data), en.wikipedia Volvo_200_Series (text only, no dims), ultimatespecs 244 (trunk only), conceptcarz (nothing), commons Category:Volvo_245 (file list only; image binaries not retrievable via fetch.py, so no photo scale derivation possible); volvoforums.org.uk fetch failed (000); 240.se/usparts/edmunds blocked and not bypassed; archive.org manual PDFs unreachable; searched forums for pedal/seat/dash mm figures, none published"
       ]
     },
     {
@@ -315,8 +395,8 @@
       "what_is_missing": "Shifter xyz; not found.",
       "tried": [
         "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
-        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)",
-        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims"
+        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims",
+        "Pass 3 (WebSearch + tools/fetch.py): iseecars 1981/82/83 (only headroom/legroom/hip/shoulder), carsguide.com.au (no interior data), en.wikipedia Volvo_200_Series (text only, no dims), ultimatespecs 244 (trunk only), conceptcarz (nothing), commons Category:Volvo_245 (file list only; image binaries not retrievable via fetch.py, so no photo scale derivation possible); volvoforums.org.uk fetch failed (000); 240.se/usparts/edmunds blocked and not bypassed; archive.org manual PDFs unreachable; searched forums for pedal/seat/dash mm figures, none published"
       ]
     },
     {
@@ -324,8 +404,8 @@
       "what_is_missing": "Floor height above ground; not found.",
       "tried": [
         "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
-        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)",
-        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims"
+        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims",
+        "Pass 3 (WebSearch + tools/fetch.py): iseecars 1981/82/83 (only headroom/legroom/hip/shoulder), carsguide.com.au (no interior data), en.wikipedia Volvo_200_Series (text only, no dims), ultimatespecs 244 (trunk only), conceptcarz (nothing), commons Category:Volvo_245 (file list only; image binaries not retrievable via fetch.py, so no photo scale derivation possible); volvoforums.org.uk fetch failed (000); 240.se/usparts/edmunds blocked and not bypassed; archive.org manual PDFs unreachable; searched forums for pedal/seat/dash mm figures, none published"
       ]
     },
     {
@@ -333,8 +413,8 @@
       "what_is_missing": "Dash vent sizes/locations; not found.",
       "tried": [
         "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
-        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)",
-        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims"
+        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims",
+        "Pass 3 (WebSearch + tools/fetch.py): iseecars 1981/82/83 (only headroom/legroom/hip/shoulder), carsguide.com.au (no interior data), en.wikipedia Volvo_200_Series (text only, no dims), ultimatespecs 244 (trunk only), conceptcarz (nothing), commons Category:Volvo_245 (file list only; image binaries not retrievable via fetch.py, so no photo scale derivation possible); volvoforums.org.uk fetch failed (000); 240.se/usparts/edmunds blocked and not bypassed; archive.org manual PDFs unreachable; searched forums for pedal/seat/dash mm figures, none published"
       ]
     }
   ]
