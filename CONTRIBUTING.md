@@ -11,3 +11,7 @@ Blender 4.2.0 is installed as the `bpy` module in `/root/venv-bpy42` (container-
 Run any script and save the result:
 `/root/venv-bpy42/bin/python tools/bpy_run.py build/car.blend scripts/<name>.py [args] [--nosave]`
 No Metal here: setup_render falls back to CPU. Keep real renders for the Mac.
+
+## Silhouette check against the photo (repeat after every modeling stage)
+`/root/venv-bpy42/bin/python tools/bpy_run.py build/car.blend scripts/render_side_mask.py --nosave -- --out build/side_mask.png`
+`python3 tools/overlay_photo.py <side photo.jpg> build/side_mask.png build/overlay_side.png` (yellow outline = model).
