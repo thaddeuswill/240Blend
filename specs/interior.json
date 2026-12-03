@@ -1,0 +1,326 @@
+{
+  "assembly": "interior",
+  "vehicle": "1982 Volvo 244 (US spec)",
+  "status": "draft",
+  "entries": [
+    {
+      "id": "headroom_front",
+      "component": "Front headroom (sedan)",
+      "value_mm": 962.7,
+      "tolerance_mm": 25,
+      "sources": [
+        {
+          "url": "https://www.iseecars.com/car/volvo-240-dimensions",
+          "quote": "front headroom 37.9 in (generic 240 page)",
+          "figure": "37.9 in"
+        },
+        {
+          "url": "https://www.edmunds.com/volvo/240/1992/st-6280/features-specs",
+          "quote": "same 37.9 in on 1992 GL listing",
+          "figure": "37.9 in"
+        }
+      ],
+      "confidence": "published",
+      "notes": "Sources are generic 240 / 1992 GL figures (EPA-style, likely same lineage, not independent); 1982-specific iSeeCars page had blank interior fields. Verify vs 1982 brochure. Some trim pages give 37.0 in (940 mm) for 1981/1984 wagons; sedan figure used."
+    },
+    {
+      "id": "headroom_rear",
+      "component": "Rear headroom (sedan)",
+      "value_mm": 916.9,
+      "tolerance_mm": 25,
+      "sources": [
+        {
+          "url": "https://www.iseecars.com/car/volvo-240-dimensions",
+          "quote": "rear headroom 36.1 in",
+          "figure": "36.1 in"
+        },
+        {
+          "url": "https://www.edmunds.com/volvo/240/1992/st-6280/features-specs",
+          "quote": "same on 1992 GL listing",
+          "figure": "36.1 in"
+        }
+      ],
+      "confidence": "published",
+      "notes": "Sources are generic 240 / 1992 GL figures (EPA-style, likely same lineage, not independent); 1982-specific iSeeCars page had blank interior fields. Verify vs 1982 brochure. Wagon pages give 36.0 in."
+    },
+    {
+      "id": "legroom_front",
+      "component": "Front legroom",
+      "value_mm": 1018.5,
+      "tolerance_mm": 25,
+      "sources": [
+        {
+          "url": "https://www.iseecars.com/car/volvo-240-dimensions",
+          "quote": "front leg room 40.1 in",
+          "figure": "40.1 in"
+        },
+        {
+          "url": "https://www.edmunds.com/volvo/240/1992/st-6280/features-specs",
+          "quote": "same 1992 GL",
+          "figure": "40.1 in"
+        },
+        {
+          "url": "https://www.cargurus.com/Cars/1982-Volvo-240-Trims-c7447",
+          "quote": "1982 sedan front legroom 39 in",
+          "figure": "39 in"
+        }
+      ],
+      "confidence": "published",
+      "notes": "DISAGREEMENT: iSeeCars/Edmunds 40.1 in (1018.5 mm) vs CarGurus 1982 sedan 39 in (990.6 mm); 1984 iSeeCars page 40.0 in. Chose 40.1 (2 sources, mid of range with tolerance 25)."
+    },
+    {
+      "id": "legroom_rear",
+      "component": "Rear legroom",
+      "value_mm": 924.6,
+      "tolerance_mm": 25,
+      "sources": [
+        {
+          "url": "https://www.iseecars.com/car/volvo-240-dimensions",
+          "quote": "rear leg room 36.4 in",
+          "figure": "36.4 in"
+        },
+        {
+          "url": "https://www.edmunds.com/volvo/240/1992/st-6280/features-specs",
+          "quote": "same 1992 GL",
+          "figure": "36.4 in"
+        },
+        {
+          "url": "https://www.cargurus.com/Cars/1982-Volvo-240-Trims-c7447",
+          "quote": "1982 sedan back legroom 36 in",
+          "figure": "36 in"
+        }
+      ],
+      "confidence": "published",
+      "notes": "CarGurus 1982 gives 36 in (914.4 mm); within tolerance of chosen 924.6."
+    },
+    {
+      "id": "steering_wheel_diameter",
+      "component": "Stock steering wheel rim diameter",
+      "value_mm": 381,
+      "tolerance_mm": 10,
+      "sources": [
+        {
+          "url": "https://cararac.com/steering-wheel-size/volvo/200-series.html",
+          "quote": "200 Series steering wheel size 15 in",
+          "figure": "15 in (381 mm)"
+        },
+        {
+          "url": "https://vparts.se/dk/volvo-c30/styling/sportratt-omp-traratt-350mm-22110305.html",
+          "quote": "original wheels on these models approx 380 mm",
+          "figure": "~380 mm"
+        }
+      ],
+      "confidence": "published",
+      "notes": "Search-snippet level only (WebFetch hosts blocked). An eBay listing mentions a 16 in 'early style' 240 wheel (~406 mm) - disagreement unresolved; 1982 US wheel presumed the later 4-spoke ~380 mm. Rim OD, not hub."
+    },
+    {
+      "id": "trunk_volume_info",
+      "component": "Trunk capacity (info only)",
+      "value_mm": null,
+      "tolerance_mm": null,
+      "sources": [
+        {
+          "url": "https://www.ultimatespecs.com/car-specs/Volvo/4487/Volvo-240-Sedan-(244)-23.html",
+          "quote": "1982 sedan trunk 395 L",
+          "figure": "395 L / 13.9 cu ft"
+        }
+      ],
+      "confidence": "published",
+      "notes": "Info only, litres not mm; single source seen in snippet."
+    },
+    {
+      "id": "cluster_aux_gauge_bezel",
+      "component": "Instrument cluster small gauge bezel (aux)",
+      "value_mm": 52,
+      "tolerance_mm": 3,
+      "sources": [
+        {
+          "url": "https://pa.ebay.com/b/Instrument-Clusters-for-Volvo-240/33675/bn_7110862269",
+          "quote": "240 cluster small gauge bezel surround 52 mm",
+          "figure": "52 mm"
+        }
+      ],
+      "confidence": "estimated",
+      "derivation": "Single marketplace listing; aftermarket 52 mm standard gauge size, not verified as OEM cluster geometry.",
+      "notes": "Do not use as instrument_cluster_dims; reference only."
+    },
+    {
+      "id": "material_seats",
+      "component": "Seat upholstery material type",
+      "sources": [],
+      "confidence": "estimated",
+      "derivation": "Notes-only; no numeric value; general knowledge not a cited source.",
+      "notes": "Base 244 DL: vinyl (leatherette) or cloth/velour optional; GL/GLE leather option. Brief: cream canvas/wool plaid + brown leather edging. Type not verified from a published source in this pass. Hex colors belong to research-color-material."
+    },
+    {
+      "id": "material_door_cards",
+      "component": "Door card material type",
+      "sources": [],
+      "confidence": "estimated",
+      "derivation": "Notes-only; no numeric value; general knowledge not a cited source.",
+      "notes": "Molded/vinyl-covered hardboard panel with armrest/pull; brief wants green+cream band inserts. Unverified. Hex colors belong to research-color-material."
+    },
+    {
+      "id": "material_dash_pad",
+      "component": "Dash pad material type",
+      "sources": [],
+      "confidence": "estimated",
+      "derivation": "Notes-only; no numeric value; general knowledge not a cited source.",
+      "notes": "Soft-touch molded vinyl/foam padded dash top, matte, textured grain. Unverified. Hex colors belong to research-color-material."
+    },
+    {
+      "id": "material_headliner",
+      "component": "Headliner material type",
+      "sources": [],
+      "confidence": "estimated",
+      "derivation": "Notes-only; no numeric value; general knowledge not a cited source.",
+      "notes": "Perforated/textile-covered molded headliner board, cloth. Unverified. Hex colors belong to research-color-material."
+    },
+    {
+      "id": "material_carpet",
+      "component": "Carpet material type",
+      "sources": [],
+      "confidence": "estimated",
+      "derivation": "Notes-only; no numeric value; general knowledge not a cited source.",
+      "notes": "Molded cut-pile/loop nylon floor carpet. Unverified. Hex colors belong to research-color-material."
+    },
+    {
+      "id": "material_console",
+      "component": "Console material type",
+      "sources": [],
+      "confidence": "estimated",
+      "derivation": "Notes-only; no numeric value; general knowledge not a cited source.",
+      "notes": "Molded plastic/vinyl console; brief wants wood-faced box. Unverified. Hex colors belong to research-color-material."
+    },
+    {
+      "id": "material_steering_wheel",
+      "component": "Steering wheel material type",
+      "sources": [],
+      "confidence": "estimated",
+      "derivation": "Notes-only; no numeric value; general knowledge not a cited source.",
+      "notes": "Hard plastic/vinyl-wrapped rim, 4-spoke plastic spokes; brief: brown leather/wood. Unverified. Hex colors belong to research-color-material."
+    }
+  ],
+  "gaps": [
+    {
+      "component": "seat_front_dims",
+      "what_is_missing": "Front seat cushion width/depth/backrest height in mm; no published figure found (only cabin hip/shoulder room: 56/54 in front on 1984 trims).",
+      "tried": [
+        "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
+        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)"
+      ]
+    },
+    {
+      "component": "seat_front_cushion_height",
+      "what_is_missing": "Seat cushion (H-point) height above floor; not found.",
+      "tried": [
+        "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
+        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)"
+      ]
+    },
+    {
+      "component": "seat_rear_dims",
+      "what_is_missing": "Rear bench dims; not found. Hip/shoulder rear 53 in shoulder room (1984 page) only.",
+      "tried": [
+        "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
+        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)"
+      ]
+    },
+    {
+      "component": "steering_wheel_position",
+      "what_is_missing": "xyz of wheel centre from origin; needs column rake and hip-point data; not found.",
+      "tried": [
+        "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
+        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)"
+      ]
+    },
+    {
+      "component": "dash_depth",
+      "what_is_missing": "Dash depth from windshield base/firewall to occupant; not found.",
+      "tried": [
+        "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
+        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)"
+      ]
+    },
+    {
+      "component": "dash_top_height",
+      "what_is_missing": "Height of dash top above ground; not found.",
+      "tried": [
+        "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
+        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)"
+      ]
+    },
+    {
+      "component": "instrument_cluster_dims",
+      "what_is_missing": "Cluster bezel w/h/d; only a 52 mm aux gauge bezel snippet found.",
+      "tried": [
+        "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
+        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)"
+      ]
+    },
+    {
+      "component": "console_dims",
+      "what_is_missing": "Centre console w/l/h; not found.",
+      "tried": [
+        "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
+        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)"
+      ]
+    },
+    {
+      "component": "pedal_box_dims",
+      "what_is_missing": "Pedal spacing/box dims; not found.",
+      "tried": [
+        "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
+        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)"
+      ]
+    },
+    {
+      "component": "headliner_height",
+      "what_is_missing": "Headliner height above ground / above seat; derivable only with roof height and seat data not yet in specs.",
+      "tried": [
+        "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
+        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)"
+      ]
+    },
+    {
+      "component": "door_card_dims_front",
+      "what_is_missing": "Front door card w/h; not found.",
+      "tried": [
+        "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
+        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)"
+      ]
+    },
+    {
+      "component": "door_card_dims_rear",
+      "what_is_missing": "Rear door card w/h; not found.",
+      "tried": [
+        "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
+        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)"
+      ]
+    },
+    {
+      "component": "shifter_position",
+      "what_is_missing": "Shifter xyz; not found.",
+      "tried": [
+        "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
+        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)"
+      ]
+    },
+    {
+      "component": "floor_height",
+      "what_is_missing": "Floor height above ground; not found.",
+      "tried": [
+        "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
+        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)"
+      ]
+    },
+    {
+      "component": "vent_dims",
+      "what_is_missing": "Dash vent sizes/locations; not found.",
+      "tried": [
+        "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
+        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)"
+      ]
+    }
+  ]
+}

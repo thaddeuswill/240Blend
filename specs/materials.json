@@ -1,0 +1,466 @@
+{
+  "assembly": "materials",
+  "vehicle": "1982 Volvo 244 (US spec)",
+  "status": "draft",
+  "entries": [
+    {
+      "id": "paint_code_142_identity",
+      "component": "Factory paint code 142 name/identity (1982 Volvo 240)",
+      "sources": [
+        {
+          "url": "https://www.paintscratch.com/touch_up_paint/Volvo/1982-Volvo-240-Vernon-Dark-Green-142.html",
+          "quote": "Vernon (Dark) Green touch up paint ... Color Code: 142",
+          "figure": "1982 Volvo 240, code 142"
+        },
+        {
+          "url": "https://volvoclub.org.uk/paint_colour_codes.shtml",
+          "quote": "Volvo Paint Code 142 | Vernon green/Deep green | 240",
+          "figure": "code 142"
+        },
+        {
+          "url": "https://uniquecarsandparts.com.au/colour_swatch_volvo_1982",
+          "quote": "Dark Green | 142 | H7984 | 1982 | DL",
+          "figure": "DuPont H7984"
+        }
+      ],
+      "confidence": "published",
+      "notes": "Code 142 is a dark green on 240s. Names differ by source: 'Vernon (Dark) Green' (PaintScratch), 'Vernon green/Deep green' (Volvo Club UK), 'Dark Green' DuPont H7984 listed for DL (uniquecarsandparts). Three sources agree on the code and a dark-green hue (name varies); sources are touch-up/club lists, not a Volvo factory document. Identity only; NOT a color value. Quotes are from search-engine snippets because direct page fetch was blocked in this session."
+    },
+    {
+      "id": "paint_vernon_dark_green_142_user",
+      "component": "Exterior paint Option A: Vernon Dark Green (code 142), user approximation",
+      "hex": "#2C4636",
+      "sources": [
+        {
+          "url": "specs/USER_BRIEF.md",
+          "quote": "approx: user brief - Option A Vernon Dark Green #2C4636 (Volvo 1982 code 142, swatch approximate)",
+          "figure": "approx: user brief - Option A Vernon Dark Green #2C4636 (Volvo 1982 code 142, swatch approximate)"
+        }
+      ],
+      "confidence": "estimated",
+      "derivation": "No derivation from a measured source; value taken from user brief as approximation.",
+      "notes": "#2C4636 is the user's approximation. No numeric hex/RGB/Lab/chip scan for code 142 was found in any source (PaintScratch and AutomotiveTouchup show swatch images only, explicitly 'approximate'). LOW confidence: fine as a render starting point; a real chip or DuPont H7984 / paint-supplier formula would be needed to verify. Aged 1982 paint also fades vs. original chip. Suggested PBR: base color this hex, metallic 0, roughness ~0.35 under coat, coat weight 1, coat roughness 0.03-0.08, coat IOR 1.5. Code 142 is solid (non-metallic) per absence of 'Metallic' in its name (contrast 178 Dusty Green Metallic); not explicitly confirmed."
+    },
+    {
+      "id": "paint_british_racing_green",
+      "component": "Exterior paint Option B: British Racing Green (custom respray, not factory)",
+      "hex": "#004225",
+      "sources": [
+        {
+          "url": "specs/USER_BRIEF.md",
+          "quote": "Option B British Racing Green #004225 (custom respray)",
+          "figure": "Option B British Racing Green #004225 (custom respray)"
+        }
+      ],
+      "confidence": "estimated",
+      "derivation": "User-specified value; no independent source checked.",
+      "notes": "Custom, not a Volvo factory color. #004225 is the commonly used web value for British Racing Green per user brief; real BRG varies widely by era/maker. Same PBR guidance as option A."
+    },
+    {
+      "id": "paint_white_stripe",
+      "component": "Optional crisp white stripe",
+      "hex": "#F4F1EA",
+      "sources": [
+        {
+          "url": "specs/USER_BRIEF.md",
+          "quote": "Optional crisp white stripe #F4F1EA",
+          "figure": "Optional crisp white stripe #F4F1EA"
+        }
+      ],
+      "confidence": "estimated",
+      "derivation": "User-specified.",
+      "notes": "User-specified; treat as off-white (not pure #FFF). Roughness under coat ~0.3."
+    },
+    {
+      "id": "canvas_seat_cream",
+      "component": "Seat / canvas / piping cream",
+      "hex": "#EAE0CC",
+      "sources": [
+        {
+          "url": "specs/USER_BRIEF.md",
+          "quote": "Seats/canvas: cream #EAE0CC",
+          "figure": "Seats/canvas: cream #EAE0CC"
+        }
+      ],
+      "confidence": "estimated",
+      "derivation": "User-specified.",
+      "notes": "User-specified design color (custom interior, not stock)."
+    },
+    {
+      "id": "interior_trim_brown",
+      "component": "Interior trim + steering wheel brown",
+      "hex": "#55251D",
+      "sources": [
+        {
+          "url": "specs/USER_BRIEF.md",
+          "quote": "Interior trim + steering wheel: brown #55251D",
+          "figure": "Interior trim + steering wheel: brown #55251D"
+        }
+      ],
+      "confidence": "estimated",
+      "derivation": "User-specified.",
+      "notes": "User-specified design color (custom, not stock)."
+    },
+    {
+      "id": "paint_other_1982_codes_reference",
+      "component": "Other 1982 US code reference (not used in build)",
+      "sources": [
+        {
+          "url": "https://uniquecarsandparts.com.au/colour_swatch_volvo_1982",
+          "quote": "141 Wine Red, 146 Mist Brown, 152 Yellow, 173 Tomato Red, 175 Redwood Metallic, 178 Dusty Green Metallic",
+          "figure": "1982 chart"
+        },
+        {
+          "url": "https://volvoclub.org.uk/paint_colour_codes.shtml",
+          "quote": "139 Mist blue, 141 Richelieu red/Wine red, 152 Light yellow, 178 Green metallic",
+          "figure": "club list"
+        }
+      ],
+      "confidence": "published",
+      "notes": "Reference only: 139 Mist Blue, 141 Richelieu/Wine Red, 146 Mist Brown, 152 Light Yellow, 173 Tomato Red, 175 Redwood Metallic, 178 Dusty/Silver Green Metallic. Hex values not found. Names from snippets of two lists (uniquecarsandparts, Volvo Club UK)."
+    },
+    {
+      "id": "trim_level_assumption",
+      "component": "Trim assumption: 244 DL",
+      "sources": [
+        {
+          "url": "https://www.autoblog.com/features/junkyard-gem-1982-volvo-244/",
+          "quote": "1982 DL cheapest trim",
+          "figure": "DL"
+        },
+        {
+          "url": "https://www.hagerty.com/media/?p=149894",
+          "quote": "DL cloth in 242/244, vinyl in wagon",
+          "figure": "cloth"
+        }
+      ],
+      "confidence": "published",
+      "notes": "Autoblog calls 1982 244 DL the cheapest trim; Hagerty says 242/244 got cloth (wagon vinyl). Brief asks to assume base DL; flagged. Code 142 is listed for DL in DuPont chart."
+    },
+    {
+      "id": "chrome_trim",
+      "component": "Chrome / bright trim finish (bumper-adjacent trim, wire wheel chrome option)",
+      "hex": "#C9CCCE",
+      "params": {
+        "metallic": 1.0,
+        "roughness_range": [
+          0.02,
+          0.12
+        ],
+        "roughness_aged": 0.25
+      },
+      "sources": [
+        {
+          "url": "https://docs.blender.org/manual/en/4.2/render/shader_nodes/shader/principled.html",
+          "quote": "Metallic 1.0 gives a fully specular reflection tinted with the base color",
+          "figure": "Principled BSDF"
+        }
+      ],
+      "confidence": "estimated",
+      "derivation": "Hex and roughness ranges are modeller's estimates for polished chrome.",
+      "notes": "Metallic 1.0, base color approx #C9CCCE (typical polished chrome, estimated, not measured from the car), roughness 0.02-0.12 (new) up to ~0.25 (aged/pitted). Blender doc confirms metallic 1.0 gives fully specular reflection tinted by base color and roughness 0 is sharp. Numeric chrome ranges are estimates; no automotive source found. 1982 240 DL trim is largely matte-black plastic/anodized; real chrome mainly on bumper strips/wheel option."
+    },
+    {
+      "id": "stainless_trim",
+      "component": "Stainless/brushed window and body trim",
+      "hex": "#B4B7B9",
+      "params": {
+        "metallic": 1.0,
+        "roughness_range": [
+          0.25,
+          0.4
+        ]
+      },
+      "sources": [],
+      "confidence": "estimated",
+      "derivation": "Modeller estimate.",
+      "notes": "Satin stainless: metallic 1.0, roughness 0.25-0.4, anisotropy small along trim length. Estimated, no source for 1982 trim specifically."
+    },
+    {
+      "id": "black_rubber_trim",
+      "component": "Black bumper trim / rubber seals / plastic trim",
+      "hex": "#1A1A1A",
+      "params": {
+        "roughness_range": [
+          0.35,
+          0.75
+        ],
+        "ior": 1.46
+      },
+      "sources": [],
+      "confidence": "estimated",
+      "derivation": "Modeller estimate.",
+      "notes": "Dielectric, non-metal: base color near-black (not pure 0, ~#1A1A1A new, fading to #2A2A28 UV-aged), roughness 0.55-0.75 rubber, 0.35-0.5 bumper plastic, specular 0.5, IOR 1.45-1.5. Estimated."
+    },
+    {
+      "id": "glass_ior",
+      "component": "Glass IOR",
+      "params": {
+        "ior": 1.52,
+        "ior_source_confirmed": 1.5
+      },
+      "sources": [
+        {
+          "url": "https://docs.blender.org/manual/en/4.2/render/shader_nodes/shader/principled.html",
+          "quote": "default IOR of 1.5 is a good approximation for glass",
+          "figure": "1.5"
+        }
+      ],
+      "confidence": "published",
+      "notes": "Blender 4.2 Principled BSDF docs: default IOR 1.5 is a good approximation for glass. 1.52 is requested by task; only the 1.5 default is source-confirmed here, one source only (so 'published' with a single-source caveat; use 1.5-1.52)."
+    },
+    {
+      "id": "glass_tint",
+      "component": "Window glass tint (stock green/clear)",
+      "hex": "#DCE8E0",
+      "sources": [],
+      "confidence": "estimated",
+      "derivation": "Placeholder estimate; typical automotive tinted glass is green-ish by iron content, not sourced for this car.",
+      "notes": "Stock tint and light transmission % for 1982 240 glass NOT found (see gaps). Placeholder only: slight green absorption, ~#DCE8E0 volume tint, windshield with shaded band unknown. Do not treat as sourced."
+    },
+    {
+      "id": "clearcoat_ior",
+      "component": "Clearcoat IOR",
+      "params": {
+        "coat_ior": 1.5,
+        "coat_weight": 1.0,
+        "coat_roughness_range": [
+          0.02,
+          0.08
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://docs.blender.org/manual/en/4.2/render/shader_nodes/shader/principled.html",
+          "quote": "Coat IOR ... reflectivity of the coat layer",
+          "figure": "default 1.5"
+        }
+      ],
+      "confidence": "published",
+      "notes": "Blender doc: coat IOR sets coat reflectivity; default 1.5 (coat weight 0 or 1 for physical). Task value 1.5. Single source."
+    },
+    {
+      "id": "lens_headlight",
+      "component": "Headlight lens (US sealed beam, clear glass)",
+      "hex": "#F2F5F2",
+      "params": {
+        "ior": 1.5
+      },
+      "sources": [],
+      "confidence": "estimated",
+      "derivation": "Generic US-spec lamp colors assumed per task description; hex is modeller estimate.",
+      "notes": "US-spec 1982 240 used sealed-beam units behind clear lens (rectangular; verify). Clear: transmission ~1.0, IOR 1.5, thin. No source found for exact colors (see gaps)."
+    },
+    {
+      "id": "lens_turn_signal_front",
+      "component": "Front turn signal/parking lens (US amber)",
+      "hex": "#D98A1E",
+      "params": {
+        "ior": 1.5
+      },
+      "sources": [],
+      "confidence": "estimated",
+      "derivation": "Generic US-spec lamp colors assumed per task description; hex is modeller estimate.",
+      "notes": "US-spec amber per task. Hex estimated. Transmission tint amber. No source found for exact colors (see gaps)."
+    },
+    {
+      "id": "lens_taillight",
+      "component": "Taillight lens (red)",
+      "hex": "#A3141B",
+      "params": {
+        "ior": 1.5
+      },
+      "sources": [],
+      "confidence": "estimated",
+      "derivation": "Generic US-spec lamp colors assumed per task description; hex is modeller estimate.",
+      "notes": "Red per task; hex estimated. Reverse section clear, turn section amber in 1982 US sedan is recalled but unverified. No source found for exact colors (see gaps)."
+    },
+    {
+      "id": "lens_reverse",
+      "component": "Reverse lamp lens (clear/white)",
+      "hex": "#F2F5F2",
+      "params": {
+        "ior": 1.5
+      },
+      "sources": [],
+      "confidence": "estimated",
+      "derivation": "Generic US-spec lamp colors assumed per task description; hex is modeller estimate.",
+      "notes": "Clear; unverified placement; estimated. No source found for exact colors (see gaps)."
+    },
+    {
+      "id": "wire_wheel_finish",
+      "component": "Wire wheel chrome/silver finish",
+      "hex": "#C9CCCE",
+      "params": {
+        "metallic": 1.0,
+        "roughness_range": [
+          0.05,
+          0.3
+        ]
+      },
+      "sources": [
+        {
+          "url": "specs/USER_BRIEF.md",
+          "quote": "Wheels: chrome or silver wire wheels, 5x108 bolt pattern",
+          "figure": "Wheels: chrome or silver wire wheels, 5x108 bolt pattern"
+        }
+      ],
+      "confidence": "estimated",
+      "derivation": "Reuses chrome_trim estimate.",
+      "notes": "Aftermarket/user choice. Chrome: use chrome_trim params; silver/zinc variant #A9ABAD roughness 0.15-0.3. Stock wheels were steel/alloy not wire; confirm bolt pattern 5x108 elsewhere (wheels spec)."
+    },
+    {
+      "id": "wood_console",
+      "component": "Wood (console box face)",
+      "hex": "#5B3A24",
+      "params": {
+        "roughness_range": [
+          0.3,
+          0.45
+        ]
+      },
+      "sources": [],
+      "confidence": "estimated",
+      "derivation": "Modeller estimate.",
+      "notes": "Walnut-ish satin lacquer: base ~#5B3A24, roughness 0.3-0.45 (satin) with coat 0.5-1.0, grain texture needed (anisotropic streak). Estimated; user did not specify wood species."
+    },
+    {
+      "id": "brass_data_plate",
+      "component": "Brass (data plate, clock bezel)",
+      "hex": "#C9A24D",
+      "params": {
+        "metallic": 1.0,
+        "roughness_range": [
+          0.1,
+          0.25
+        ]
+      },
+      "sources": [],
+      "confidence": "estimated",
+      "derivation": "Modeller estimate.",
+      "notes": "Polished brass: metallic 1.0, base approx #C9A24D, roughness 0.1-0.25 (aged/brushed up to 0.4). Estimate."
+    },
+    {
+      "id": "leather",
+      "component": "Leather (edging, steering wheel, shift knob)",
+      "hex": "#55251D",
+      "params": {
+        "roughness_range": [
+          0.4,
+          0.6
+        ],
+        "ior": 1.45
+      },
+      "sources": [
+        {
+          "url": "specs/USER_BRIEF.md",
+          "quote": "brown #55251D",
+          "figure": "brown #55251D"
+        }
+      ],
+      "confidence": "estimated",
+      "derivation": "Color from user brief; parameters estimated.",
+      "notes": "Base from interior_trim_brown #55251D. Dielectric, roughness 0.4-0.6, IOR 1.45, specular 0.5, sheen small (0.1-0.2), fine grain bump/normal ~0.5-1 mm grain scale, subtle wear on edges. Estimated."
+    },
+    {
+      "id": "wool_plaid",
+      "component": "Wool plaid seat panels (green + cream)",
+      "hex": "#2C4636",
+      "params": {
+        "roughness_range": [
+          0.85,
+          1.0
+        ],
+        "sheen": 0.8
+      },
+      "sources": [
+        {
+          "url": "specs/USER_BRIEF.md",
+          "quote": "wool plaid seat panels (green+cream)",
+          "figure": "wool plaid seat panels (green+cream)"
+        }
+      ],
+      "confidence": "estimated",
+      "derivation": "Colors from user brief; params estimated.",
+      "notes": "Fabric: roughness 0.85-1.0, sheen weight 0.5-1 with sheen tint, roughness 0.5, no real specular; plaid pattern green from paint option A, cream #EAE0CC; twill weave normal map ~1 mm yarn pitch; microsurface = fuzzy fibers (consider fur/ sheen). Estimated."
+    },
+    {
+      "id": "canvas",
+      "component": "Canvas (trunk liner, seats)",
+      "hex": "#EAE0CC",
+      "params": {
+        "roughness_range": [
+          0.9,
+          1.0
+        ]
+      },
+      "sources": [
+        {
+          "url": "specs/USER_BRIEF.md",
+          "quote": "canvas trunk liner with brown leather binding",
+          "figure": "canvas trunk liner with brown leather binding"
+        }
+      ],
+      "confidence": "estimated",
+      "derivation": "Color from user brief; params estimated.",
+      "notes": "Cream #EAE0CC base, roughness 0.9-1.0, sheen 0.3, plain weave normal ~0.8 mm thread pitch. Estimated."
+    }
+  ],
+  "gaps": [
+    {
+      "component": "Hex/chip for code 142 Vernon Dark Green",
+      "what_is_missing": "No numeric hex/RGB/Lab or measured chip scan found. PaintScratch/AutomotiveTouchup swatches are images only and flagged approximate. #2C4636 stays an approximation.",
+      "tried": [
+        "web search: 'Volvo 240 1982 paint code 142 Vernon Dark Green color chip hex'",
+        "https://www.paintscratch.com/touch_up_paint/Volvo/1982-Volvo-240-Vernon-Dark-Green-142.html",
+        "https://uniquecarsandparts.com.au/colour_swatch_volvo_1982",
+        "search: Vernon Dark Green 142 Volvo RGB hex swatch"
+      ]
+    },
+    {
+      "component": "Direct page fetch",
+      "what_is_missing": "WebFetch failed (host not resolvable) for paintscratch.com, uniquecarsandparts.com.au, volvoclub.org.uk; findings rely on search snippets. Allow these hosts and re-fetch to read swatch CSS colors and verify names.",
+      "tried": [
+        "https://www.paintscratch.com/touch_up_paint/Volvo/1982-Volvo-240-Vernon-Dark-Green-142.html",
+        "https://uniquecarsandparts.com.au/colour_swatch_volvo_1982",
+        "https://volvoclub.org.uk/paint_colour_codes.shtml"
+      ]
+    },
+    {
+      "component": "Stock 1982 244 interior colors (seats, dash, carpet, door cards)",
+      "what_is_missing": "Not obtained. A 1982 Volvo color and upholstery sales brochure exists (autopaper.com) but content not retrievable; only the facts that DL used cloth and wagons vinyl, with anecdotal beige cloth.",
+      "tried": [
+        "https://www.autopaper.com/1982-volvo-color-and-upholstery-sales-brochure.php",
+        "search: 1982 Volvo 244 DL interior colors"
+      ]
+    },
+    {
+      "component": "Window glass tint and light transmission",
+      "what_is_missing": "No source for 1982 240 glass tint or visible light transmission %.",
+      "tried": [
+        "not searched specifically beyond general queries"
+      ]
+    },
+    {
+      "component": "Lens colors/exact hex (headlight, turn signal, taillight)",
+      "what_is_missing": "Hex values and lens segment layout for 1982 US 244 not sourced.",
+      "tried": [
+        "none specific"
+      ]
+    },
+    {
+      "component": "Numeric PBR ranges for chrome roughness, leather, wool, wood, brass",
+      "what_is_missing": "No authoritative automotive reference; values are modeller estimates (marked estimated).",
+      "tried": [
+        "search: PBR IOR glass 1.52 clearcoat chrome roughness (only Blender docs found)"
+      ]
+    },
+    {
+      "component": "Glass IOR 1.52",
+      "what_is_missing": "Only Blender's 1.5 default confirmed; 1.52 not sourced.",
+      "tried": [
+        "https://docs.blender.org/manual/en/4.2/render/shader_nodes/shader/principled.html"
+      ]
+    }
+  ]
+}
