@@ -10,3 +10,5 @@
 - Agents write results to files and return only paths, counts/status and blockers. No restating findings.
 - Run `scripts/verify_dimensions.py` after each modeling stage; fix any deviation over tolerance before moving on.
 - Run `python3 tools/validate_specs.py` after editing any spec file.
+- Run modeling, debugging and image-checking loops in subagents. The main thread dispatches and reads only the return contract; stage reports go to `reports/stageN_report.md`, chat gets three lines.
+- Agents inspect images themselves and report deviations in words; images reach the user only on request.
