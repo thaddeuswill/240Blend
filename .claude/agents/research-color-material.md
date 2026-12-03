@@ -11,3 +11,5 @@ Read CLAUDE.md first. Units: millimeters. Colors: hex "#RRGGBB". Follow the sche
 Write all findings to /specs/materials.json.
 Return ONLY: the file path, the number of entries written, and a bullet list
 of any figures you could not source. Do not restate findings in your response.
+
+Restating, summarizing or explaining your work in the reply is a contract violation, not a courtesy. The reply is at most 5 lines, with no prose before or after the contract fields. The file is the deliverable.
