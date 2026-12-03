@@ -4,9 +4,9 @@ READY = all needed ids sourced; PARTIAL = some estimated; BLOCKED = some missing
 
 | Stage | Status | Missing | Estimated |
 |---|---|---|---|
-| 0 Reference cage (envelope, axles, wheel centres) | **BLOCKED** | front_overhang | tire_stock |
+| 0 Reference cage (envelope, axles, wheel centres) | **BLOCKED** | track_front, track_rear, front_overhang | - |
 | 1 Body shell blockout | **BLOCKED** | front_overhang, rear_overhang, windshield_rake_deg, bumper_front_dims, bumper_rear_dims | - |
-| 2 Wheel wells + wheels/tires | **BLOCKED** | wheel_arch_front_dims, wheel_arch_rear_dims | tire_stock, wheel_diameter_stock, wheel_offset_stock |
+| 2 Wheel wells + wheels/tires | **BLOCKED** | wheel_arch_front_dims, wheel_arch_rear_dims, wheel_offset_stock | - |
 | 3 Glass + door apertures | **BLOCKED** | windshield_dims, backlight_dims, side_glass_front_dims, side_glass_rear_dims, door_aperture_front, door_aperture_rear, trunk_aperture_dims | - |
 | 4 Interior volume | **BLOCKED** | floor_height, headliner_height, seat_front_dims, dash_depth, console_dims, pedal_box_dims, door_card_dims_front | - |
 | 5 Lights, grille, trim detail | **BLOCKED** | headlight_aperture_dims, grille_dims, bumper_front_dims | - |
@@ -14,26 +14,24 @@ READY = all needed ids sourced; PARTIAL = some estimated; BLOCKED = some missing
 
 ## Locked figures (published/measured/derived, mm)
 
-- beltline_height: 962.9 (+/-49) [derived]
+- beltline_height: 966.1 (+/-49) [derived]
 - bolt_pattern: 108 (+/-0) [published]
 - center_bore: 65.1 (+/-0.1) [published]
-- curb_weight: 1247 (+/-50) [published]
-- ground_clearance: 140 (+/-15) [published]
+- curb_weight: 1288 (+/-50) [published]
+- ground_clearance: 120 (+/-15) [published]
 - headroom_front: 939.8 (+/-25) [published]
 - headroom_rear: 914.4 (+/-25) [published]
-- hip_room_front: 1422.4 (+/-25) [published]
-- hip_room_rear: 1422.4 (+/-25) [published]
-- hood_height_at_cowl: 1013.2 (+/-52) [derived]
-- legroom_front: 990.6 (+/-25) [published]
+- hip_room_front: 1397.0 (+/-25) [published]
+- hip_room_rear: 1397.0 (+/-25) [published]
+- hood_height_at_cowl: 1016.7 (+/-52) [derived]
+- legroom_front: 1016.0 (+/-25) [published]
 - legroom_rear: 914.4 (+/-25) [published]
 - overall_height_unladen: 1440 (+/-10) [published]
-- overall_length: 4890 (+/-12) [published]
+- overall_length: 4844 (+/-12) [published]
 - overall_width_excl_mirrors: 1710 (+/-8) [published]
-- roof_height_at_peak: 1435 (+/-15) [derived]
-- shoulder_room_front: 1371.6 (+/-25) [published]
+- roof_height_at_peak: 1440 (+/-15) [derived]
+- shoulder_room_front: 1397.0 (+/-25) [published]
 - shoulder_room_rear: 1346.2 (+/-25) [published]
 - steering_wheel_diameter: 381 (+/-10) [published]
-- track_front: 1420 (+/-10) [published]
-- track_rear: 1350 (+/-10) [published]
-- trunk_volume_info: None (+/-None) [published]
-- wheelbase: 2640 (+/-5) [published]
+- wheel_diameter_stock: 355.6 (+/-1) [published]
+- wheelbase: 2649 (+/-5) [published]
