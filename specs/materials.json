@@ -414,7 +414,8 @@
         "web search: 'Volvo 240 1982 paint code 142 Vernon Dark Green color chip hex'",
         "https://www.paintscratch.com/touch_up_paint/Volvo/1982-Volvo-240-Vernon-Dark-Green-142.html",
         "https://uniquecarsandparts.com.au/colour_swatch_volvo_1982",
-        "search: Vernon Dark Green 142 Volvo RGB hex swatch"
+        "search: Vernon Dark Green 142 Volvo RGB hex swatch",
+        "Second pass: WebFetch failed with getaddrinfo ENOTFOUND (host not in session allowlist) - no content retrieved (paintscratch, autopaper, uniquecarsandparts, en.wikipedia.org tested)"
       ]
     },
     {
@@ -423,7 +424,8 @@
       "tried": [
         "https://www.paintscratch.com/touch_up_paint/Volvo/1982-Volvo-240-Vernon-Dark-Green-142.html",
         "https://uniquecarsandparts.com.au/colour_swatch_volvo_1982",
-        "https://volvoclub.org.uk/paint_colour_codes.shtml"
+        "https://volvoclub.org.uk/paint_colour_codes.shtml",
+        "Second pass: WebFetch failed with getaddrinfo ENOTFOUND (host not in session allowlist) - no content retrieved (paintscratch, autopaper, uniquecarsandparts, en.wikipedia.org tested)"
       ]
     },
     {
@@ -431,7 +433,8 @@
       "what_is_missing": "Not obtained. A 1982 Volvo color and upholstery sales brochure exists (autopaper.com) but content not retrievable; only the facts that DL used cloth and wagons vinyl, with anecdotal beige cloth.",
       "tried": [
         "https://www.autopaper.com/1982-volvo-color-and-upholstery-sales-brochure.php",
-        "search: 1982 Volvo 244 DL interior colors"
+        "search: 1982 Volvo 244 DL interior colors",
+        "Second pass: WebFetch failed with getaddrinfo ENOTFOUND (host not in session allowlist) - no content retrieved (paintscratch, autopaper, uniquecarsandparts, en.wikipedia.org tested)"
       ]
     },
     {
@@ -459,7 +462,8 @@
       "component": "Glass IOR 1.52",
       "what_is_missing": "Only Blender's 1.5 default confirmed; 1.52 not sourced.",
       "tried": [
-        "https://docs.blender.org/manual/en/4.2/render/shader_nodes/shader/principled.html"
+        "https://docs.blender.org/manual/en/4.2/render/shader_nodes/shader/principled.html",
+        "Second pass: WebFetch failed with getaddrinfo ENOTFOUND (host not in session allowlist) - no content retrieved (paintscratch, autopaper, uniquecarsandparts, en.wikipedia.org tested)"
       ]
     }
   ]

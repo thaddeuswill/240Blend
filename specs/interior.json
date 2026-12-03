@@ -207,7 +207,8 @@
       "what_is_missing": "Front seat cushion width/depth/backrest height in mm; no published figure found (only cabin hip/shoulder room: 56/54 in front on 1984 trims).",
       "tried": [
         "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
-        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)"
+        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)",
+        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims"
       ]
     },
     {
@@ -215,7 +216,8 @@
       "what_is_missing": "Seat cushion (H-point) height above floor; not found.",
       "tried": [
         "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
-        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)"
+        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)",
+        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims"
       ]
     },
     {
@@ -223,7 +225,8 @@
       "what_is_missing": "Rear bench dims; not found. Hip/shoulder rear 53 in shoulder room (1984 page) only.",
       "tried": [
         "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
-        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)"
+        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)",
+        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims"
       ]
     },
     {
@@ -231,7 +234,8 @@
       "what_is_missing": "xyz of wheel centre from origin; needs column rake and hip-point data; not found.",
       "tried": [
         "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
-        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)"
+        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)",
+        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims"
       ]
     },
     {
@@ -239,7 +243,8 @@
       "what_is_missing": "Dash depth from windshield base/firewall to occupant; not found.",
       "tried": [
         "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
-        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)"
+        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)",
+        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims"
       ]
     },
     {
@@ -247,7 +252,8 @@
       "what_is_missing": "Height of dash top above ground; not found.",
       "tried": [
         "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
-        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)"
+        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)",
+        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims"
       ]
     },
     {
@@ -255,7 +261,8 @@
       "what_is_missing": "Cluster bezel w/h/d; only a 52 mm aux gauge bezel snippet found.",
       "tried": [
         "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
-        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)"
+        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)",
+        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims"
       ]
     },
     {
@@ -263,7 +270,8 @@
       "what_is_missing": "Centre console w/l/h; not found.",
       "tried": [
         "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
-        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)"
+        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)",
+        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims"
       ]
     },
     {
@@ -271,7 +279,8 @@
       "what_is_missing": "Pedal spacing/box dims; not found.",
       "tried": [
         "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
-        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)"
+        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)",
+        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims"
       ]
     },
     {
@@ -279,7 +288,8 @@
       "what_is_missing": "Headliner height above ground / above seat; derivable only with roof height and seat data not yet in specs.",
       "tried": [
         "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
-        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)"
+        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)",
+        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims"
       ]
     },
     {
@@ -287,7 +297,8 @@
       "what_is_missing": "Front door card w/h; not found.",
       "tried": [
         "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
-        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)"
+        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)",
+        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims"
       ]
     },
     {
@@ -295,7 +306,8 @@
       "what_is_missing": "Rear door card w/h; not found.",
       "tried": [
         "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
-        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)"
+        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)",
+        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims"
       ]
     },
     {
@@ -303,7 +315,8 @@
       "what_is_missing": "Shifter xyz; not found.",
       "tried": [
         "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
-        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)"
+        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)",
+        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims"
       ]
     },
     {
@@ -311,7 +324,8 @@
       "what_is_missing": "Floor height above ground; not found.",
       "tried": [
         "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
-        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)"
+        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)",
+        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims"
       ]
     },
     {
@@ -319,7 +333,8 @@
       "what_is_missing": "Dash vent sizes/locations; not found.",
       "tried": [
         "WebSearch: Volvo 240 interior dimensions, seat dimensions, dash/cluster dims",
-        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)"
+        "WebFetch of iseecars, wikipedia, cars-data, cararac, volvoforums.org.uk failed (host not in session network allowlist; ENOTFOUND)",
+        "Pass 2: WebFetch en.wikipedia.org and www.iseecars.com -> ENOTFOUND (not in session network allowlist); WebSearch returned only generic headroom/legroom/hip/shoulder figures, no seat/dash/console dims"
       ]
     }
   ]
